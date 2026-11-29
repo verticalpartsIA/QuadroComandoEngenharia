@@ -6,6 +6,7 @@ import { redirecionar, type Area } from './lib/access'
 import { supabase } from './lib/supabase'
 import { Admin } from './pages/Admin'
 import { Aguardando, Assistente } from './pages/Area'
+import { Confirmar } from './pages/Confirmar'
 import { Entrar, NovaSenha, Recuperar } from './pages/Entrar'
 import { Inicio } from './pages/Inicio'
 import { PedirAcesso } from './pages/PedirAcesso'
@@ -65,6 +66,7 @@ export function App() {
           <Route path="/entrar" element={<Entrar />} />
           <Route path="/recuperar-senha" element={<Recuperar />} />
           <Route path="/nova-senha" element={<NovaSenha />} />
+          <Route path="/confirmar" element={<Confirmar />} />
           <Route path="/privacidade" element={<Privacidade />} />
           <Route path="/aguardando" element={<Protegida area="aguardando"><Aguardando /></Protegida>} />
           <Route path="/assistente" element={<Protegida area="assistente"><Assistente /></Protegida>} />

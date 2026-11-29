@@ -71,3 +71,12 @@ update public.profiles set status = 'aprovado', role = 'admin' where email = 'SE
   build; fluxos de login, espera e aprovação contra um servidor **falso**, em tela de celular.
 - Não testado no ambiente real: cadastro, envio de e-mail, recuperação de senha, CAPTCHA e Hostinger.
 
+
+## Modelos de e-mail (Supabase > Authentication > Emails)
+Os textos ficam em `supabase/templates/` e são colados no painel. O link leva à página `/confirmar` do site, e o
+código só é usado quando a pessoa clica em Continuar. Publicar o site **antes** de trocar os modelos.
+
+| Modelo no painel | Assunto | Arquivo |
+|---|---|---|
+| Confirm signup | Confirme seu e-mail - automacao.vpsistema.com | `confirmar-cadastro.html` |
+| Reset password | Criar nova senha - automacao.vpsistema.com | `nova-senha.html` |

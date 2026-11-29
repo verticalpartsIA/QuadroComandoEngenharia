@@ -35,7 +35,21 @@ export function redirecionar(area: Area, logado: boolean, cadastro: Cadastro | n
   return null
 }
 
+export type TipoLink = 'email' | 'recovery'
+
+/**
+ * Lê o link do e-mail. Os dados vêm depois do #, parte que o navegador não envia ao servidor.
+ */
+export function lerLink(hash: string): { tokenHash: string; tipo: TipoLink } | null {
+  const dados = new URLSearchParams(hash.replace(/^#/, ''))
+  const tokenHash = dados.get('token_hash')
+  const tipo = dados.get('type')
+  if (!tokenHash || (tipo !== 'email' && tipo !== 'recovery')) return null
+  return { tokenHash, tipo }
+}
+
 const ERROS: [RegExp, string][] = [
+  [/different from the old password/i, 'A nova senha precisa ser diferente da atual.'],
   [/invalid login credentials/i, 'E-mail ou senha incorretos.'],
   [/email not confirmed/i, 'Confirme seu e-mail pelo link que enviamos.'],
   [/rate limit|too many/i, 'Muitas tentativas. Aguarde alguns minutos.'],
