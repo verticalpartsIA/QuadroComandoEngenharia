@@ -1,0 +1,30 @@
+name: automacao.vpsistema.com
+
+on:
+  push:
+    branches: [main, producao]
+    paths: ['site/**', '.github/workflows/site.yml']
+  pull_request:
+    branches: [main, producao]
+    paths: ['site/**', '.github/workflows/site.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
