@@ -298,4 +298,87 @@ describe('carga do quadro', () => {
       rmSync(pasta, { recursive: true, force: true })
     }
   })
+
+  describe('linha de comando: o que não pode sobrar nem estragar', () => {
+    const ferramenta = fileURLToPath(new URL('../tools/carga-quadro.ts', import.meta.url))
+    const rodar = (...args: string[]) => spawnSync(process.execPath, [ferramenta, ...args], { encoding: 'utf8' })
+    let pasta = ''
+    let entrada = ''
+    let saida = ''
+    beforeEach(() => {
+      pasta = mkdtempSync(join(tmpdir(), 'carga-'))
+      ;[entrada, saida] = ['entrada.json', 'saida.sql'].map((n) => join(pasta, n))
+    })
+    const limpar = () => rmSync(pasta, { recursive: true, force: true })
+
+    it('entrada que não é UTF-8 é recusada, em vez de virar texto trocado', () => {
+      try {
+        // "ç" em Latin-1 (0xE7) não é UTF-8 válido; sem fatal viraria "�" calado no SQL
+        const json = JSON.stringify(com((e) => (e.componentes[0].nome = 'Chave X')))
+        writeFileSync(entrada, Buffer.from(json.replace('Chave X', 'Chave ç'), 'latin1'))
+        const r = rodar(entrada, saida)
+        expect(r.status).toBe(1)
+        expect(r.stderr.includes('UTF-8')).toBe(true)
+        expect(existsSync(saida)).toBe(false)
+
+        // UTF-8 de verdade, com BOM, continua aceito
+        writeFileSync(entrada, '﻿' + json.replace('Chave X', 'Chave ç'))
+        expect(rodar(entrada, saida).status).toBe(0)
+        expect(readFileSync(saida, 'utf8').includes(`'Chave ç'`)).toBe(true)
+      } finally {
+        limpar()
+      }
+    })
+
+    it('entrada e saída no mesmo arquivo são recusadas e a entrada fica intacta', () => {
+      try {
+        const json = JSON.stringify(exemplo())
+        writeFileSync(entrada, json)
+        const outraGrafia = join(pasta, '.', 'ENTRADA.json')
+        for (const alvo of [entrada, join(pasta, 'x', '..', 'entrada.json'), ...(process.platform === 'win32' ? [outraGrafia] : [])]) {
+          const r = rodar(entrada, alvo)
+          expect(r.status).toBe(1)
+          expect(r.stderr.includes('mesmo arquivo')).toBe(true)
+          expect(readFileSync(entrada, 'utf8')).toBe(json)
+        }
+      } finally {
+        limpar()
+      }
+    })
+
+    it('execução que falha não deixa o SQL antigo no lugar da saída', () => {
+      try {
+        writeFileSync(entrada, JSON.stringify(exemplo()))
+        expect(rodar(entrada, saida).status).toBe(0)
+        expect(existsSync(saida)).toBe(true)
+
+        writeFileSync(entrada, JSON.stringify(com((e) => (e.ligacoes[0].tipo = 'solda'))))
+        expect(rodar(entrada, saida).status).toBe(1)
+        expect(existsSync(saida)).toBe(false)
+
+        expect(rodar(entrada, saida).status).toBe(1)
+        expect(existsSync(saida)).toBe(false)
+
+        // JSON quebrado também
+        writeFileSync(saida, 'velho')
+        writeFileSync(entrada, '{')
+        expect(rodar(entrada, saida).status).toBe(1)
+        expect(existsSync(saida)).toBe(false)
+      } finally {
+        limpar()
+      }
+    })
+  })
+
+  it('número na lista segue o editor: inteiro maior que zero', async () => {
+    recusa((e) => (e.ligacoes[0].numero_lista = 0), 'ligacoes[0]', 'numero_lista')
+    recusa((e) => (e.ligacoes[0].numero_lista = -1), 'ligacoes[0]', 'numero_lista')
+    expect(gerarSql(com((e) => (e.ligacoes[0].numero_lista = 1)))).toBeTruthy()
+  })
+
+  it('cor é gravada sem espaços nas pontas, como no editor', async () => {
+    await aplicar(gerarSql(com((e) => (e.ligacoes[0].cor = '  verde/amarelo \t'))))
+    expect(await linhas('select cor from public.quadro_ligacoes where cor is not null')).toEqual([{ cor: 'verde/amarelo' }])
+    recusa((e) => (e.ligacoes[0].cor = '   '), 'ligacoes[0]', 'cor')
+  })
 })

@@ -72,11 +72,13 @@ describe('lerQuadro', () => {
 
   it('servidor que corta em menos de 1000 linhas não encurta a leitura', async () => {
     const ids = linhas(2500).map((l) => l.id)
-    const dados = { ...Object.fromEntries(TABELAS.map((t) => [t, linhas(2500)])), [RPC]: ids }
+    const notas = ids.map((n) => ({ ligacao_id: n }))
+    const dados = { ...Object.fromEntries(TABELAS.map((t) => [t, linhas(2500)])), quadro_ligacao_notas: notas, [RPC]: ids }
     const { cliente, de } = falso(dados, undefined, 500)
     const quadro = await lerQuadro(cliente)
-    for (const campo of ['componentes', 'bornes', 'ligacoes', 'textos', 'referencias', 'notas'] as const)
+    for (const campo of ['componentes', 'bornes', 'ligacoes', 'textos', 'referencias'] as const)
       expect(quadro[campo]).toEqual(linhas(2500))
+    expect(quadro.notas).toEqual(notas)
     expect(quadro.ocultos).toEqual(new Set(ids))
     const inicios = [0, 500, 1000, 1500, 2000, 2500]
     expect(de('quadro_ligacoes', 'range')).toEqual(inicios.map((i) => [i, i + 999]))
@@ -163,6 +165,39 @@ describe('lerQuadro', () => {
     const { cliente } = falso({}, (nome) =>
       nome === 'quadro_ligacoes' ? { data: null, error: null } : undefined)
     await expect(lerQuadro(cliente)).rejects.toThrow(/quadro_ligacoes/)
+  })
+
+  // Servidor que ignora o range devolve sempre o começo: sem a checagem da chave a leitura nunca acabaria.
+  it.each([...TABELAS, RPC])('servidor que ignora o range dá erro, não laço sem fim: %s', async (nome: string) => {
+    const chave = nome === 'quadro_ligacao_notas' ? 'ligacao_id' : 'id'
+    const dados = nome === RPC ? [1, 2, 3] : [1, 2, 3].map((n) => ({ [chave]: n }))
+    let pedidos = 0
+    const { cliente } = falso({}, (n) => {
+      if (n !== nome) return undefined
+      if (++pedidos > 5) throw new Error('laço sem fim')
+      return { data: dados, error: null }
+    })
+    await expect(lerQuadro(cliente)).rejects.toThrow(new RegExp(nome))
+    expect(pedidos).toBe(2)
+  })
+
+  it('página seguinte que volta para trás ou repete a última chave dá erro', async () => {
+    for (const segunda of [[{ id: 3 }, { id: 4 }], [{ id: 2 }], [{ id: 1 }]]) {
+      const { cliente } = falso({}, (nome, de) => {
+        if (nome !== 'quadro_ligacoes') return undefined
+        return { data: de === 0 ? [{ id: 1 }, { id: 3 }] : de === 2 ? segunda : [], error: null }
+      })
+      await expect(lerQuadro(cliente)).rejects.toThrow(/quadro_ligacoes/)
+    }
+  })
+
+  it('chave repetida, fora de ordem ou ausente dentro da página dá erro', async () => {
+    for (const pagina of [[{ id: 1 }, { id: 1 }], [{ id: 2 }, { id: 1 }], [{ id: 1 }, { nome: 'x' }], [{ id: '1' }]]) {
+      const { cliente } = falso({ quadro_bornes: pagina })
+      await expect(lerQuadro(cliente)).rejects.toThrow(/quadro_bornes/)
+    }
+    const { cliente } = falso({ [RPC]: [5, 5] })
+    await expect(lerQuadro(cliente)).rejects.toThrow(/quadro_bornes_incompletos/)
   })
 
   it('ramos ocultos em formato inesperado derrubam a leitura em vez de sumir com o aviso', async () => {

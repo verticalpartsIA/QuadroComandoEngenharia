@@ -11,7 +11,7 @@ import {
 import { NIVEIS, type Estado, type Ligacao, type Situacao } from '../../lib/quadro/tipos.ts'
 import { ENTRADA, Erro, ROTULO } from '../acesso/comum'
 import {
-  BOTAO_PRINCIPAL, BOTAO_SECUNDARIO, Carregando, ESTADOS, ErroDeLeitura, Selo, nomeBorne, useLeitura,
+  BOTAO_PRINCIPAL, BOTAO_SECUNDARIO, Carregando, ESTADOS, ErroDeLeitura, LidoAs, Selo, nomeBorne, useLeitura,
 } from './Guarda'
 
 /** Quem grava. Trocável só para conferir a tela com dados inventados. */
@@ -47,14 +47,18 @@ export default function Conferencia() {
   const cliente = useContext(ClienteQuadro)
   // Toda ação termina numa leitura nova; até ela chegar a lista some, para nada da leitura anterior parecer atual.
   const [leitura, setLeitura] = useState(0)
-  const quadro = useLeitura(`conferencia:${leitura}`, admin)
+  const [aberto, setAberto] = useState<Aberto>(null)
+  const [ocupado, setOcupado] = useState(false)
+  // Com um painel aberto (edição ou confirmação) ou gravando, voltar à tela não relê: abrir o seletor de foto dispara
+  // foco e visibilidade, e a releitura apagaria o que foi digitado. A releitura fica para quando o painel fechar; uma
+  // gravação feita antes disso é barrada pelo visto se a linha mudou no banco.
+  const lido = useLeitura(`conferencia:${leitura}`, admin, aberto !== null || ocupado)
+  const quadro = lido ? lido.q : null
   const [aba, setAba] = useState<'ligacoes' | 'textos'>('ligacoes')
   const [situacao, setSituacao] = useState<Situacao>('a_conferir')
   const [nivel, setNivel] = useState(0)
   const [procura, setProcura] = useState('')
   const [aviso, setAviso] = useState<Aviso | null>(null)
-  const [aberto, setAberto] = useState<Aberto>(null)
-  const [ocupado, setOcupado] = useState(false)
 
   if (!admin) return <Navigate to="/producao" replace />
 
@@ -122,6 +126,7 @@ export default function Conferencia() {
       )}
       {quadro === null && <Carregando />}
       {quadro === 'erro' && <ErroDeLeitura tentar={() => setLeitura((n) => n + 1)} />}
+      {lido && quadro && quadro !== 'erro' && <LidoAs quando={lido.lidoEm} />}
       {quadro && quadro !== 'erro' && (
         <Lista
           quadro={quadro}

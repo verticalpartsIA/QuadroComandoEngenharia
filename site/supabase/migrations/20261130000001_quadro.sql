@@ -216,6 +216,11 @@ begin
     new.confirmada_por_nome := null;
     new.confirmada_em := null;
   elsif old.situacao <> 'confirmada' then
+    -- editor SQL e chave de serviço passam por cima do RLS: sem administrador logado não há autor, e não se confirma
+    if auth.uid() is null or not private.is_admin() then
+      raise exception 'só um administrador logado confirma'
+        using errcode = '42501', hint = 'Confirme pela tela de conferência.';
+    end if;
     new.confirmada_por := auth.uid();
     new.confirmada_por_nome := (select full_name from public.profiles where id = auth.uid());
     new.confirmada_em := now();
@@ -271,6 +276,11 @@ begin
     new.confirmada_por_nome := null;
     new.confirmada_em := null;
   elsif old.situacao <> 'confirmada' then
+    -- editor SQL e chave de serviço passam por cima do RLS: sem administrador logado não há autor, e não se confirma
+    if auth.uid() is null or not private.is_admin() then
+      raise exception 'só um administrador logado confirma'
+        using errcode = '42501', hint = 'Confirme pela tela de conferência.';
+    end if;
     new.confirmada_por := auth.uid();
     new.confirmada_por_nome := (select full_name from public.profiles where id = auth.uid());
     new.confirmada_em := now();

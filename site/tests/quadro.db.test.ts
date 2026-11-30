@@ -204,6 +204,54 @@ describe('quadro', () => {
     }
   })
 
+  // Editor SQL e chave de serviço passam por cima do RLS: o gatilho é a última barreira contra confirmar sem autor.
+  const comoServico = async (uid: string | null, sql: string) => {
+    await banco.db.exec(`set test.uid = '${uid ?? ''}'`)
+    try {
+      return await banco.db.query<Linha>(sql)
+    } finally {
+      await banco.db.exec(`set test.uid = ''`)
+    }
+  }
+
+  it.each([
+    ['sem sessão', null],
+    ['com sessão de técnico', TECNICO],
+    ['com sessão de suspenso', SUSPENSO],
+  ])('confirmar ligação %s, por fora do RLS, é recusado', async (_, uid) => {
+    await expect(comoServico(uid, `update public.quadro_ligacoes set situacao = 'confirmada'`))
+      .rejects.toThrow(/administrador/)
+    expect(await linhas(ADMIN, 'select situacao from public.quadro_ligacoes order by id'))
+      .toEqual([{ situacao: 'a_conferir' }, { situacao: 'a_conferir' }])
+    expect(await linhas(ADMIN, 'select * from public.quadro_ligacao_versoes')).toEqual([])
+  })
+
+  it.each([
+    ['sem sessão', null],
+    ['com sessão de técnico', TECNICO],
+    ['com sessão de suspenso', SUSPENSO],
+  ])('confirmar texto %s, por fora do RLS, é recusado', async (_, uid) => {
+    const t = await criarTexto('componente_id', aa)
+    await expect(comoServico(uid, `update public.quadro_textos set situacao = 'confirmada' where id = ${t.id}`))
+      .rejects.toThrow(/administrador/)
+    expect(await linhas(ADMIN, 'select situacao from public.quadro_textos')).toEqual([{ situacao: 'a_conferir' }])
+  })
+
+  it('por fora do RLS, sem sessão, ainda se pode tirar do ar e mudar o que não confirma', async () => {
+    await confirmar(fio.id)
+    const t = await criarTexto('componente_id', aa)
+    await mudarTexto(t.id, `situacao = 'confirmada'`)
+    const [l] = (await comoServico(null, `update public.quadro_ligacoes set situacao = 'arquivada' where id = ${fio.id} returning *`)).rows
+    expect(l).toMatchObject({ situacao: 'arquivada', confirmada_por: null })
+    const [x] = (await comoServico(null, `update public.quadro_textos set situacao = 'em_conflito' returning *`)).rows
+    expect(x).toMatchObject({ situacao: 'em_conflito', confirmada_por: null })
+  })
+
+  it('por fora do RLS, com sessão de administrador, confirmar grava o autor', async () => {
+    const [l] = (await comoServico(ADMIN, `update public.quadro_ligacoes set situacao = 'confirmada' where id = ${fio.id} returning *`)).rows
+    expect(l).toMatchObject({ situacao: 'confirmada', confirmada_por: ADMIN, versao: 1 })
+  })
+
   it('mudar uma confirmada a tira do ar e preserva o histórico', async () => {
     await mudar(fio.id, 'comprimento_cm = 100')
     await confirmar(fio.id)

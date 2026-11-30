@@ -23,6 +23,16 @@ describe('caminhos', () => {
     expect(passos[1].filhos[0].ligacao.tipo).toBe('jumper')
   })
 
+  // Critério de pronto da especificação: jumper e dois fios aparecem em todos os estados, não só em viagem.
+  it.each(['viagem', 'parado', 'resgate'])('borne com jumper e dois fios mostra todos os ramos em %s', (estado) => {
+    const ligacoes = [l(10, 1, 2), l(11, 1, 3), l(12, 1, 4, 'jumper'), l(13, 4, 5)]
+    const r = montarResposta(1, ligacoes, new Set(), estado as Estado)
+    expect(arestas(r.passos)).toEqual(['1>2', '1>3', '1>4', '4>5'])
+    expect(r.diretos.map((p) => p.ligacao.id)).toEqual([10, 11, 12])
+    expect(todos(r.passos).every((p) => !p.aberto)).toBe(true)
+    expect(r.incompletos).toEqual([])
+  })
+
   it('vale nos dois sentidos da ligação', () => {
     expect(arestas(caminhos(4, [l(10, 1, 2), l(11, 1, 3), l(12, 3, 4, 'jumper')], 'viagem')))
       .toEqual(['4>3', '3>1', '1>2'])

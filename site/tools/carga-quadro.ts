@@ -2,7 +2,8 @@
 //   node tools/carga-quadro.ts <entrada.json> <saida.sql>
 // O repositório é público: a entrada e o SQL com a fiação real ficam fora dele.
 // Nada entra confirmado. A confirmação é feita pelo administrador, ligação por ligação.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 type Objeto = Record<string, unknown>
 
@@ -149,14 +150,16 @@ export function gerarSql(entrada: unknown): string {
     )
     const fonte = preenchido(l.fonte, `${onde}.fonte`)
     const nota = texto(l.nota ?? '', `${onde}.nota`)
-    const cor = opcional(l.cor, (v) => preenchido(v, `${onde}.cor`))
+    // Como no editor: sem espaço nas pontas, para a busca e a comparação acharem a mesma cor.
+    const cor = opcional(l.cor, (v) => preenchido(v, `${onde}.cor`).trim())
     const secao = opcional(l.secao_mm2, (v) =>
       typeof v === 'number' && Number.isFinite(v) && v > 0
         ? v
         : falhar(`${onde}.secao_mm2`, 'deve ser um número maior que zero'),
     )
     const comprimento = opcional(l.comprimento_cm, (v) => inteiro(v, 1, 2147483647, `${onde}.comprimento_cm`))
-    const numero = opcional(l.numero_lista, (v) => inteiro(v, 0, 2147483647, `${onde}.numero_lista`))
+    // O editor do administrador só aceita número maior que zero.
+    const numero = opcional(l.numero_lista, (v) => inteiro(v, 1, 2147483647, `${onde}.numero_lista`))
     comandos.push(
       `with nova as (
   insert into public.quadro_ligacoes
@@ -206,15 +209,46 @@ insert into public.quadro_ligacao_notas (ligacao_id, fonte, nota)
   return ['begin;', 'set local standard_conforming_strings = on;', ...comandos, 'commit;', ''].join('\n')
 }
 
+/** UTF-8 estrito: um arquivo em Latin-1 viraria "�" calado no SQL. A marca BOM continua aceita. */
+export function lerEntrada(bytes: Uint8Array): unknown {
+  let textoLido: string
+  try {
+    textoLido = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  } catch {
+    throw new Error('A entrada não é UTF-8 válido. Grave o arquivo como UTF-8 e rode de novo.')
+  }
+  // O TextDecoder já tira a BOM; a troca fica para o caso de ela vir repetida por algum editor.
+  return JSON.parse(textoLido.replace(/^﻿/, ''))
+}
+
+/** O mesmo arquivo por outro caminho (maiúsculas no Windows, "..", atalho) também conta. */
+function mesmoArquivo(a: string, b: string): boolean {
+  const [ra, rb] = [resolve(a), resolve(b)]
+  if (process.platform === 'win32' ? ra.toLowerCase() === rb.toLowerCase() : ra === rb) return true
+  if (!existsSync(ra) || !existsSync(rb)) return false
+  const [sa, sb] = [statSync(ra, { bigint: true }), statSync(rb, { bigint: true })]
+  return sa.dev === sb.dev && sa.ino === sb.ino && sa.ino !== 0n
+}
+
 if (import.meta.main) {
   const [entrada, saida] = process.argv.slice(2)
+  let podeApagarSaida = false
   try {
     if (!entrada || !saida) throw new Error('Uso: node tools/carga-quadro.ts <entrada.json> <saida.sql>')
-    // Editores do Windows costumam gravar a marca BOM, que o JSON.parse não aceita.
-    const resultado = gerarSql(JSON.parse(readFileSync(entrada, 'utf8').replace(/^﻿/, '')))
+    if (mesmoArquivo(entrada, saida)) throw new Error('Entrada e saída são o mesmo arquivo: a entrada seria apagada.')
+    // Daqui em diante, qualquer falha apaga a saída: um SQL antigo no lugar passaria por resultado desta execução.
+    podeApagarSaida = true
+    const resultado = gerarSql(lerEntrada(readFileSync(entrada)))
     writeFileSync(saida, resultado)
     console.log(`SQL gravado em ${saida}. Nada foi aplicado no banco.`)
   } catch (erro) {
+    if (podeApagarSaida) {
+      try {
+        rmSync(saida, { force: true })
+      } catch {
+        console.error(`Atenção: não foi possível apagar ${saida}; ele NÃO é resultado desta execução.`)
+      }
+    }
     console.error((erro as Error).message)
     process.exitCode = 1
   }

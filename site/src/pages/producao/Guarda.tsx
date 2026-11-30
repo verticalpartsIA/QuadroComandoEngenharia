@@ -40,53 +40,118 @@ export function montarVisao(quadro: Quadro, admin: boolean): Visao {
   }
 }
 
-export const useVisao = () => useOutletContext<Visao>()
+export const useVisao = () => useOutletContext<Visao & { lidoEm: Date }>()
 
-/** Rota-mãe das telas de produção: confere o papel e lê o quadro de novo a cada tela. */
+/** Rota-mãe das telas de produção: confere o papel e lê o quadro de novo a cada tela e a cada volta à tela. */
 export default function Guarda() {
   const papel = useAuthStore((s) => s.role)
   const { pathname } = useLocation()
   const [tentativa, setTentativa] = useState(0)
   const pode = !!papel && PAPEIS_PRODUCAO.includes(papel)
-  const quadro = useLeitura(`${tentativa}:${pathname}`, pode)
+  const leitura = useLeitura(`${tentativa}:${pathname}`, pode)
 
   if (!pode) return <Navigate to="/assets" replace />
 
   return (
     <div className="p-4 max-w-3xl mx-auto w-full break-words">
-      {quadro === null && <Carregando />}
-      {quadro === 'erro' && <ErroDeLeitura tentar={() => setTentativa((t) => t + 1)} />}
-      {quadro && quadro !== 'erro' && <Outlet context={montarVisao(quadro, papel === 'admin')} />}
+      {leitura === null && <Carregando />}
+      {leitura?.q === 'erro' && <ErroDeLeitura tentar={() => setTentativa((t) => t + 1)} />}
+      {leitura && leitura.q !== 'erro' && (
+        <Outlet context={{ ...montarVisao(leitura.q, papel === 'admin'), lidoEm: leitura.lidoEm }} />
+      )}
     </div>
   )
 }
 
+export interface Leitura {
+  q: Quadro | 'erro'
+  /** Quando a leitura foi pedida: o dado mostrado é no mínimo deste instante. */
+  lidoEm: Date
+}
+
+// Voltar à tela dispara "focus" e "visibilitychange" quase juntos: uma leitura pedida há menos que isto vale pelas duas.
+const JANELA_DE_RELEITURA_MS = 2000
+
 /**
  * Lê o quadro para a chave dada. Cada leitura fica presa à chave que a pediu: com chave nova, a leitura anterior é
  * descartada na hora e nada dela aparece como atual (null até a nova chegar).
+ *
+ * Também lê de novo quando a página volta a ficar visível ou a janela recebe o foco: um aplicativo retomado depois de
+ * horas não pode mostrar uma ligação que já saiu do ar. A releitura troca a chave interna, então a resposta antiga some
+ * na hora (null, "Carregando…") e uma falha aparece como erro.
+ *
+ * Com `pausado`, a volta à tela não relê: só anota, e relê assim que deixar de estar pausado. Serve para a
+ * conferência, onde abrir o seletor de foto dispara foco e visibilidade e uma releitura apagaria o que foi digitado.
  */
-export function useLeitura(chave: string, pode: boolean): Quadro | 'erro' | null {
+export function useLeitura(chave: string, pode: boolean, pausado = false): Leitura | null {
   const carregar = useContext(CarregarQuadro)
-  const [lido, setLido] = useState<{ chave: string; q: Quadro | 'erro' } | null>(null)
-  // Ao mudar de tela, o resultado guardado é descartado na hora: voltar à tela anterior não reaproveita a leitura antiga.
-  const [chaveVista, setChaveVista] = useState(chave)
-  if (chaveVista !== chave) {
-    setChaveVista(chave)
+  const [rodada, setRodada] = useState(0)
+  const atual = `${rodada}|${chave}`
+  const [lido, setLido] = useState<{ chave: string } & Leitura | null>(null)
+  // Ao mudar de tela (ou reler), o resultado guardado é descartado na hora: nada da leitura antiga aparece como atual.
+  const [chaveVista, setChaveVista] = useState(atual)
+  if (chaveVista !== atual) {
+    setChaveVista(atual)
     setLido(null)
   }
   const pedido = useRef(0)
+  const ultimoPedido = useRef(0)
+  const releituraPendente = useRef(false)
+  const pausadoAgora = useRef(pausado)
+  useEffect(() => {
+    pausadoAgora.current = pausado
+  }, [pausado])
 
   useEffect(() => {
     if (!pode) return
     const este = ++pedido.current
+    const lidoEm = new Date()
+    ultimoPedido.current = lidoEm.getTime()
+    // uma leitura nova atende qualquer releitura que estivesse esperando
+    releituraPendente.current = false
     carregar().then(
-      (q) => este === pedido.current && setLido({ chave, q }),
-      () => este === pedido.current && setLido({ chave, q: 'erro' }),
+      (q) => este === pedido.current && setLido({ chave: atual, q, lidoEm }),
+      () => este === pedido.current && setLido({ chave: atual, q: 'erro', lidoEm }),
     )
-  }, [carregar, chave, pode])
+  }, [carregar, atual, pode])
 
-  return chaveVista === chave && lido?.chave === chave ? lido.q : null
+  useEffect(() => {
+    if (!pode) return
+    const voltou = () => {
+      if (document.visibilityState === 'hidden') return
+      if (pausadoAgora.current) {
+        releituraPendente.current = true
+        return
+      }
+      if (Date.now() - ultimoPedido.current < JANELA_DE_RELEITURA_MS) return
+      // marcado já aqui: o segundo evento pode chegar antes de a leitura começar
+      ultimoPedido.current = Date.now()
+      setRodada((r) => r + 1)
+    }
+    document.addEventListener('visibilitychange', voltou)
+    window.addEventListener('focus', voltou)
+    return () => {
+      document.removeEventListener('visibilitychange', voltou)
+      window.removeEventListener('focus', voltou)
+    }
+  }, [pode])
+
+  useEffect(() => {
+    if (pausado || !releituraPendente.current) return
+    releituraPendente.current = false
+    ultimoPedido.current = Date.now()
+    setRodada((r) => r + 1)
+  }, [pausado])
+
+  return chaveVista === atual && lido?.chave === atual ? { q: lido.q, lidoEm: lido.lidoEm } : null
 }
+
+const hora = (d: Date) => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+
+/** Hora em que os dados mostrados foram lidos. */
+export const LidoAs = ({ quando }: { quando: Date }) => (
+  <p className="text-xs text-slate-500">Lido às {hora(quando)}</p>
+)
 
 export const Carregando = () => <p role="status" className="text-slate-600">Carregando…</p>
 

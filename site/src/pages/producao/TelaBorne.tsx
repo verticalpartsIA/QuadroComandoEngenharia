@@ -5,7 +5,9 @@ import type { Componente, Ligacao } from '../../lib/quadro/tipos.ts'
 import type { Referencia } from '../../lib/quadro/dados.ts'
 import Caminhos from './Caminhos'
 import DesenhoComponente from './DesenhoComponente'
-import { SeletorEstado, Selo, TEXTO_OCULTO, TITULO_INCOMPLETO, lerEstado, nomeBorne, useVisao } from './Guarda'
+import { LidoAs, SeletorEstado, Selo, TEXTO_OCULTO, TITULO_INCOMPLETO, lerEstado, nomeBorne, useVisao } from './Guarda'
+
+export const INCLUI_NAO_CONFIRMADA = 'Inclui ligação ainda não confirmada'
 
 export const AVISO_FIXO =
   'Antes de tocar: desligue todas as alimentações e a bateria da ERB, espere no mínimo 10 minutos e confirme a ausência de tensão. O QFB3 continua energizado com o QF desligado. Não toque nos bornes do motor de ímã permanente: ele gera tensão se girar.'
@@ -20,7 +22,7 @@ const juntar = (nomes: string[]) =>
 const data = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('pt-BR') : 'data não informada')
 
 export default function TelaBorne() {
-  const { quadro, ligacoes, textos, ocultos, admin } = useVisao()
+  const { quadro, ligacoes, textos, ocultos, admin, lidoEm } = useVisao()
   const { id } = useParams()
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
@@ -41,6 +43,8 @@ export default function TelaBorne() {
   const ir = (borne: number) => navigate(`/producao/borne/${borne}?estado=${estado}`)
   const resposta = montarResposta(origem.id, ligacoes, ocultos, estado)
   const destinos = [...new Set(resposta.diretos.map((p) => p.para))]
+  // Só o administrador recebe linha não confirmada; a resposta grande não pode parecer liberada sem aviso.
+  const incluiNaoConfirmada = admin && resposta.diretos.some((p) => p.ligacao.situacao !== 'confirmada')
 
   let principal: string
   if (resposta.semLiberacao) principal = TEXTO_OCULTO
@@ -110,7 +114,13 @@ export default function TelaBorne() {
             }`}
           >
             {principal}
+            {incluiNaoConfirmada && (
+              <span className="mt-2 block w-fit px-2 py-1 rounded border-2 border-dashed border-amber-400 bg-amber-100 font-sans text-base font-bold text-amber-950">
+                {INCLUI_NAO_CONFIRMADA}
+              </span>
+            )}
           </p>
+          <LidoAs quando={lidoEm} />
 
           {resposta.incompletos.length > 0 && (
             <section role="alert" className="p-3 rounded-lg border-2 border-red-300 bg-red-50 text-red-900 space-y-1">

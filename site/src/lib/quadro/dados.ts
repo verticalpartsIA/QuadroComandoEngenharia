@@ -41,14 +41,28 @@ const PAGINA = 1000
 
 type Faixa = (de: number, ate: number) => PromiseLike<{ data: unknown; error: unknown }>
 
-async function lerPaginas<T>(nome: string, faixa: Faixa): Promise<T[]> {
+/**
+ * Lê página a página até a página vazia. A chave de cada linha tem de crescer sempre, dentro da página e de uma
+ * página para a outra: um servidor que ignore o range devolve de novo o começo, e isso tem de ser erro, não um laço
+ * sem fim nem linhas repetidas.
+ */
+async function lerPaginas<T>(nome: string, faixa: Faixa, chave: (linha: unknown) => unknown): Promise<T[]> {
   const todas: T[] = []
+  let ultima = -Infinity
   // Uma página curta pode ser só o corte do servidor: avança pelo que chegou e só a página vazia encerra.
   for (let de = 0; ; ) {
     const { data, error } = await faixa(de, de + PAGINA - 1)
     if (error) throw error
     if (!Array.isArray(data)) throw new Error(`Leitura de ${nome} sem dados.`)
     if (!data.length) return todas
+    for (const linha of data) {
+      const k = linha === null || linha === undefined ? undefined : chave(linha)
+      if (typeof k !== 'number' || !Number.isFinite(k))
+        throw new Error(`Leitura de ${nome} em formato inesperado.`)
+      if (k <= ultima)
+        throw new Error(`Leitura de ${nome} fora de ordem: o servidor pode ter ignorado a paginação.`)
+      ultima = k
+    }
     todas.push(...(data as T[]))
     de += data.length
   }
@@ -57,15 +71,17 @@ async function lerPaginas<T>(nome: string, faixa: Faixa): Promise<T[]> {
 /** Tudo ou nada: qualquer erro lança, porque um quadro parcial esconderia ramos ou o aviso de caminho incompleto. */
 export async function lerQuadro(cliente: SupabaseClient): Promise<Quadro> {
   const ler = <T>(tabela: string, colunas: string, chave = 'id') =>
-    lerPaginas<T>(tabela, (de, ate) => cliente.from(tabela).select(colunas).order(chave).range(de, ate))
+    lerPaginas<T>(
+      tabela,
+      (de, ate) => cliente.from(tabela).select(colunas).order(chave).range(de, ate),
+      (linha) => (linha as Record<string, unknown>)[chave],
+    )
 
   const lerOcultos = async () => {
     const nome = 'quadro_bornes_incompletos'
     // Sem .order(): a função devolve números, sem coluna "id", e ela mesma já ordena.
-    const ids = await lerPaginas<unknown>(nome, (de, ate) => cliente.rpc(nome).range(de, ate))
-    if (!ids.every((id): id is number => typeof id === 'number'))
-      throw new Error(`Leitura de ${nome} em formato inesperado.`)
-    return ids
+    // A própria chave é o número: lerPaginas já recusa o que não for número crescente.
+    return lerPaginas<number>(nome, (de, ate) => cliente.rpc(nome).range(de, ate), (id) => id)
   }
 
   // São requisições separadas e a aprovação pode mudar entre elas. Os ocultos são lidos antes e depois das
