@@ -1,5 +1,6 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { PAPEIS_PRODUCAO } from '../pages/producao/Guarda';
 
 export default function Layout() {
   const logout = useAuthStore((s) => s.logout);
@@ -17,15 +18,21 @@ export default function Layout() {
     { to: '/assistente', label: 'Dúvidas' },
     { to: '/diagnostico', label: 'Diagnóstico & BOM NICE3000' },
     { to: '/configurador', label: 'Configurador & Fiação QDC' },
+    ...(role && PAPEIS_PRODUCAO.includes(role) ? [{ to: '/producao', label: 'Produção' }] : []),
     { to: '/qr-scan', label: 'QR Scan' },
     { to: '/reports', label: 'Relatórios' },
     ...(role === 'admin'
       ? [
           { to: '/pedidos', label: 'Pedidos' },
           { to: '/fichas', label: 'Fichas' },
+          { to: '/producao/conferencia', label: 'Conferência' },
         ]
       : []),
   ];
+  // O item mais específico ganha: em /producao/conferencia só "Conferência" fica marcado.
+  const ativo = (to: string) =>
+    location.pathname.startsWith(to) &&
+    !navItems.some((o) => o.to !== to && o.to.startsWith(to) && location.pathname.startsWith(o.to));
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
@@ -62,7 +69,7 @@ export default function Layout() {
             {/* Nav Links */}
             <div className="flex flex-wrap items-center gap-1 sm:gap-2">
               {navItems.map((item) => {
-                const isActive = location.pathname.startsWith(item.to);
+                const isActive = ativo(item.to);
                 return (
                   <Link
                     key={item.to}

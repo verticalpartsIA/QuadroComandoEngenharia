@@ -15,6 +15,11 @@ import Privacidade from './pages/acesso/Privacidade';
 import Pedidos from './pages/acesso/Pedidos';
 import Assistente from './pages/Assistente';
 import Fichas from './pages/Fichas';
+import Guarda from './pages/producao/Guarda';
+import Niveis from './pages/producao/Niveis';
+import Nivel from './pages/producao/Nivel';
+import TelaBorne from './pages/producao/TelaBorne';
+import Conferencia from './pages/producao/Conferencia';
 
 export default function App() {
   return (
@@ -45,6 +50,13 @@ export default function App() {
           <Route path="/pedidos" element={<Pedidos />} />
           <Route path="/assistente" element={<Assistente />} />
           <Route path="/fichas" element={<Fichas />} />
+          {/* Fora da Guarda: lê o quadro de novo a cada gravação sem perder filtros e avisos da tela */}
+          <Route path="/producao/conferencia" element={<Conferencia />} />
+          <Route path="/producao" element={<Guarda />}>
+            <Route index element={<Niveis />} />
+            <Route path="nivel/:numero" element={<Nivel />} />
+            <Route path="borne/:id" element={<TelaBorne />} />
+          </Route>
         </Route>
       </Route>
 
