@@ -36,20 +36,21 @@ export interface Quadro {
   ocultos: Set<number>
 }
 
-// Não pode passar do máximo de linhas por resposta do Supabase (max rows, 1000 por padrão): se o servidor
-// cortasse antes, a página cortada pareceria ser a última.
+// Linhas pedidas por vez. O servidor pode entregar menos (max rows do Supabase).
 const PAGINA = 1000
 
 type Faixa = (de: number, ate: number) => PromiseLike<{ data: unknown; error: unknown }>
 
 async function lerPaginas<T>(nome: string, faixa: Faixa): Promise<T[]> {
   const todas: T[] = []
-  for (let de = 0; ; de += PAGINA) {
+  // Uma página curta pode ser só o corte do servidor: avança pelo que chegou e só a página vazia encerra.
+  for (let de = 0; ; ) {
     const { data, error } = await faixa(de, de + PAGINA - 1)
     if (error) throw error
     if (!Array.isArray(data)) throw new Error(`Leitura de ${nome} sem dados.`)
+    if (!data.length) return todas
     todas.push(...(data as T[]))
-    if (data.length < PAGINA) return todas
+    de += data.length
   }
 }
 

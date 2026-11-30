@@ -20,10 +20,12 @@ const linhas = (n: number) => Array.from({ length: n }, (_, i) => ({ id: i + 1 }
 /**
  * Cliente falso: cada consulta registra as chamadas e responde com a fatia pedida em range.
  * `responder` troca a resposta de uma página; devolver undefined mantém a fatia normal.
+ * `maximo` imita o "max rows" do servidor, que corta a resposta sem avisar.
  */
 function falso(
   dados: Record<string, unknown[]> = {},
   responder: (nome: string, de: number) => Resposta | undefined = () => undefined,
+  maximo = 1000,
 ) {
   const chamadas: unknown[][] = []
   const consulta = (nome: string) => {
@@ -35,7 +37,8 @@ function falso(
             // Sem range o servidor cortaria a resposta sem avisar.
             if (!faixa) throw new Error(`${nome} lida sem range`)
             const [de, ate] = faixa
-            return responder(nome, de) ?? { data: (dados[nome] ?? []).slice(de, ate + 1), error: null }
+            const fatia = (dados[nome] ?? []).slice(de, Math.min(ate + 1, de + maximo))
+            return responder(nome, de) ?? { data: fatia, error: null }
           })
           .then(ok, falha),
     }
@@ -58,11 +61,26 @@ describe('lerQuadro', () => {
     const { cliente, de } = falso({ quadro_ligacoes: linhas(2500) })
     const quadro = await lerQuadro(cliente)
     expect(quadro.ligacoes).toEqual(linhas(2500))
-    expect(de('quadro_ligacoes', 'range')).toEqual([[0, 999], [1000, 1999], [2000, 2999]])
-    expect(de('quadro_ligacoes', 'order')).toEqual([['id'], ['id'], ['id']])
+    // Só a página vazia encerra; a seguinte começa depois do que de fato chegou.
+    expect(de('quadro_ligacoes', 'range')).toEqual([[0, 999], [1000, 1999], [2000, 2999], [2500, 3499]])
+    expect(de('quadro_ligacoes', 'order')).toEqual([['id'], ['id'], ['id'], ['id']])
   })
 
-  it('página cheia no fim pede mais uma', async () => {
+  it('servidor que corta em menos de 1000 linhas não encurta a leitura', async () => {
+    const ids = linhas(2500).map((l) => l.id)
+    const dados = { ...Object.fromEntries(TABELAS.map((t) => [t, linhas(2500)])), [RPC]: ids }
+    const { cliente, de } = falso(dados, undefined, 500)
+    const quadro = await lerQuadro(cliente)
+    for (const campo of ['componentes', 'bornes', 'ligacoes', 'textos', 'referencias', 'notas'] as const)
+      expect(quadro[campo]).toEqual(linhas(2500))
+    expect(quadro.ocultos).toEqual(new Set(ids))
+    const inicios = [0, 500, 1000, 1500, 2000, 2500]
+    expect(de('quadro_ligacoes', 'range')).toEqual(inicios.map((i) => [i, i + 999]))
+    // A função é lida duas vezes, antes e depois das tabelas.
+    expect(de(RPC, 'range')).toEqual([...inicios, ...inicios].map((i) => [i, i + 999]))
+  })
+
+  it('múltiplo exato da página termina na página vazia', async () => {
     const { cliente, de } = falso({ quadro_bornes: linhas(1000) })
     expect((await lerQuadro(cliente)).bornes).toHaveLength(1000)
     expect(de('quadro_bornes', 'range')).toEqual([[0, 999], [1000, 1999]])
@@ -88,7 +106,7 @@ describe('lerQuadro', () => {
       notas: [nota],
       ocultos: new Set([8, 9]),
     })
-    expect(de('quadro_ligacao_notas', 'order')).toEqual([['ligacao_id']])
+    expect(de('quadro_ligacao_notas', 'order')).toEqual([['ligacao_id'], ['ligacao_id']])
   })
 
   it('pagina os ramos ocultos sem pedir ordem: a função devolve números, já ordenados', async () => {
@@ -103,9 +121,9 @@ describe('lerQuadro', () => {
     // Estava oculta quando as ligações foram lidas e já não está quando a leitura termina, e o inverso.
     for (const oculta of ['antes', 'depois']) {
       let ligacoesLidas = false
-      const { cliente } = falso({}, (nome) => {
+      const { cliente } = falso({}, (nome, de) => {
         if (nome === 'quadro_ligacoes') ligacoesLidas = true
-        if (nome !== RPC) return undefined
+        if (nome !== RPC || de > 0) return undefined
         return { data: ligacoesLidas === (oculta === 'depois') ? [42] : [], error: null }
       })
       expect((await lerQuadro(cliente)).ocultos).toEqual(new Set([42]))
