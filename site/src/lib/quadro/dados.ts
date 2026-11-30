@@ -202,17 +202,33 @@ export async function salvarTexto(
   return voltou(resposta as Resposta)
 }
 
-/** Fonte e nota de uma ligação (só o administrador). true só se a linha voltou. */
+/**
+ * Fonte e nota de uma ligação (só o administrador). true só se a linha voltou.
+ * `anterior` é o que a tela leu: sem nota antes, só cria; com nota, só altera se ela continuar igual.
+ * Assim um formulário antigo não grava por cima do que outra pessoa registrou depois.
+ */
 export async function salvarNota(
   cliente: SupabaseClient,
   ligacaoId: number,
   campos: { fonte: string; nota: string },
+  anterior: { fonte: string; nota: string } | null,
 ): Promise<boolean> {
-  const resposta = await cliente
-    .from('quadro_ligacao_notas')
-    .upsert({ ligacao_id: ligacaoId, ...campos }, { onConflict: 'ligacao_id' })
-    .select('ligacao_id')
-  return voltou(resposta as Resposta)
+  const tabela = cliente.from('quadro_ligacao_notas')
+  if (!anterior) {
+    return voltou((await tabela.insert({ ligacao_id: ligacaoId, ...campos }).select('ligacao_id')) as Resposta)
+  }
+  const filtro = tabela.update(campos).eq('ligacao_id', ligacaoId) as unknown as Filtro
+  return voltou(await comoVisto(filtro, { fonte: anterior.fonte, nota: anterior.nota }).select('ligacao_id'))
+}
+
+/**
+ * true só se a ligação ainda está como a tela a mostrou. Usado quando só a fonte ou a nota mudam, para a
+ * evidência não ficar presa a uma fiação diferente da que a pessoa estava vendo.
+ */
+export async function ligacaoComoVista(cliente: SupabaseClient, id: number, visto: Visto): Promise<boolean> {
+  const filtro = cliente.from('quadro_ligacoes').select('id').eq('id', id) as unknown as Filtro & PromiseLike<Resposta>
+  // comoVisto só acrescenta filtros: o resultado continua sendo a mesma consulta, que se pode aguardar.
+  return voltou(await (comoVisto(filtro, visto) as typeof filtro))
 }
 
 export const FOTO_BUCKET = 'quadro-fotos'

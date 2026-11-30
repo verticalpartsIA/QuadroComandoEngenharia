@@ -5,7 +5,7 @@ import { supabase } from '../../auth/cliente'
 import { useAuthStore } from '../../store/authStore'
 import { acharBornes } from '../../lib/quadro/busca.ts'
 import {
-  enviarFoto, fotoAceita, mudarSituacao, salvarLigacao, salvarNota, salvarTexto, vistoDaLigacao, vistoDoTexto,
+  enviarFoto, fotoAceita, mudarSituacao, ligacaoComoVista, salvarLigacao, salvarNota, salvarTexto, vistoDaLigacao, vistoDoTexto,
   type ConteudoLigacao, type Nota, type Quadro, type Texto, type Visto,
 } from '../../lib/quadro/dados.ts'
 import { NIVEIS, type Estado, type Ligacao, type Situacao } from '../../lib/quadro/tipos.ts'
@@ -486,14 +486,17 @@ function EditorLigacao(p: PropsLista & { ligacao: Ligacao | null; nota: Nota | u
       if (!l) {
         const id = await salvarLigacao(c, null, conteudo)
         if (id === null) return { texto: 'A ligação não foi criada.', erro: true }
-        return (await salvarNota(c, id, { fonte, nota: textoNota }))
+        return (await salvarNota(c, id, { fonte, nota: textoNota }, null))
           ? { texto: `${rotulo}: criada. Fica a conferir.`, erro: false }
           : { texto: `${rotulo} foi salva sem a fonte. Abra a ligação em Editar e informe a fonte de novo.`, erro: true }
       }
       if (!mudou && !notaMudou) return { texto: 'Nada mudou.', erro: false }
       if (mudou && (await salvarLigacao(c, l.id, conteudo, vistoDaLigacao(l))) === null)
         return { texto: NAO_APLICADA, erro: true }
-      if (notaMudou && !(await salvarNota(c, l.id, { fonte, nota: textoNota })))
+      // Só fonte ou nota: a gravação acima não conferiu a ligação, então confere aqui.
+      if (!mudou && !(await ligacaoComoVista(c, l.id, vistoDaLigacao(l))))
+        return { texto: NAO_APLICADA, erro: true }
+      if (notaMudou && !(await salvarNota(c, l.id, { fonte, nota: textoNota }, nota ?? null)))
         return { texto: `${mudou ? 'A ligação foi salva, mas a' : 'A'} fonte e a nota não foram salvas.`, erro: true }
       return { texto: `${rotulo}: salva.${mudou ? ' Fica a conferir.' : ''}`, erro: false }
     })

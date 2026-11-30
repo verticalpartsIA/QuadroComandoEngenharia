@@ -2,7 +2,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it } from './vitest-minimo.ts'
 import {
-  FOTO_MAXIMO, enviarFoto, lerQuadro, mudarSituacao, salvarLigacao, salvarNota, salvarTexto, vistoDaLigacao, vistoDoTexto,
+  FOTO_MAXIMO, enviarFoto, lerQuadro, ligacaoComoVista, mudarSituacao, salvarLigacao, salvarNota, salvarTexto, vistoDaLigacao, vistoDoTexto,
   type Texto,
 } from '../src/lib/quadro/dados.ts'
 import type { Ligacao } from '../src/lib/quadro/tipos.ts'
@@ -357,15 +357,40 @@ describe('salvarTexto', () => {
 })
 
 describe('salvarNota', () => {
-  it('grava fonte e nota da ligação; true só se a linha voltar', async () => {
+  const campos = { fonte: 'Fonte inventada', nota: 'nova' }
+
+  it('sem nota lida antes, só cria: se outra pessoa já criou, não sobrescreve', async () => {
     const { cliente, chamadas } = gravador({ data: [{ ligacao_id: 9 }], error: null })
-    expect(await salvarNota(cliente, 9, { fonte: 'Fonte inventada', nota: '' })).toBe(true)
+    expect(await salvarNota(cliente, 9, campos, null)).toBe(true)
     expect(chamadas).toEqual([
-      ['from', 'quadro_ligacao_notas'],
-      ['upsert', { ligacao_id: 9, fonte: 'Fonte inventada', nota: '' }, { onConflict: 'ligacao_id' }],
-      ['select', 'ligacao_id'],
+      ['from', 'quadro_ligacao_notas'], ['insert', { ligacao_id: 9, ...campos }], ['select', 'ligacao_id'],
     ])
-    expect(await salvarNota(gravador({ data: [], error: null }).cliente, 9, { fonte: 'f', nota: '' })).toBe(false)
+    const duplicada = gravador({ data: null, error: { message: 'duplicate key' } })
+    expect(await salvarNota(duplicada.cliente, 9, campos, null)).toBe(false)
+  })
+
+  it('com nota lida antes, só altera se ela continuar como foi lida', async () => {
+    const { cliente, chamadas } = gravador({ data: [{ ligacao_id: 9 }], error: null })
+    expect(await salvarNota(cliente, 9, campos, { fonte: 'Fonte antiga', nota: '' })).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_ligacao_notas'], ['update', campos], ['eq', 'ligacao_id', 9],
+      ['eq', 'fonte', 'Fonte antiga'], ['eq', 'nota', ''], ['select', 'ligacao_id'],
+    ])
+    const mudada = gravador({ data: [], error: null })
+    expect(await salvarNota(mudada.cliente, 9, campos, { fonte: 'Fonte antiga', nota: '' })).toBe(false)
+  })
+})
+
+describe('ligacaoComoVista', () => {
+  it('true só se a linha ainda está como foi vista', async () => {
+    const { cliente, chamadas } = gravador({ data: [{ id: 3 }], error: null })
+    expect(await ligacaoComoVista(cliente, 3, vistoDaLigacao(ligacaoVista))).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_ligacoes'], ['select', 'id'], ['eq', 'id', 3], ...filtrosDaLigacaoVista,
+    ])
+    for (const resposta of [{ data: [], error: null }, { data: null, error: { message: 'falhou' } }]) {
+      expect(await ligacaoComoVista(gravador(resposta).cliente, 3, vistoDaLigacao(ligacaoVista))).toBe(false)
+    }
   })
 })
 
