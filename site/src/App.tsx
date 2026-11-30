@@ -5,9 +5,11 @@ import { useAuth } from './auth'
 import { redirecionar, type Area } from './lib/access'
 import { supabase } from './lib/supabase'
 import { Admin } from './pages/Admin'
-import { Aguardando, Assistente } from './pages/Area'
+import { Aguardando } from './pages/Area'
+import { Assistente } from './pages/Assistente'
 import { Confirmar } from './pages/Confirmar'
 import { Entrar, NovaSenha, Recuperar } from './pages/Entrar'
+import { Fichas } from './pages/Fichas'
 import { Inicio } from './pages/Inicio'
 import { PedirAcesso } from './pages/PedirAcesso'
 import { Privacidade } from './pages/Privacidade'
@@ -38,7 +40,13 @@ export function App() {
         <nav>
           {sessao ? (
             <>
-              {cadastro?.status === 'aprovado' && cadastro.role === 'admin' && <Link to="/admin">Pedidos</Link>}
+              {cadastro?.status === 'aprovado' && cadastro.role === 'admin' && (
+                <>
+                  <Link to="/assistente">Dúvidas</Link>
+                  <Link to="/admin">Pedidos</Link>
+                  <Link to="/fichas">Fichas</Link>
+                </>
+              )}
               <button
                 className="link"
                 onClick={async () => {
@@ -71,6 +79,7 @@ export function App() {
           <Route path="/aguardando" element={<Protegida area="aguardando"><Aguardando /></Protegida>} />
           <Route path="/assistente" element={<Protegida area="assistente"><Assistente /></Protegida>} />
           <Route path="/admin" element={<Protegida area="admin"><Admin /></Protegida>} />
+          <Route path="/fichas" element={<Protegida area="admin"><Fichas /></Protegida>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

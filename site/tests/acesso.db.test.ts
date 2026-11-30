@@ -1,44 +1,18 @@
 // Testa as regras de acesso num Postgres em memória (PGlite). Não toca no Supabase real.
-import { readFileSync, readdirSync } from 'node:fs'
-import { PGlite } from '@electric-sql/pglite'
 import { beforeAll, describe, expect, it } from 'vitest'
+import { criarBanco, type Banco } from './db'
 
 const ADMIN = '00000000-0000-0000-0000-00000000000a'
 const ANA = '00000000-0000-0000-0000-000000000001'
 const BIA = '00000000-0000-0000-0000-000000000002'
 
-let db: PGlite
-
-// Imita o mínimo do Supabase: papéis, auth.users e auth.uid().
-const BASE = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create schema auth;
-  create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}'::jsonb);
-  create function auth.uid() returns uuid language sql stable
-    as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
-  grant usage on schema auth to anon, authenticated;
-  grant execute on function auth.uid() to anon, authenticated;
-  grant usage on schema public to anon, authenticated;
-`
-
-async function como<T>(uid: string | null, sql: string) {
-  await db.exec(`set test.uid = '${uid ?? ''}'; set role ${uid ? 'authenticated' : 'anon'};`)
-  try {
-    return await db.query<T>(sql)
-  } finally {
-    await db.exec(`reset role; set test.uid = '';`)
-  }
-}
-
-const novo = (id: string, email: string, meta: object) =>
-  db.query('insert into auth.users values ($1, $2, $3)', [id, email, JSON.stringify(meta)])
+let db: Banco['db']
+let como: Banco['como']
 
 beforeAll(async () => {
-  db = new PGlite()
-  await db.exec(BASE)
-  const pasta = new URL('../supabase/migrations/', import.meta.url)
-  for (const f of readdirSync(pasta).sort()) await db.exec(readFileSync(new URL(f, pasta), 'utf8'))
+  const banco = await criarBanco()
+  ;({ db, como } = banco)
+  const { novo } = banco
   await novo(ADMIN, 'admin@exemplo.test', { full_name: 'Admin', requested_type: 'producao' })
   await db.exec(`update public.profiles set status = 'aprovado', role = 'admin' where id = '${ADMIN}'`)
   await novo(ANA, 'ana@exemplo.test', { full_name: 'Ana', requested_type: 'tecnico', status: 'aprovado', role: 'admin' })
