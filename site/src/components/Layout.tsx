@@ -14,11 +14,17 @@ export default function Layout() {
 
   const navItems = [
     { to: '/assets', label: 'Quadros / Ativos' },
+    { to: '/assistente', label: 'Dúvidas' },
     { to: '/diagnostico', label: 'Diagnóstico & BOM NICE3000' },
     { to: '/configurador', label: 'Configurador & Fiação QDC' },
     { to: '/qr-scan', label: 'QR Scan' },
     { to: '/reports', label: 'Relatórios' },
-    ...(role === 'admin' ? [{ to: '/pedidos', label: 'Pedidos' }] : []),
+    ...(role === 'admin'
+      ? [
+          { to: '/pedidos', label: 'Pedidos' },
+          { to: '/fichas', label: 'Fichas' },
+        ]
+      : []),
   ];
 
   return (

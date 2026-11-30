@@ -13,6 +13,8 @@ import PedirAcesso from './pages/acesso/PedirAcesso';
 import { Confirmar, NovaSenha, Recuperar } from './pages/acesso/Senha';
 import Privacidade from './pages/acesso/Privacidade';
 import Pedidos from './pages/acesso/Pedidos';
+import Assistente from './pages/Assistente';
+import Fichas from './pages/Fichas';
 
 export default function App() {
   return (
@@ -41,6 +43,8 @@ export default function App() {
           <Route path="/qr-scan" element={<QRScanPage />} />
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/pedidos" element={<Pedidos />} />
+          <Route path="/assistente" element={<Assistente />} />
+          <Route path="/fichas" element={<Fichas />} />
         </Route>
       </Route>
 
