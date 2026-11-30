@@ -13,9 +13,11 @@ export function acharBornes(texto: string, componentes: Componente[], bornes: Bo
   const doTermo = new Set(
     componentes.filter((c) => [c.codigo, ...c.apelidos].some((n) => normalizar(n) === primeiro)).map((c) => c.id),
   )
+  if (!primeiro) return []
+  // a marcação (posição) ou o rótulo gravado na peça
+  const casa = (b: Borne, termo: string) =>
+    normalizar(b.marcacao) === termo || (!!b.rotulo && normalizar(b.rotulo) === termo)
   return bornes.filter((b) =>
-    marcacao
-      ? doTermo.has(b.componente_id) && normalizar(b.marcacao) === marcacao
-      : doTermo.has(b.componente_id) || normalizar(b.marcacao) === primeiro,
+    marcacao ? doTermo.has(b.componente_id) && casa(b, marcacao) : doTermo.has(b.componente_id) || casa(b, primeiro),
   )
 }

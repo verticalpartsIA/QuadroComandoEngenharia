@@ -15,6 +15,8 @@ export interface Borne {
   id: number
   componente_id: number
   marcacao: string
+  /** O que está gravado na peça, quando difere da posição. */
+  rotulo?: string
   par: number
   lado: 0 | 1
 }

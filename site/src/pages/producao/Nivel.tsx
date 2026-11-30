@@ -1,6 +1,8 @@
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { NIVEIS } from '../../lib/quadro/tipos.ts'
 import DesenhoComponente from './DesenhoComponente'
+import FotoPeca from './FotoPeca'
+import ResumoBancada from './ResumoBancada'
 import { SeletorEstado, TEXTO_OCULTO, lerEstado, useVisao } from './Guarda'
 
 export default function Nivel() {
@@ -37,19 +39,57 @@ export default function Nivel() {
             </p>
           )}
           <div className="space-y-3">
-            {componentes.map((c) => (
-              <DesenhoComponente
-                key={c.id}
-                componente={c}
-                bornes={quadro.bornes}
-                ligacoes={ligacoes}
-                estado={estado}
-                marcados={[]}
-                admin={admin}
-                ocultos={ocultos}
-                aoEscolher={(b) => navigate(`/producao/borne/${b.id}?estado=${estado}`)}
-              />
-            ))}
+            {componentes.map((c) => {
+              const ir = (borne: number) => navigate(`/producao/borne/${borne}?estado=${estado}`)
+              const peca = quadro.pecas.find((p) => p.componente_id === c.id)
+              return (
+                <section key={c.id} className="space-y-2" aria-label={c.codigo}>
+                  {peca && (
+                    <FotoPeca
+                      componente={c}
+                      peca={peca}
+                      pontos={quadro.pontos}
+                      bornes={quadro.bornes}
+                      marcados={[]}
+                      ocultos={ocultos}
+                      aoEscolher={(b) => ir(b.id)}
+                    />
+                  )}
+                  <DesenhoComponente
+                    componente={c}
+                    bornes={quadro.bornes}
+                    ligacoes={ligacoes}
+                    estado={estado}
+                    marcados={[]}
+                    admin={admin}
+                    ocultos={ocultos}
+                    aoEscolher={(b) => ir(b.id)}
+                  />
+                  <details>
+                    <summary className="cursor-pointer text-sm font-semibold text-blue-900">
+                      Resumo para bancada de {c.codigo}
+                    </summary>
+                    <div className="mt-2">
+                      <ResumoBancada
+                        componente={c}
+                        bornes={quadro.bornes}
+                        componentes={quadro.componentes}
+                        ligacoes={ligacoes}
+                        ocultos={ocultos}
+                        admin={admin}
+                        aoEscolher={ir}
+                      />
+                    </div>
+                  </details>
+                  {admin && (
+                    <Link to={`/producao/foto/${c.id}`} className="inline-block text-sm font-medium text-blue-800 underline">
+                      {peca ? 'Foto e pontos de ' : 'Enviar foto de '}
+                      {c.codigo}
+                    </Link>
+                  )}
+                </section>
+              )
+            })}
           </div>
         </>
       )}

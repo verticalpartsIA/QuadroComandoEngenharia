@@ -19,6 +19,7 @@ import Guarda from './pages/producao/Guarda';
 import Niveis from './pages/producao/Niveis';
 import Nivel from './pages/producao/Nivel';
 import TelaBorne from './pages/producao/TelaBorne';
+import FotoEditor from './pages/producao/FotoEditor';
 import Conferencia from './pages/producao/Conferencia';
 
 export default function App() {
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/assistente" element={<Assistente />} />
           <Route path="/fichas" element={<Fichas />} />
           {/* Fora da Guarda: lê o quadro de novo a cada gravação sem perder filtros e avisos da tela */}
+          <Route path="/producao/foto/:componente" element={<FotoEditor />} />
           <Route path="/producao/conferencia" element={<Conferencia />} />
           <Route path="/producao" element={<Guarda />}>
             <Route index element={<Niveis />} />

@@ -16,6 +16,8 @@ const TABELAS = [
   'quadro_textos',
   'quadro_referencias',
   'quadro_ligacao_notas',
+  'quadro_pecas',
+  'quadro_pontos',
 ]
 const RPC = 'quadro_bornes_incompletos'
 
@@ -101,6 +103,8 @@ describe('lerQuadro', () => {
       quadro_textos: [{ id: 4 }],
       quadro_referencias: [{ id: 5 }],
       quadro_ligacao_notas: [nota],
+      quadro_pecas: [{ id: 6 }],
+      quadro_pontos: [{ id: 7 }],
       [RPC]: [8, 9],
     })
     expect(await lerQuadro(cliente)).toEqual({
@@ -110,6 +114,8 @@ describe('lerQuadro', () => {
       textos: [{ id: 4 }],
       referencias: [{ id: 5 }],
       notas: [nota],
+      pecas: [{ id: 6 }],
+      pontos: [{ id: 7 }],
       ocultos: new Set([8, 9]),
     })
     expect(de('quadro_ligacao_notas', 'order')).toEqual([['ligacao_id'], ['ligacao_id']])

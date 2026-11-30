@@ -1,6 +1,25 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Borne, Componente, Ligacao, Situacao } from './tipos.ts'
 
+/** Foto de uma peça. Fora do administrador, só chega a publicada. */
+export interface Peca {
+  id: number
+  componente_id: number
+  arquivo: string
+  largura: number
+  altura: number
+  publicada: boolean
+}
+
+/** Onde está um borne na foto: x e y são frações da largura e da altura. */
+export interface Ponto {
+  id: number
+  peca_id: number
+  borne_id: number
+  x: number
+  y: number
+}
+
 export interface Texto {
   id: number
   componente_id: number | null
@@ -32,6 +51,8 @@ export interface Quadro {
   textos: Texto[]
   referencias: Referencia[]
   notas: Nota[]
+  pecas: Peca[]
+  pontos: Ponto[]
   /** Bornes com ligação ainda não liberada. */
   ocultos: Set<number>
 }
@@ -87,9 +108,9 @@ export async function lerQuadro(cliente: SupabaseClient): Promise<Quadro> {
   // São requisições separadas e a aprovação pode mudar entre elas. Os ocultos são lidos antes e depois das
   // ligações: quem mudou de situação no meio fica com o aviso, em vez de sumir do caminho sem aviso.
   const ocultosAntes = await lerOcultos()
-  const [componentes, bornes, ligacoes, textos, referencias, notas] = await Promise.all([
+  const [componentes, bornes, ligacoes, textos, referencias, notas, pecas, pontos] = await Promise.all([
     ler<Componente>('quadro_componentes', 'id, codigo, nome, tipo_desenho, niveis, apelidos'),
-    ler<Borne>('quadro_bornes', 'id, componente_id, marcacao, par, lado'),
+    ler<Borne>('quadro_bornes', 'id, componente_id, marcacao, rotulo, par, lado'),
     ler<Ligacao>(
       'quadro_ligacoes',
       'id, borne_a, borne_b, tipo, fechado_em, cor, secao_mm2, comprimento_cm, numero_lista, situacao, ' +
@@ -98,10 +119,12 @@ export async function lerQuadro(cliente: SupabaseClient): Promise<Quadro> {
     ler<Texto>('quadro_textos', 'id, componente_id, borne_id, texto, situacao'),
     ler<Referencia>('quadro_referencias', 'id, nivel, tipo, documento, pagina, descricao'),
     ler<Nota>('quadro_ligacao_notas', 'ligacao_id, fonte, nota', 'ligacao_id'),
+    ler<Peca>('quadro_pecas', 'id, componente_id, arquivo, largura, altura, publicada'),
+    ler<Ponto>('quadro_pontos', 'id, peca_id, borne_id, x, y'),
   ])
   const ocultos = new Set([...ocultosAntes, ...(await lerOcultos())])
 
-  return { componentes, bornes, ligacoes, textos, referencias, notas, ocultos }
+  return { componentes, bornes, ligacoes, textos, referencias, notas, pecas, pontos, ocultos }
 }
 
 /**
@@ -259,4 +282,56 @@ export async function enviarFoto(cliente: SupabaseClient, ligacaoId: number, arq
   } catch {
     return null
   }
+}
+
+export const PECAS_BUCKET = 'quadro-pecas'
+const PECA_EXTENSAO: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+
+export const fotoDePecaAceita = (arquivo: Blob) => arquivo.type in PECA_EXTENSAO && arquivo.size <= FOTO_MAXIMO
+
+/** Endereço temporário (1 hora) da foto privada, ou null. O RLS decide quem consegue. */
+export async function urlDaPeca(cliente: SupabaseClient, arquivo: string): Promise<string | null> {
+  const { data, error } = await cliente.storage.from(PECAS_BUCKET).createSignedUrl(arquivo, 3600)
+  return error ? null : (data?.signedUrl ?? null)
+}
+
+/** Envia a foto de um componente (nova ou no lugar da atual). Trocar a foto apaga os pontos e despublica (gatilho). */
+export async function enviarPeca(
+  cliente: SupabaseClient,
+  componenteId: number,
+  pecaId: number | null,
+  arquivo: Blob,
+  tamanho: { largura: number; altura: number },
+): Promise<boolean> {
+  if (!fotoDePecaAceita(arquivo)) return false
+  const caminho = `componentes/${componenteId}/${crypto.randomUUID()}.${PECA_EXTENSAO[arquivo.type]}`
+  const { error } = await cliente.storage
+    .from(PECAS_BUCKET)
+    .upload(caminho, arquivo, { upsert: false, contentType: arquivo.type })
+  if (error) return false
+  const campos = { arquivo: caminho, ...tamanho }
+  const tabela = cliente.from('quadro_pecas')
+  const gravar =
+    pecaId === null ? tabela.insert({ componente_id: componenteId, ...campos }) : tabela.update(campos).eq('id', pecaId)
+  return voltou((await gravar.select('id')) as Resposta)
+}
+
+/** Marca ou move o ponto de um borne. Tira a foto do ar até ser publicada de novo (gatilho). */
+export async function salvarPonto(
+  cliente: SupabaseClient,
+  ponto: { peca_id: number; borne_id: number; x: number; y: number },
+): Promise<boolean> {
+  const resposta = await cliente.from('quadro_pontos').upsert(ponto, { onConflict: 'peca_id,borne_id' }).select('id')
+  return voltou(resposta as Resposta)
+}
+
+/** Publica só se a foto ainda for a que a pessoa conferiu. */
+export async function publicarPeca(cliente: SupabaseClient, id: number, arquivo: string): Promise<boolean> {
+  const resposta = await cliente
+    .from('quadro_pecas')
+    .update({ publicada: true })
+    .eq('id', id)
+    .eq('arquivo', arquivo)
+    .select('id')
+  return voltou(resposta as Resposta)
 }
