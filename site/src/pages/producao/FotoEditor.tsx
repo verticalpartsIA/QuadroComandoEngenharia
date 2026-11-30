@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { supabase } from '../../auth/cliente'
 import { useAuthStore } from '../../store/authStore'
 import { enviarPeca, fotoDePecaAceita, publicarPeca, salvarPonto } from '../../lib/quadro/dados.ts'
+import { bornesSemPonto } from '../../lib/quadro/pontos.ts'
 import { BOTAO_PRINCIPAL, Carregando, ErroDeLeitura, useLeitura } from './Guarda'
 import FotoPeca, { rotuloDoPonto } from './FotoPeca'
 
@@ -41,6 +42,8 @@ export default function FotoEditor() {
   const bornes = quadro.bornes.filter((b) => b.componente_id === componente.id).sort((a, b) => a.par - b.par || a.lado - b.lado)
   const peca = quadro.pecas.find((p) => p.componente_id === componente.id) ?? null
   const marcados = new Set(quadro.pontos.filter((p) => p.peca_id === peca?.id).map((p) => p.borne_id))
+  // o técnico escolhe o borne tocando na foto: publicada, ela precisa ter um ponto em cada um
+  const faltam = peca ? bornesSemPonto(bornes, quadro.pontos, peca.id) : bornes
 
   async function executar(acao: () => Promise<boolean>, certo: string) {
     if (ocupado) return
@@ -74,7 +77,7 @@ export default function FotoEditor() {
   }
 
   function publicar() {
-    if (!supabase || !peca) return
+    if (!supabase || !peca || faltam.length > 0) return
     if (!window.confirm(`Conferiu que cada ponto está sobre o borne certo? A foto de ${componente!.codigo} passa a aparecer para o chão de fábrica.`))
       return
     void executar(() => publicarPeca(supabase!, peca.id, peca.arquivo), 'Foto publicada.')
@@ -116,7 +119,17 @@ export default function FotoEditor() {
             marcados={escolhido === null ? [] : [escolhido]}
             aoTocarFoto={marcar}
           />
-          <button type="button" className={BOTAO_PRINCIPAL} disabled={ocupado || peca.publicada || marcados.size === 0} onClick={publicar}>
+          {faltam.length > 0 && (
+            <p className="text-sm font-medium text-red-700">
+              Para publicar, falta marcar: {faltam.map(rotuloDoPonto).join(', ')}
+            </p>
+          )}
+          <button
+            type="button"
+            className={`${BOTAO_PRINCIPAL} disabled:opacity-50`}
+            disabled={ocupado || peca.publicada || bornes.length === 0 || faltam.length > 0}
+            onClick={publicar}
+          >
             Publicar foto
           </button>
         </>

@@ -2,6 +2,7 @@
 import { describe, expect, it } from './vitest-minimo.ts'
 import { ramos, caminhos } from '../src/lib/quadro/caminhos.ts'
 import { resumoBancada } from '../src/lib/quadro/resumo.ts'
+import { bornesSemPonto } from '../src/lib/quadro/pontos.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
 import type { Borne, Componente, Ligacao } from '../src/lib/quadro/tipos.ts'
 
@@ -84,5 +85,22 @@ describe('busca pelo rótulo gravado na peça', () => {
 
   it('rótulo vazio não casa com termo vazio', () => {
     expect(acharBornes('', componentes, bornes)).toEqual([])
+  })
+})
+
+describe('publicar a foto exige um ponto em cada borne', () => {
+  const doAA = bornes.filter((b) => b.componente_id === 1)
+  const ponto = (peca_id: number, borne_id: number) => ({ id: borne_id, peca_id, borne_id, x: 0.5, y: 0.5 })
+
+  it('com um só marcado, lista os que faltam', () => {
+    expect(bornesSemPonto(doAA, [ponto(7, 11)], 7).map((b) => b.id)).toEqual([12, 13])
+  })
+
+  it('ponto de outra foto não conta', () => {
+    expect(bornesSemPonto(doAA, [ponto(8, 11), ponto(7, 12), ponto(7, 13)], 7).map((b) => b.id)).toEqual([11])
+  })
+
+  it('todos marcados: não falta nenhum', () => {
+    expect(bornesSemPonto(doAA, [ponto(7, 11), ponto(7, 12), ponto(7, 13)], 7)).toEqual([])
   })
 })
