@@ -88,14 +88,143 @@ export async function lerQuadro(cliente: SupabaseClient): Promise<Quadro> {
   return { componentes, bornes, ligacoes, textos, referencias, notas, ocultos }
 }
 
-/** true só se o banco gravou. */
+/**
+ * O que o administrador viu de uma linha. Uma gravação com o visto só vale se a linha ainda estiver assim no banco:
+ * se outra aba ou outro administrador a mudou, nada é gravado e a tela avisa, em vez de confirmar o que ninguém viu.
+ */
+export type Visto = Record<string, string | number | null | readonly string[]>
+
+export type ConteudoLigacao = Pick<
+  Ligacao,
+  'borne_a' | 'borne_b' | 'tipo' | 'fechado_em' | 'cor' | 'secao_mm2' | 'comprimento_cm' | 'numero_lista'
+>
+
+export const vistoDaLigacao = (l: Ligacao): Visto => ({
+  borne_a: l.borne_a,
+  borne_b: l.borne_b,
+  tipo: l.tipo,
+  fechado_em: l.fechado_em,
+  cor: l.cor,
+  secao_mm2: l.secao_mm2,
+  comprimento_cm: l.comprimento_cm,
+  numero_lista: l.numero_lista,
+  situacao: l.situacao,
+})
+
+export const vistoDoTexto = (t: Texto): Visto => ({
+  componente_id: t.componente_id,
+  borne_id: t.borne_id,
+  texto: t.texto,
+  situacao: t.situacao,
+})
+
+type Resposta = { data: unknown[] | null; error: unknown }
+interface Filtro {
+  eq(coluna: string, valor: unknown): Filtro
+  is(coluna: string, valor: null): Filtro
+  select(colunas: string): PromiseLike<Resposta>
+}
+
+// Literal de array do Postgres, na ordem em que a lista chegou: é a mesma ordem que está gravada.
+const literalDeLista = (lista: readonly string[]) =>
+  `{${lista.map((v) => `"${v.replace(/["\\]/g, '\\$&')}"`).join(',')}}`
+
+function comoVisto(filtro: Filtro, visto: Visto | undefined): Filtro {
+  for (const [coluna, valor] of Object.entries(visto ?? {})) {
+    if (valor === null) filtro = filtro.is(coluna, null)
+    else if (Array.isArray(valor)) filtro = filtro.eq(coluna, literalDeLista(valor))
+    else filtro = filtro.eq(coluna, valor)
+  }
+  return filtro
+}
+
+// Com RLS uma negação não é erro: só se a linha voltar a mudança foi aplicada.
+const voltou = ({ data, error }: Resposta) => !error && !!data?.length
+
+function alterar(cliente: SupabaseClient, tabela: string, id: number, campos: object, visto?: Visto) {
+  const filtro = cliente.from(tabela).update(campos).eq('id', id) as unknown as Filtro
+  return comoVisto(filtro, visto).select('id')
+}
+
+/** true só se o banco gravou. Com o visto, só grava se a linha ainda estiver como foi vista. */
 export async function mudarSituacao(
   cliente: SupabaseClient,
   tabela: 'quadro_ligacoes' | 'quadro_textos',
   id: number,
-  campos: { situacao: Situacao; observacao_confirmacao?: string; foto_path?: string },
+  campos: { situacao: Situacao; observacao_confirmacao?: string; foto_path?: string | null },
+  visto?: Visto,
 ): Promise<boolean> {
-  // Com RLS uma negação não é erro: só se a linha voltar a mudança foi aplicada.
-  const { data, error } = await cliente.from(tabela).update(campos).eq('id', id).select('id')
-  return !error && !!data?.length
+  return voltou(await alterar(cliente, tabela, id, campos, visto))
+}
+
+/** Cria (id null) ou altera uma ligação. Devolve o id só se a linha voltou: é com ele que a fonte é gravada. */
+export async function salvarLigacao(
+  cliente: SupabaseClient,
+  id: number | null,
+  campos: Partial<ConteudoLigacao>,
+  visto?: Visto,
+): Promise<number | null> {
+  const resposta = (
+    id === null
+      ? await cliente.from('quadro_ligacoes').insert(campos).select('id')
+      : await alterar(cliente, 'quadro_ligacoes', id, campos, visto)
+  ) as Resposta
+  return voltou(resposta) ? (resposta.data![0] as { id: number }).id : null
+}
+
+/** Cria (id null) ou altera um texto "o que faz". true só se a linha voltou. */
+export async function salvarTexto(
+  cliente: SupabaseClient,
+  id: number | null,
+  campos: Partial<Pick<Texto, 'componente_id' | 'borne_id' | 'texto'>>,
+  visto?: Visto,
+): Promise<boolean> {
+  const resposta =
+    id === null
+      ? await cliente.from('quadro_textos').insert(campos).select('id')
+      : await alterar(cliente, 'quadro_textos', id, campos, visto)
+  return voltou(resposta as Resposta)
+}
+
+/** Fonte e nota de uma ligação (só o administrador). true só se a linha voltou. */
+export async function salvarNota(
+  cliente: SupabaseClient,
+  ligacaoId: number,
+  campos: { fonte: string; nota: string },
+): Promise<boolean> {
+  const resposta = await cliente
+    .from('quadro_ligacao_notas')
+    .upsert({ ligacao_id: ligacaoId, ...campos }, { onConflict: 'ligacao_id' })
+    .select('ligacao_id')
+  return voltou(resposta as Resposta)
+}
+
+export const FOTO_BUCKET = 'quadro-fotos'
+/** Os mesmos limites do bucket (migração 20261130000002_quadro_fotos.sql). */
+export const FOTO_MAXIMO = 10 * 1024 * 1024
+const FOTO_EXTENSAO: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/heic': 'heic',
+  'image/heif': 'heif',
+}
+
+export const fotoAceita = (arquivo: Blob) => arquivo.type in FOTO_EXTENSAO && arquivo.size <= FOTO_MAXIMO
+
+/**
+ * Envia a foto de conferência de uma ligação ao bucket privado e devolve o caminho, ou null se não foi enviada.
+ * O nome é sempre novo e nada é sobrescrito: a foto de uma confirmação anterior continua no histórico.
+ */
+export async function enviarFoto(cliente: SupabaseClient, ligacaoId: number, arquivo: Blob): Promise<string | null> {
+  if (!fotoAceita(arquivo)) return null
+  const caminho = `ligacoes/${ligacaoId}/${crypto.randomUUID()}.${FOTO_EXTENSAO[arquivo.type]}`
+  try {
+    const { error } = await cliente.storage
+      .from(FOTO_BUCKET)
+      .upload(caminho, arquivo, { upsert: false, contentType: arquivo.type })
+    return error ? null : caminho
+  } catch {
+    return null
+  }
 }

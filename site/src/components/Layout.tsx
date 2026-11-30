@@ -25,9 +25,14 @@ export default function Layout() {
       ? [
           { to: '/pedidos', label: 'Pedidos' },
           { to: '/fichas', label: 'Fichas' },
+          { to: '/producao/conferencia', label: 'Conferência' },
         ]
       : []),
   ];
+  // O item mais específico ganha: em /producao/conferencia só "Conferência" fica marcado.
+  const ativo = (to: string) =>
+    location.pathname.startsWith(to) &&
+    !navItems.some((o) => o.to !== to && o.to.startsWith(to) && location.pathname.startsWith(o.to));
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
@@ -64,7 +69,7 @@ export default function Layout() {
             {/* Nav Links */}
             <div className="flex flex-wrap items-center gap-1 sm:gap-2">
               {navItems.map((item) => {
-                const isActive = location.pathname.startsWith(item.to);
+                const isActive = ativo(item.to);
                 return (
                   <Link
                     key={item.to}

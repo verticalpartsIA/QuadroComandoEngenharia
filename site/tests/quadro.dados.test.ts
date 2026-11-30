@@ -1,7 +1,11 @@
 // Leitura e aprovação das telas do quadro. Todos os dados aqui são inventados (o repositório é público).
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it } from './vitest-minimo.ts'
-import { lerQuadro, mudarSituacao } from '../src/lib/quadro/dados.ts'
+import {
+  FOTO_MAXIMO, enviarFoto, lerQuadro, mudarSituacao, salvarLigacao, salvarNota, salvarTexto, vistoDaLigacao, vistoDoTexto,
+  type Texto,
+} from '../src/lib/quadro/dados.ts'
+import type { Ligacao } from '../src/lib/quadro/tipos.ts'
 
 type Resposta = { data: unknown; error: unknown }
 
@@ -202,5 +206,158 @@ describe('mudarSituacao', () => {
   it('com erro, não conta como aplicada', async () => {
     const { cliente } = gravacao({ data: null, error: { message: 'falhou' } })
     expect(await mudarSituacao(cliente, 'quadro_ligacoes', 3, { situacao: 'arquivada' })).toBe(false)
+  })
+
+  it('só grava se a linha ainda estiver como o administrador a viu', async () => {
+    const { cliente, chamadas } = gravador({ data: [{ id: 3 }], error: null })
+    const campos = { situacao: 'confirmada' as const, observacao_confirmacao: '', foto_path: null }
+    expect(await mudarSituacao(cliente, 'quadro_ligacoes', 3, campos, vistoDaLigacao(ligacaoVista))).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_ligacoes'], ['update', campos], ['eq', 'id', 3], ...filtrosDaLigacaoVista, ['select', 'id'],
+    ])
+  })
+})
+
+/** Ligação inventada, como chegou do banco. */
+const ligacaoVista: Ligacao = {
+  id: 3, borne_a: 11, borne_b: 12, tipo: 'contato', fechado_em: ['viagem', 'parado'], cor: null, secao_mm2: 1.5,
+  comprimento_cm: null, numero_lista: 4, situacao: 'a_conferir', confirmada_por_nome: null, confirmada_em: null,
+}
+// null pede "is"; a lista vai como literal de array do Postgres, na ordem em que chegou.
+const filtrosDaLigacaoVista = [
+  ['eq', 'borne_a', 11], ['eq', 'borne_b', 12], ['eq', 'tipo', 'contato'], ['eq', 'fechado_em', '{"viagem","parado"}'],
+  ['is', 'cor', null], ['eq', 'secao_mm2', 1.5], ['is', 'comprimento_cm', null], ['eq', 'numero_lista', 4],
+  ['eq', 'situacao', 'a_conferir'],
+]
+
+/** Cliente falso de gravação: registra a cadeia de chamadas e responde no fim. */
+function gravador(resposta: Resposta, upload: Resposta = { data: { path: 'x' }, error: null }) {
+  const chamadas: unknown[][] = []
+  const consulta: Record<string, unknown> = {
+    then: (ok: (v: Resposta) => unknown) => Promise.resolve(resposta).then(ok),
+  }
+  for (const metodo of ['insert', 'update', 'upsert', 'eq', 'is', 'select'])
+    consulta[metodo] = (...args: unknown[]) => {
+      chamadas.push([metodo, ...args])
+      return consulta
+    }
+  const cliente = {
+    from: (tabela: string) => {
+      chamadas.push(['from', tabela])
+      return consulta
+    },
+    storage: {
+      from: (bucket: string) => ({
+        upload: async (...args: unknown[]) => {
+          chamadas.push(['upload', bucket, ...args])
+          return upload
+        },
+      }),
+    },
+  }
+  return { cliente: cliente as unknown as SupabaseClient, chamadas }
+}
+
+describe('vistos', () => {
+  it('a ligação vista leva o conteúdo e a situação, sem quem confirmou', () => {
+    expect(vistoDaLigacao(ligacaoVista)).toEqual({
+      borne_a: 11, borne_b: 12, tipo: 'contato', fechado_em: ['viagem', 'parado'], cor: null, secao_mm2: 1.5,
+      comprimento_cm: null, numero_lista: 4, situacao: 'a_conferir',
+    })
+  })
+
+  it('o texto visto leva o alvo, o texto e a situação', () => {
+    const texto: Texto = { id: 5, componente_id: 2, borne_id: null, texto: 'Faz algo', situacao: 'em_conflito' }
+    expect(vistoDoTexto(texto)).toEqual({ componente_id: 2, borne_id: null, texto: 'Faz algo', situacao: 'em_conflito' })
+  })
+})
+
+describe('salvarLigacao', () => {
+  const campos = { borne_a: 11, borne_b: 12, tipo: 'fio' as const, fechado_em: [], cor: 'azul', secao_mm2: 1.5,
+    comprimento_cm: 30, numero_lista: 7 }
+
+  it('cria e devolve o id da linha que voltou', async () => {
+    const { cliente, chamadas } = gravador({ data: [{ id: 9 }], error: null })
+    expect(await salvarLigacao(cliente, null, campos)).toBe(9)
+    expect(chamadas).toEqual([['from', 'quadro_ligacoes'], ['insert', campos], ['select', 'id']])
+  })
+
+  it('altera só a linha como foi vista', async () => {
+    const { cliente, chamadas } = gravador({ data: [{ id: 3 }], error: null })
+    expect(await salvarLigacao(cliente, 3, campos, vistoDaLigacao(ligacaoVista))).toBe(3)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_ligacoes'], ['update', campos], ['eq', 'id', 3], ...filtrosDaLigacaoVista, ['select', 'id'],
+    ])
+  })
+
+  it('negação, linha mudada ou erro: null', async () => {
+    for (const resposta of [{ data: [], error: null }, { data: null, error: { message: 'falhou' } }]) {
+      expect(await salvarLigacao(gravador(resposta).cliente, 3, campos)).toBeNull()
+      expect(await salvarLigacao(gravador(resposta).cliente, null, campos)).toBeNull()
+    }
+  })
+})
+
+describe('salvarTexto', () => {
+  it('cria; altera só como foi visto; true só se a linha voltar', async () => {
+    const novo = gravador({ data: [{ id: 5 }], error: null })
+    expect(await salvarTexto(novo.cliente, null, { borne_id: 11, texto: 'Faz algo' })).toBe(true)
+    expect(novo.chamadas).toEqual([
+      ['from', 'quadro_textos'], ['insert', { borne_id: 11, texto: 'Faz algo' }], ['select', 'id'],
+    ])
+
+    const visto = { id: 5, componente_id: null, borne_id: 11, texto: 'Faz algo', situacao: 'confirmada' as const }
+    const alterado = gravador({ data: [{ id: 5 }], error: null })
+    expect(await salvarTexto(alterado.cliente, 5, { texto: 'Faz outra coisa' }, vistoDoTexto(visto))).toBe(true)
+    expect(alterado.chamadas).toEqual([
+      ['from', 'quadro_textos'], ['update', { texto: 'Faz outra coisa' }], ['eq', 'id', 5],
+      ['is', 'componente_id', null], ['eq', 'borne_id', 11], ['eq', 'texto', 'Faz algo'], ['eq', 'situacao', 'confirmada'],
+      ['select', 'id'],
+    ])
+
+    expect(await salvarTexto(gravador({ data: [], error: null }).cliente, 5, { texto: 'x' })).toBe(false)
+    expect(await salvarTexto(gravador({ data: null, error: { message: 'falhou' } }).cliente, null, { texto: 'x' }))
+      .toBe(false)
+  })
+})
+
+describe('salvarNota', () => {
+  it('grava fonte e nota da ligação; true só se a linha voltar', async () => {
+    const { cliente, chamadas } = gravador({ data: [{ ligacao_id: 9 }], error: null })
+    expect(await salvarNota(cliente, 9, { fonte: 'Fonte inventada', nota: '' })).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_ligacao_notas'],
+      ['upsert', { ligacao_id: 9, fonte: 'Fonte inventada', nota: '' }, { onConflict: 'ligacao_id' }],
+      ['select', 'ligacao_id'],
+    ])
+    expect(await salvarNota(gravador({ data: [], error: null }).cliente, 9, { fonte: 'f', nota: '' })).toBe(false)
+  })
+})
+
+describe('enviarFoto', () => {
+  const foto = (tipo: string, tamanho = 10) => new Blob([new Uint8Array(tamanho)], { type: tipo })
+
+  it('envia ao bucket privado com nome novo, sem sobrescrever, e devolve o caminho', async () => {
+    const { cliente, chamadas } = gravador({ data: null, error: null }, { data: { path: 'qualquer' }, error: null })
+    const caminho = await enviarFoto(cliente, 7, foto('image/jpeg'))
+    expect(typeof caminho).toBe('string')
+    expect(/^ligacoes\/7\/[\w-]+\.jpg$/.test(caminho!)).toBe(true)
+    expect(chamadas).toHaveLength(1)
+    const [acao, bucket, nome, , opcoes] = chamadas[0]
+    expect([acao, bucket, nome, opcoes]).toEqual(['upload', 'quadro-fotos', caminho, { upsert: false, contentType: 'image/jpeg' }])
+
+    // dois envios da mesma ligação não usam o mesmo nome
+    expect(await enviarFoto(cliente, 7, foto('image/jpeg')) === caminho).toBe(false)
+  })
+
+  it('falha no envio, tipo que não é foto ou arquivo grande demais: null', async () => {
+    const falhou = gravador({ data: null, error: null }, { data: null, error: { message: 'falhou' } })
+    expect(await enviarFoto(falhou.cliente, 7, foto('image/png'))).toBeNull()
+
+    for (const arquivo of [foto('application/pdf'), foto('image/jpeg', FOTO_MAXIMO + 1)]) {
+      const { cliente, chamadas } = gravador({ data: null, error: null })
+      expect(await enviarFoto(cliente, 7, arquivo)).toBeNull()
+      expect(chamadas).toEqual([])
+    }
   })
 })

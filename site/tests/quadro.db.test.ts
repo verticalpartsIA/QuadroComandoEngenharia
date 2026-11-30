@@ -371,6 +371,22 @@ describe('quadro', () => {
     await expect(criarTexto('borne_id', borne['AA 1'])).rejects.toThrow(/duplicate key/)
   })
 
+  // O mesmo filtro que a tela de conferência manda (dados.ts, comoVisto): literal de array, "is null", número.
+  it('confirmar com o filtro do que foi visto não grava se a linha mudou', async () => {
+    await mudar(contato.id, `fechado_em = '{viagem,parado}', secao_mm2 = 1.50`)
+    const visto = `fechado_em = '{"viagem","parado"}' and cor is null and secao_mm2 = '1.5'
+      and comprimento_cm is null and situacao = 'a_conferir'`
+    const confirmarVisto = () =>
+      linhas(ADMIN, `update public.quadro_ligacoes set situacao = 'confirmada', observacao_confirmacao = '',
+        foto_path = null where id = ${contato.id} and ${visto} returning situacao`)
+
+    await mudar(contato.id, `cor = 'azul'`) // outra aba mudou a cor
+    expect(await confirmarVisto()).toEqual([])
+    await mudar(contato.id, 'cor = null')
+    expect(await confirmarVisto()).toEqual([{ situacao: 'confirmada' }])
+    expect(await confirmarVisto()).toEqual([]) // já não está "a conferir"
+  })
+
   it('nota e histórico só o administrador lê', async () => {
     await confirmar(fio.id)
     await banco.como(
@@ -392,5 +408,41 @@ describe('quadro', () => {
     ).rejects.toThrow(/permission denied/)
     await expect(banco.como(ADMIN, `update public.quadro_ligacao_versoes set dados = '{}'`))
       .rejects.toThrow(/permission denied/)
+  })
+})
+
+describe('fotos da conferência', () => {
+  const objetos = (uid: string | null) =>
+    linhas(uid, `select name from storage.objects where bucket_id = 'quadro-fotos' order by name`)
+  const enviar = (uid: string | null, nome: string, bucket = 'quadro-fotos') =>
+    banco.como(uid, `insert into storage.objects (bucket_id, name) values ('${bucket}', '${nome}') returning name`)
+
+  beforeEach(async () => {
+    await banco.db.exec('delete from storage.objects')
+  })
+
+  it('fotos: só o administrador grava e lê, e o bucket é privado', async () => {
+    const [bucket] = (await banco.db.query<Linha>(`select * from storage.buckets where id = 'quadro-fotos'`)).rows
+    expect(bucket).toMatchObject({ public: false })
+
+    await enviar(ADMIN, 'ligacoes/1/foto.jpg')
+    expect(await objetos(ADMIN)).toEqual([{ name: 'ligacoes/1/foto.jpg' }])
+
+    for (const uid of [TECNICO, PRODUCAO, CLIENTE, PENDENTE, null]) {
+      expect(await objetos(uid)).toEqual([])
+      await expect(enviar(uid, 'ligacoes/1/outra.jpg')).rejects.toThrow(/row-level security/)
+    }
+    expect(await objetos(ADMIN)).toEqual([{ name: 'ligacoes/1/foto.jpg' }])
+  })
+
+  it('fotos: ninguém troca nem apaga a prova, e o administrador não grava em outro bucket', async () => {
+    await banco.db.exec(`insert into storage.buckets (id, name) values ('outro', 'outro') on conflict do nothing`)
+    await enviar(ADMIN, 'ligacoes/1/foto.jpg')
+    for (const uid of [ADMIN, TECNICO]) {
+      expect(await linhas(uid, `update storage.objects set name = 'trocada.jpg' returning name`)).toEqual([])
+      expect(await linhas(uid, 'delete from storage.objects returning name')).toEqual([])
+    }
+    await expect(enviar(ADMIN, 'x.jpg', 'outro')).rejects.toThrow(/row-level security/)
+    expect(await objetos(ADMIN)).toEqual([{ name: 'ligacoes/1/foto.jpg' }])
   })
 })

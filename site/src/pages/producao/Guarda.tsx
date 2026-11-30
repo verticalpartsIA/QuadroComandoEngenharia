@@ -45,11 +45,28 @@ export const useVisao = () => useOutletContext<Visao>()
 /** Rota-mãe das telas de produção: confere o papel e lê o quadro de novo a cada tela. */
 export default function Guarda() {
   const papel = useAuthStore((s) => s.role)
-  const carregar = useContext(CarregarQuadro)
   const { pathname } = useLocation()
   const [tentativa, setTentativa] = useState(0)
-  // Cada leitura fica presa à tela e à tentativa que a pediram: a tela nova nunca mostra dados da leitura anterior.
-  const chave = `${tentativa}:${pathname}`
+  const pode = !!papel && PAPEIS_PRODUCAO.includes(papel)
+  const quadro = useLeitura(`${tentativa}:${pathname}`, pode)
+
+  if (!pode) return <Navigate to="/assets" replace />
+
+  return (
+    <div className="p-4 max-w-3xl mx-auto w-full break-words">
+      {quadro === null && <Carregando />}
+      {quadro === 'erro' && <ErroDeLeitura tentar={() => setTentativa((t) => t + 1)} />}
+      {quadro && quadro !== 'erro' && <Outlet context={montarVisao(quadro, papel === 'admin')} />}
+    </div>
+  )
+}
+
+/**
+ * Lê o quadro para a chave dada. Cada leitura fica presa à chave que a pediu: com chave nova, a leitura anterior é
+ * descartada na hora e nada dela aparece como atual (null até a nova chegar).
+ */
+export function useLeitura(chave: string, pode: boolean): Quadro | 'erro' | null {
+  const carregar = useContext(CarregarQuadro)
   const [lido, setLido] = useState<{ chave: string; q: Quadro | 'erro' } | null>(null)
   // Ao mudar de tela, o resultado guardado é descartado na hora: voltar à tela anterior não reaproveita a leitura antiga.
   const [chaveVista, setChaveVista] = useState(chave)
@@ -57,9 +74,7 @@ export default function Guarda() {
     setChaveVista(chave)
     setLido(null)
   }
-  const quadro = chaveVista === chave && lido?.chave === chave ? lido.q : null
   const pedido = useRef(0)
-  const pode = !!papel && PAPEIS_PRODUCAO.includes(papel)
 
   useEffect(() => {
     if (!pode) return
@@ -70,22 +85,20 @@ export default function Guarda() {
     )
   }, [carregar, chave, pode])
 
-  if (!pode) return <Navigate to="/assets" replace />
+  return chaveVista === chave && lido?.chave === chave ? lido.q : null
+}
 
+export const Carregando = () => <p role="status" className="text-slate-600">Carregando…</p>
+
+export function ErroDeLeitura({ tentar }: { tentar: () => void }) {
   return (
-    <div className="p-4 max-w-3xl mx-auto w-full break-words">
-      {quadro === null && <p role="status" className="text-slate-600">Carregando…</p>}
-      {quadro === 'erro' && (
-        <div className="space-y-3">
-          <p role="alert" className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700">
-            Não foi possível carregar. Tente novamente.
-          </p>
-          <button className={BOTAO_PRINCIPAL} onClick={() => setTentativa((t) => t + 1)}>
-            Tentar de novo
-          </button>
-        </div>
-      )}
-      {quadro && quadro !== 'erro' && <Outlet context={montarVisao(quadro, papel === 'admin')} />}
+    <div className="space-y-3">
+      <p role="alert" className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700">
+        Não foi possível carregar. Tente novamente.
+      </p>
+      <button className={BOTAO_PRINCIPAL} onClick={tentar}>
+        Tentar de novo
+      </button>
     </div>
   )
 }
