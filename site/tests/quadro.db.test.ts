@@ -243,6 +243,28 @@ describe('quadro', () => {
     expect(await ids(TECNICO)).toEqual([fio.id])
   })
 
+  it('foto e observação antigas não passam para a confirmação seguinte; o histórico as guarda', async () => {
+    await mudar(fio.id, 'comprimento_cm = 100')
+    await mudar(fio.id, `situacao = 'confirmada', observacao_confirmacao = 'visto', foto_path = 'teste/antiga.jpg'`)
+
+    const [demovida] = await mudar(fio.id, 'comprimento_cm = 200')
+    expect(demovida).toMatchObject({ situacao: 'a_conferir', observacao_confirmacao: '', foto_path: null })
+    expect(await confirmar(fio.id)).toMatchObject({ versao: 2, observacao_confirmacao: '', foto_path: null })
+    expect(
+      await linhas(
+        ADMIN,
+        `select dados ->> 'observacao_confirmacao' as observacao, dados ->> 'foto_path' as foto
+         from public.quadro_ligacao_versoes order by versao`,
+      ),
+    ).toEqual([{ observacao: 'visto', foto: 'teste/antiga.jpg' }, { observacao: '', foto: null }])
+
+    // o que vem no próprio pedido que confirma continua valendo
+    await mudar(fio.id, `situacao = 'a_conferir'`)
+    expect(
+      (await mudar(fio.id, `situacao = 'confirmada', observacao_confirmacao = 'revisto', foto_path = 'teste/nova.jpg'`))[0],
+    ).toMatchObject({ versao: 3, observacao_confirmacao: 'revisto', foto_path: 'teste/nova.jpg' })
+  })
+
   it.each([
     [`'contato'`, `'{}'`],
     [`'fio'`, `'{viagem}'`],

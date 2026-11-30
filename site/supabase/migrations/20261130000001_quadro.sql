@@ -205,6 +205,12 @@ begin
     new.situacao := 'a_conferir';
   end if;
 
+  -- observação e foto são prova da versão que saiu do ar (o histórico as guarda): não valem para a próxima
+  if old.situacao = 'confirmada' and new.situacao <> 'confirmada' then
+    new.observacao_confirmacao := '';
+    new.foto_path := null;
+  end if;
+
   if new.situacao <> 'confirmada' then
     new.confirmada_por := null;
     new.confirmada_por_nome := null;
