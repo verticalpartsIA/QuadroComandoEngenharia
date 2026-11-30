@@ -3,7 +3,8 @@ import { describe, it, expect } from './vitest-minimo.ts'
 import { caminhos, montarResposta } from '../src/lib/quadro/caminhos.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
 import { NIVEIS } from '../src/lib/quadro/tipos.ts'
-import type { Borne, Componente, Estado, Ligacao, Passo } from '../src/lib/quadro/tipos.ts'
+import type { Borne, Componente, Estado, Ligacao } from '../src/lib/quadro/tipos.ts'
+import type { Passo } from '../src/lib/quadro/caminhos.ts'
 
 const l = (id: number, a: number, b: number, tipo: Ligacao['tipo'] = 'fio', fechado_em: Estado[] = []): Ligacao => ({
   id, borne_a: a, borne_b: b, tipo, fechado_em, cor: null, secao_mm2: null, comprimento_cm: null, numero_lista: null,
