@@ -156,6 +156,7 @@ export default function TelaBorne() {
                 estado={estado}
                 marcados={d.marcados}
                 admin={admin}
+                ocultos={ocultos}
                 aoEscolher={(b) => ir(b.id)}
               />
             ))}

@@ -47,20 +47,22 @@ export default function Guarda() {
   const papel = useAuthStore((s) => s.role)
   const carregar = useContext(CarregarQuadro)
   const { pathname } = useLocation()
-  const [quadro, setQuadro] = useState<Quadro | 'erro' | null>(null)
   const [tentativa, setTentativa] = useState(0)
+  // Cada leitura fica presa à tela e à tentativa que a pediram: a tela nova nunca mostra dados da leitura anterior.
+  const chave = `${tentativa}:${pathname}`
+  const [lido, setLido] = useState<{ chave: string; q: Quadro | 'erro' } | null>(null)
+  const quadro = lido?.chave === chave ? lido.q : null
   const pedido = useRef(0)
   const pode = !!papel && PAPEIS_PRODUCAO.includes(papel)
 
   useEffect(() => {
     if (!pode) return
     const este = ++pedido.current
-    setQuadro(null)
     carregar().then(
-      (q) => este === pedido.current && setQuadro(q),
-      () => este === pedido.current && setQuadro('erro'),
+      (q) => este === pedido.current && setLido({ chave, q }),
+      () => este === pedido.current && setLido({ chave, q: 'erro' }),
     )
-  }, [carregar, pathname, tentativa, pode])
+  }, [carregar, chave, pode])
 
   if (!pode) return <Navigate to="/assets" replace />
 

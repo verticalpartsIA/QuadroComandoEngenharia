@@ -1,5 +1,5 @@
 import type { Borne, Componente, Estado, Ligacao } from '../../lib/quadro/tipos.ts'
-import { Selo } from './Guarda'
+import { Selo, TITULO_INCOMPLETO } from './Guarda'
 
 interface Props {
   componente: Componente
@@ -10,12 +10,18 @@ interface Props {
   marcados: number[]
   admin: boolean
   aoEscolher: (borne: Borne) => void
+  /** Bornes com ligação não liberada: ganham a marca de caminho incompleto, porque o desenho não mostra essa ligação. */
+  ocultos?: ReadonlySet<number>
 }
+
+const SEM_OCULTOS: ReadonlySet<number> = new Set()
 
 const NOME_TIPO: Record<Ligacao['tipo'], string> = { fio: 'fio', jumper: 'JUMPER', trilha: 'trilha', contato: 'contato' }
 
 /** Componente desenhado como uma fileira por par: lado 0 à esquerda, lado 1 à direita. */
-export default function DesenhoComponente({ componente, bornes, ligacoes, estado, marcados, admin, aoEscolher }: Props) {
+export default function DesenhoComponente({
+  componente, bornes, ligacoes, estado, marcados, admin, aoEscolher, ocultos = SEM_OCULTOS,
+}: Props) {
   const meus = bornes.filter((b) => b.componente_id === componente.id)
   const pares = [...new Set(meus.map((b) => b.par))].sort((a, b) => a - b)
 
@@ -37,13 +43,13 @@ export default function DesenhoComponente({ componente, bornes, ligacoes, estado
           )
           return (
             <div key={par} className="grid grid-cols-[minmax(0,5rem)_minmax(0,1fr)_minmax(0,5rem)] items-center gap-2">
-              <Lado bornes={esquerda} marcados={marcados} componente={componente} aoEscolher={aoEscolher} />
+              <Lado bornes={esquerda} marcados={marcados} ocultos={ocultos} componente={componente} aoEscolher={aoEscolher} />
               <div className="min-w-0 space-y-1">
                 {entre.map((l) => (
                   <Elo key={l.id} ligacao={l} estado={estado} admin={admin} />
                 ))}
               </div>
-              <Lado bornes={direita} marcados={marcados} componente={componente} aoEscolher={aoEscolher} />
+              <Lado bornes={direita} marcados={marcados} ocultos={ocultos} componente={componente} aoEscolher={aoEscolher} />
             </div>
           )
         })}
@@ -55,11 +61,13 @@ export default function DesenhoComponente({ componente, bornes, ligacoes, estado
 function Lado({
   bornes,
   marcados,
+  ocultos,
   componente,
   aoEscolher,
 }: {
   bornes: Borne[]
   marcados: number[]
+  ocultos: ReadonlySet<number>
   componente: Componente
   aoEscolher: (borne: Borne) => void
 }) {
@@ -67,19 +75,23 @@ function Lado({
     <div className="flex flex-col gap-1 min-w-0">
       {bornes.map((b) => {
         const marcado = marcados.includes(b.id)
+        const oculto = ocultos.has(b.id)
+        const cor = marcado ? 'bg-yellow-400 text-slate-950' : 'bg-slate-50 text-blue-950 hover:bg-blue-50'
+        const borda = oculto ? 'border-red-600' : marcado ? 'border-yellow-500' : 'border-slate-300'
         return (
           <button
             key={b.id}
             onClick={() => aoEscolher(b)}
-            aria-label={`${componente.codigo} ${b.marcacao}`}
+            aria-label={`${componente.codigo} ${b.marcacao}${oculto ? `, ${TITULO_INCOMPLETO}` : ''}`}
             aria-current={marcado || undefined}
-            className={`w-full min-h-10 px-1 rounded-md border-2 font-mono font-semibold text-sm break-all ${
-              marcado
-                ? 'bg-yellow-400 border-yellow-500 text-slate-950'
-                : 'bg-slate-50 border-slate-300 text-blue-950 hover:bg-blue-50'
-            }`}
+            className={`w-full min-h-10 px-1 rounded-md border-2 font-mono font-semibold text-sm break-all ${cor} ${borda}`}
           >
             {b.marcacao}
+            {oculto && (
+              <span className="block font-sans text-[10px] font-bold leading-tight text-red-700 break-normal">
+                {TITULO_INCOMPLETO}
+              </span>
+            )}
           </button>
         )
       })}
