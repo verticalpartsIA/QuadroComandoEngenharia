@@ -5,6 +5,9 @@ import type { Componente, Ligacao } from '../../lib/quadro/tipos.ts'
 import type { Referencia } from '../../lib/quadro/dados.ts'
 import Caminhos from './Caminhos'
 import DesenhoComponente from './DesenhoComponente'
+import DiagramaLinha from './DiagramaLinha'
+import FotoPeca from './FotoPeca'
+import ResumoBancada from './ResumoBancada'
 import { LidoAs, SeletorEstado, Selo, TEXTO_OCULTO, TITULO_INCOMPLETO, lerEstado, nomeBorne, useVisao } from './Guarda'
 
 export const INCLUI_NAO_CONFIRMADA = 'Inclui ligação ainda não confirmada'
@@ -45,6 +48,17 @@ export default function TelaBorne() {
   const destinos = [...new Set(resposta.diretos.map((p) => p.para))]
   // Só o administrador recebe linha não confirmada; a resposta grande não pode parecer liberada sem aviso.
   const incluiNaoConfirmada = admin && resposta.diretos.some((p) => p.ligacao.situacao !== 'confirmada')
+
+  // Verde só quando tudo o que a resposta grande afirma está confirmado.
+  const liberada = resposta.diretos.length > 0 && resposta.diretos.every((p) => p.ligacao.situacao === 'confirmada')
+  const assinaturas = [
+    ...new Set(
+      resposta.diretos.map(
+        (p) => `Confirmado por ${p.ligacao.confirmada_por_nome ?? 'nome não informado'} em ${data(p.ligacao.confirmada_em)}`,
+      ),
+    ),
+  ]
+  const quemConfirmou = assinaturas.length === 1 ? assinaturas[0] : 'Ligações diretas confirmadas'
 
   let principal: string
   if (resposta.semLiberacao) principal = TEXTO_OCULTO
@@ -105,14 +119,17 @@ export default function TelaBorne() {
 
           <p
             aria-live="polite"
-            className={`p-4 rounded-xl font-bold break-words ${
+            className={`p-4 rounded-xl font-bold break-words border-2 ${
               resposta.semLiberacao
-                ? 'bg-red-50 border-2 border-red-300 text-red-800 text-xl'
-                : destinos.length
-                  ? 'bg-blue-950 text-white font-mono text-2xl sm:text-3xl'
-                  : 'bg-blue-950 text-white text-xl'
+                ? 'bg-red-50 border-red-300 text-red-800 text-xl'
+                : !destinos.length
+                  ? 'bg-slate-50 border-slate-300 text-slate-900 text-xl'
+                  : liberada
+                    ? 'bg-green-100 border-green-600 text-green-900 text-2xl sm:text-3xl'
+                    : 'bg-amber-50 border-dashed border-amber-500 text-slate-900 text-2xl sm:text-3xl'
             }`}
           >
+            {liberada && destinos.length > 0 && <span className="block text-sm font-medium">✓ {quemConfirmou}</span>}
             {principal}
             {incluiNaoConfirmada && (
               <span className="mt-2 block w-fit px-2 py-1 rounded border-2 border-dashed border-amber-400 bg-amber-100 font-sans text-base font-bold text-amber-950">
@@ -155,7 +172,34 @@ export default function TelaBorne() {
             </section>
           )}
 
-          {/* Sem liberação, nada além do aviso: nem desenho nem texto que sugira ligação. */}
+          {resposta.passos.length > 0 && (
+            <section className="bg-white rounded-xl border border-slate-200 p-3 space-y-2">
+              <h2 className="font-semibold text-slate-900">De → para</h2>
+              <DiagramaLinha origem={origem.id} passos={resposta.passos} nome={nome} aoEscolher={ir} />
+              <p className="text-xs text-slate-500">Linha cheia: confirmada. Tracejada: ainda não confirmada.</p>
+            </section>
+          )}
+
+          {/* Sem liberação, nada além do aviso: nem foto marcada, nem desenho, nem texto que sugira ligação. */}
+          <section className="space-y-3" aria-label="Fotos">
+            {!resposta.semLiberacao &&
+              desenhos.map((d) => {
+                const peca = quadro.pecas.find((p) => p.componente_id === d.componente.id)
+                return peca ? (
+                  <FotoPeca
+                    key={d.componente.id}
+                    componente={d.componente}
+                    peca={peca}
+                    pontos={quadro.pontos}
+                    bornes={quadro.bornes}
+                    marcados={d.marcados}
+                    ocultos={ocultos}
+                    aoEscolher={(b) => ir(b.id)}
+                  />
+                ) : null
+              })}
+          </section>
+
           <section className="space-y-3" aria-label="Desenhos">
             {!resposta.semLiberacao && desenhos.map((d) => (
               <DesenhoComponente
@@ -184,8 +228,19 @@ export default function TelaBorne() {
                 admin={admin}
                 aoEscolher={ir}
               />
-              <p className="mt-3 text-xs text-slate-500">Linha cheia: confirmada. Tracejada: ainda não confirmada.</p>
             </section>
+          )}
+
+          {!resposta.semLiberacao && componente && (
+            <ResumoBancada
+              componente={componente}
+              bornes={quadro.bornes}
+              componentes={quadro.componentes}
+              ligacoes={ligacoes}
+              ocultos={ocultos}
+              admin={admin}
+              aoEscolher={ir}
+            />
           )}
         </div>
       )}

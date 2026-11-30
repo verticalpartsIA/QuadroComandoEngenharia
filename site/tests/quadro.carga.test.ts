@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import assert from 'node:assert/strict'
 import { beforeAll, beforeEach, describe, expect, it } from './vitest-minimo.ts'
 import { criarBanco, type Banco } from './db.ts'
 import { gerarSql } from '../tools/carga-quadro.ts'
@@ -89,7 +90,7 @@ beforeAll(async () => {
 })
 
 beforeEach(async () => {
-  await banco.db.exec(`truncate ${TABELAS.map((t) => `public.quadro_${t}`).join(', ')}`)
+  await banco.db.exec(`truncate ${TABELAS.map((t) => `public.quadro_${t}`).join(', ')} cascade`)
 })
 
 describe('carga do quadro', () => {
@@ -451,5 +452,50 @@ describe('carga do quadro', () => {
     await aplicar(gerarSql(com((e) => (e.ligacoes[0].cor = '  verde/amarelo \t'))))
     expect(await linhas('select cor from public.quadro_ligacoes where cor is not null')).toEqual([{ cor: 'verde/amarelo' }])
     recusa((e) => (e.ligacoes[0].cor = '   '), 'ligacoes[0]', 'cor')
+  })
+})
+
+describe('acrescentar bornes a componente que já está no banco', () => {
+  const segunda = (): any => ({
+    componentes: [
+      { codigo: 'CC', nome: 'Componente CC', tipo_desenho: 'conector', niveis: [4], bornes: [{ marcacao: '1', par: 0, lado: 0, rotulo: 'K1' }] },
+      { codigo: 'AA', existente: true, bornes: [{ marcacao: 'A9', par: 90, lado: 0 }] },
+    ],
+    ligacoes: [{ a: 'CC 1', b: 'AA A9', tipo: 'fio', fonte: 'inventada' }],
+    textos: [],
+    referencias: [],
+  })
+
+  it('liga o componente novo ao borne novo do que já existe, com o rótulo', async () => {
+    await aplicar(gerarSql(exemplo()))
+    await aplicar(gerarSql(segunda()))
+    expect(await linhas(`select c.codigo, b.marcacao, b.rotulo from public.quadro_bornes b
+      join public.quadro_componentes c on c.id = b.componente_id where b.marcacao in ('1', 'A9') and c.codigo in ('AA', 'CC')
+      and (c.codigo = 'CC' or b.marcacao = 'A9') order by 1`))
+      .toEqual([{ codigo: 'AA', marcacao: 'A9', rotulo: '' }, { codigo: 'CC', marcacao: '1', rotulo: 'K1' }])
+    expect((await linhas('select 1 as x from public.quadro_componentes')).length).toBe(3)
+  })
+
+  it('componente que não está no banco derruba a carga inteira', async () => {
+    await expect(aplicar(gerarSql(segunda()))).rejects.toThrow(/componente_id/)
+    await banco.db.exec('rollback')
+    expect((await linhas('select 1 as x from public.quadro_componentes')).length).toBe(0)
+  })
+
+  it('só com componentes existentes é recusada: nada impediria repetir', () => {
+    const e = segunda()
+    e.componentes = [e.componentes[1]]
+    e.ligacoes = []
+    assert.throws(() => gerarSql(e), /componente novo/)
+  })
+
+  it('existente não aceita nome nem lista de bornes vazia', () => {
+    const comNome = segunda()
+    comNome.componentes[1].nome = 'x'
+    assert.throws(() => gerarSql(comNome), /campo não aceito/)
+    const vazio = segunda()
+    vazio.componentes[1].bornes = []
+    vazio.ligacoes = []
+    assert.throws(() => gerarSql(vazio), /ao menos um borne/)
   })
 })

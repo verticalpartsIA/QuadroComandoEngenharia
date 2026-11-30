@@ -76,3 +76,8 @@ export function montarResposta(
     semLiberacao: passos.length === 0 && ocultos.has(origem),
   }
 }
+
+/** Cada ramo da árvore como uma linha da origem até a ponta, para o diagrama "de → para". */
+export function ramos(passos: Passo[]): Passo[][] {
+  return passos.flatMap((p) => (p.filhos.length ? ramos(p.filhos).map((r) => [p, ...r]) : [[p]]))
+}

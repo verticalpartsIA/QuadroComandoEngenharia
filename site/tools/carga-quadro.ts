@@ -79,28 +79,40 @@ export function gerarSql(entrada: unknown): string {
 
   const componentes = lista(raiz.componentes, 'componentes')
   // Sem componente novo, nada impediria repetir a carga e duplicar as referências.
-  if (!componentes.length) falhar('componentes', 'a carga precisa de ao menos um componente')
+  if (!componentes.some((c) => (c as Objeto | null)?.existente !== true))
+    falhar('componentes', 'a carga precisa de ao menos um componente novo')
   componentes.forEach((item, i) => {
     let onde = `componentes[${i}]`
-    const c = objeto(item, onde, ['codigo', 'nome', 'tipo_desenho', 'niveis', 'apelidos', 'bornes'])
+    // "existente": o componente já está no banco e só ganha bornes novos.
+    const existente = (item as Objeto | null)?.existente === true
+    const c = objeto(
+      item,
+      onde,
+      existente ? ['codigo', 'existente', 'bornes'] : ['codigo', 'nome', 'tipo_desenho', 'niveis', 'apelidos', 'bornes'],
+    )
     const codigo = palavra(c.codigo, `${onde}.codigo`)
     onde += ` (${codigo})`
     if (cadastro.has(codigo)) falhar(onde, `componente "${codigo}" repetido`)
-    const nome = preenchido(c.nome, `${onde}.nome`)
-    const tipo = umDe(c.tipo_desenho, ['contatos', 'conector', 'equipamento', 'carga'], `${onde}.tipo_desenho`)
-    const niveis = lista(c.niveis, `${onde}.niveis`).map((n) => inteiro(n, 1, 15, `${onde}.niveis`))
-    const apelidos = lista(c.apelidos ?? [], `${onde}.apelidos`).map((a) => palavra(a, `${onde}.apelidos`))
-    comandos.push(
-      `insert into public.quadro_componentes (codigo, nome, tipo_desenho, niveis, apelidos)
-  values (${sql(codigo)}, ${sql(nome)}, ${sql(tipo)}, ${vetor(niveis, 'smallint')}, ${vetor(apelidos, 'text')});`,
-    )
+    if (existente) {
+      if (!lista(c.bornes, `${onde}.bornes`).length) falhar(onde, 'componente existente precisa de ao menos um borne novo')
+    } else {
+      const nome = preenchido(c.nome, `${onde}.nome`)
+      const tipo = umDe(c.tipo_desenho, ['contatos', 'conector', 'equipamento', 'carga'], `${onde}.tipo_desenho`)
+      const niveis = lista(c.niveis, `${onde}.niveis`).map((n) => inteiro(n, 1, 15, `${onde}.niveis`))
+      const apelidos = lista(c.apelidos ?? [], `${onde}.apelidos`).map((a) => palavra(a, `${onde}.apelidos`))
+      comandos.push(
+        `insert into public.quadro_componentes (codigo, nome, tipo_desenho, niveis, apelidos)
+    values (${sql(codigo)}, ${sql(nome)}, ${sql(tipo)}, ${vetor(niveis, 'smallint')}, ${vetor(apelidos, 'text')});`,
+      )
+    }
 
     const marcacoes = new Set<string>()
     const posicoes = new Set<string>()
     cadastro.set(codigo, marcacoes)
     lista(c.bornes, `${onde}.bornes`).forEach((dado, j) => {
       const aqui = `${onde}.bornes[${j}]`
-      const b = objeto(dado, aqui, ['marcacao', 'par', 'lado'])
+      const b = objeto(dado, aqui, ['marcacao', 'par', 'lado', 'rotulo'])
+      const rotulo = texto(b.rotulo ?? '', `${aqui}.rotulo`).trim()
       const marcacao = preenchido(b.marcacao, `${aqui}.marcacao`)
       if (marcacao !== marcacao.trim()) falhar(`${aqui}.marcacao`, `sobra espaço em "${marcacao}"`)
       const par = inteiro(b.par, 0, 32767, `${aqui}.par`)
@@ -112,8 +124,9 @@ export function gerarSql(entrada: unknown): string {
       marcacoes.add(marcacao)
       posicoes.add(`${par}/${lado}`)
       comandos.push(
-        `insert into public.quadro_bornes (componente_id, marcacao, par, lado)
-  values (${idComponente(codigo)}, ${sql(marcacao)}, ${par}, ${lado});`,
+        // componente inexistente vira componente_id nulo: o banco recusa e a transação inteira cai
+        `insert into public.quadro_bornes (componente_id, marcacao, par, lado, rotulo)
+  values (${idComponente(codigo)}, ${sql(marcacao)}, ${par}, ${lado}, ${sql(rotulo)});`,
       )
     })
   })

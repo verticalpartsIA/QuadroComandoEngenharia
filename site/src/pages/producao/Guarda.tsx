@@ -31,8 +31,10 @@ export function montarVisao(quadro: Quadro, admin: boolean): Visao {
   // com o aviso de caminho incompleto, para nada sumir em silêncio.
   const ocultos = new Set(quadro.ocultos)
   for (const l of ativas) if (l.situacao !== 'confirmada') ocultos.add(l.borne_a).add(l.borne_b)
+  // foto não publicada não deve chegar; se chegar, não aparece
+  const pecas = quadro.pecas.filter((p) => p.publicada)
   return {
-    quadro,
+    quadro: { ...quadro, pecas },
     admin,
     ligacoes: ativas.filter((l) => l.situacao === 'confirmada'),
     textos: textos.filter((t) => t.situacao === 'confirmada'),
@@ -227,7 +229,8 @@ export function nomeBorne(id: number, bornes: Borne[], componentes: Componente[]
   const borne = bornes.find((b) => b.id === id)
   if (!borne) return `borne nº ${id}`
   const componente = componentes.find((c) => c.id === borne.componente_id)
-  return `${componente?.codigo ?? '?'} ${borne.marcacao}`
+  // com o que está gravado na peça: "CN 2 (X25)"
+  return `${componente?.codigo ?? '?'} ${borne.marcacao}${borne.rotulo ? ` (${borne.rotulo})` : ''}`
 }
 
 export const TEXTO_OCULTO = 'Daqui em diante não está liberado. Chame o responsável.'
