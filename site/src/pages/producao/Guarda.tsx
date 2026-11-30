@@ -51,7 +51,13 @@ export default function Guarda() {
   // Cada leitura fica presa à tela e à tentativa que a pediram: a tela nova nunca mostra dados da leitura anterior.
   const chave = `${tentativa}:${pathname}`
   const [lido, setLido] = useState<{ chave: string; q: Quadro | 'erro' } | null>(null)
-  const quadro = lido?.chave === chave ? lido.q : null
+  // Ao mudar de tela, o resultado guardado é descartado na hora: voltar à tela anterior não reaproveita a leitura antiga.
+  const [chaveVista, setChaveVista] = useState(chave)
+  if (chaveVista !== chave) {
+    setChaveVista(chave)
+    setLido(null)
+  }
+  const quadro = chaveVista === chave && lido?.chave === chave ? lido.q : null
   const pedido = useRef(0)
   const pode = !!papel && PAPEIS_PRODUCAO.includes(papel)
 
