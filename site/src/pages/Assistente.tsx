@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { Ficha, Resultado } from '../lib/codigo.ts'
+import { doEquipamento, type Ficha, type Resultado } from '../lib/codigo.ts'
 import { buscarPorCodigo } from '../lib/fichas.ts'
 import { supabase } from '../auth/cliente'
 import { BOTAO, ENTRADA, Erro, ROTULO } from './acesso/comum'
@@ -73,14 +73,18 @@ function Resposta({ resultado: r }: { resultado: Resultado }) {
             </button>
           ))}
         </div>
-        {r.fichas.filter((f) => f.equipamento === equipamento).map((f) => <Cartao key={f.id} ficha={f} />)}
+        {equipamento && <Fichas {...doEquipamento(r.codigos, r.fichas, equipamento)} />}
       </>
     )
   }
+  return <Fichas fichas={r.fichas} faltando={r.faltando} />
+}
+
+function Fichas({ fichas, faltando }: { fichas: Ficha[]; faltando: string[] }) {
   return (
     <>
-      {r.fichas.map((f) => <Cartao key={f.id} ficha={f} />)}
-      {r.faltando.length > 0 && <p>Ainda não há resposta aprovada para: {r.faltando.join(', ')}.</p>}
+      {fichas.map((f) => <Cartao key={f.id} ficha={f} />)}
+      {faltando.length > 0 && <p>Ainda não há resposta aprovada para: {faltando.join(', ')}.</p>}
     </>
   )
 }

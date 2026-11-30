@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { normalizarCodigo, type Ficha } from '../lib/codigo.ts'
-import { aprovarFichas, type FichaCompleta } from '../lib/fichas.ts'
+import { aprovarFichas, erroDeOrigem, type FichaCompleta } from '../lib/fichas.ts'
 import { Navigate } from 'react-router-dom'
 import { supabase } from '../auth/cliente'
 import { useAuthStore } from '../store/authStore'
@@ -187,7 +187,8 @@ function Editor({ ficha, fechar }: { ficha: Linha | null; fechar: (mensagem: str
     const codigo = normalizarCodigo(campos.codigo)
     if (codigo === undefined) return setErro('Código inválido. Use o formato Err39, ou deixe vazio.')
     const { arquivo, pagina, nota, ...resto } = campos
-    if (!arquivo.trim() && (pagina || nota)) return setErro('Para guardar página ou nota, informe o arquivo.')
+    const problema = erroDeOrigem(!!origem, { arquivo, pagina, nota })
+    if (problema) return setErro(problema)
     const conteudo = { ...resto, equipamento: resto.equipamento.trim(), titulo: resto.titulo.trim(), codigo }
     if (!conteudo.equipamento || !conteudo.titulo) return setErro('Preencha equipamento e título.')
     const mudou =

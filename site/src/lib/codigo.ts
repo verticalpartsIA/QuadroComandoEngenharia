@@ -37,7 +37,7 @@ export function normalizarCodigo(digitado: string): string | null | undefined {
 export type Resultado =
   | { tipo: 'sem_codigo' }
   | { tipo: 'nao_encontrado'; codigos: string[] }
-  | { tipo: 'qual_equipamento'; fichas: Ficha[] }
+  | { tipo: 'qual_equipamento'; codigos: string[]; fichas: Ficha[] }
   | { tipo: 'mostrar'; fichas: Ficha[]; faltando: string[] }
 
 export function decidirResposta(codigos: string[], fichas: Ficha[]): Resultado {
@@ -46,7 +46,14 @@ export function decidirResposta(codigos: string[], fichas: Ficha[]): Resultado {
   const aprovadas = fichas.filter((f) => f.status === 'aprovada' && f.codigo && codigos.includes(f.codigo))
   if (!aprovadas.length) return { tipo: 'nao_encontrado', codigos }
   const repetido = codigos.some((c) => aprovadas.filter((f) => f.codigo === c).length > 1)
-  if (repetido) return { tipo: 'qual_equipamento', fichas: aprovadas }
-  const faltando = codigos.filter((c) => !aprovadas.some((f) => f.codigo === c))
-  return { tipo: 'mostrar', fichas: aprovadas, faltando }
+  if (repetido) return { tipo: 'qual_equipamento', codigos, fichas: aprovadas }
+  return { tipo: 'mostrar', fichas: aprovadas, faltando: semFicha(codigos, aprovadas) }
+}
+
+const semFicha = (codigos: string[], fichas: Ficha[]) => codigos.filter((c) => !fichas.some((f) => f.codigo === c))
+
+/** Fichas do equipamento escolhido e os códigos citados que ficaram sem resposta para ele. */
+export function doEquipamento(codigos: string[], fichas: Ficha[], equipamento: string) {
+  const dele = fichas.filter((f) => f.equipamento === equipamento)
+  return { fichas: dele, faltando: semFicha(codigos, dele) }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from './vitest-minimo.ts'
-import { decidirResposta, extrairCodigos, normalizarCodigo, type Ficha } from '../src/lib/codigo.ts'
+import { decidirResposta, doEquipamento, extrairCodigos, normalizarCodigo, type Ficha } from '../src/lib/codigo.ts'
 
 describe('extrairCodigos', () => {
   it.each([
@@ -63,11 +63,23 @@ describe('decidirResposta', () => {
   it('mesmo código em dois equipamentos: pergunta qual', () => {
     const a = ficha(1, 'Err39')
     const b = ficha(2, 'Err39', { equipamento: 'Equipamento B' })
-    expect(decidirResposta(['Err39'], [a, b])).toEqual({ tipo: 'qual_equipamento', fichas: [a, b] })
+    expect(decidirResposta(['Err39'], [a, b])).toEqual({ tipo: 'qual_equipamento', codigos: ['Err39'], fichas: [a, b] })
   })
 
   it('informa o código que ficou sem ficha', () => {
     const f = ficha(1, 'Err39')
     expect(decidirResposta(['Err39', 'Err41'], [f])).toEqual({ tipo: 'mostrar', fichas: [f], faltando: ['Err41'] })
   })
+})
+
+describe('doEquipamento (depois que a pessoa escolhe)', () => {
+  const a = ficha(1, 'Err39')
+  const b = ficha(2, 'Err39', { equipamento: 'Equipamento B' })
+  const soNoA = ficha(3, 'Err40')
+
+  it('informa o código que não tem ficha em equipamento nenhum', () =>
+    expect(doEquipamento(['Err39', 'Err41'], [a, b], 'Equipamento A')).toEqual({ fichas: [a], faltando: ['Err41'] }))
+
+  it('informa o código que só tem ficha no outro equipamento', () =>
+    expect(doEquipamento(['Err39', 'Err40'], [a, b, soNoA], 'Equipamento B')).toEqual({ fichas: [b], faltando: ['Err40'] }))
 })

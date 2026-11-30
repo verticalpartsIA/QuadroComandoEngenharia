@@ -3,6 +3,14 @@ import { decidirResposta, extrairCodigos, type Ficha, type Resultado } from './c
 
 export type FichaCompleta = Ficha & { termos: string; publico: 'todos' | 'interno'; versao: number }
 
+/** Motivo para não salvar a origem digitada, ou null. */
+export function erroDeOrigem(jaGravada: boolean, o: { arquivo: string; pagina: string; nota: string }) {
+  if (o.arquivo.trim()) return null
+  // Não há permissão para apagar a linha: dizer "salvo" deixaria a origem antiga no lugar.
+  if (jaGravada) return 'A origem já gravada não pode ser apagada. Informe o arquivo correto.'
+  return o.pagina || o.nota ? 'Para guardar página ou nota, informe o arquivo.' : null
+}
+
 export async function aprovarFichas(cliente: SupabaseClient, ids: number[]) {
   if (!ids.length) return { aprovadas: [] as number[], falharam: [] as number[] }
   // Com RLS uma negação não é erro: só o que voltar foi de fato aprovado.

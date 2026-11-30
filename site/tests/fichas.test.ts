@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it } from './vitest-minimo.ts'
-import { aprovarFichas, buscarPorCodigo } from '../src/lib/fichas.ts'
+import { aprovarFichas, buscarPorCodigo, erroDeOrigem } from '../src/lib/fichas.ts'
 
 /** Cliente falso: registra as chamadas da consulta e devolve a resposta informada. */
 function falso(resposta: { data: unknown; error: unknown }) {
@@ -68,4 +68,19 @@ describe('buscarPorCodigo', () => {
     const { cliente } = falso({ data: null, error: { message: 'falhou' } })
     await expect(buscarPorCodigo(cliente, 'erro 39')).rejects.toBeTruthy()
   })
+})
+
+describe('erroDeOrigem', () => {
+  const vazia = { arquivo: ' ', pagina: '', nota: '' }
+
+  it('não deixa apagar uma origem já gravada: o banco a manteria', async () =>
+    expect(erroDeOrigem(true, vazia)).toBe('A origem já gravada não pode ser apagada. Informe o arquivo correto.'))
+
+  it('ficha sem origem pode continuar sem', async () => expect(erroDeOrigem(false, vazia)).toBeNull())
+
+  it('página sem arquivo é recusada', async () =>
+    expect(erroDeOrigem(false, { ...vazia, pagina: '3' })).toBe('Para guardar página ou nota, informe o arquivo.'))
+
+  it('com arquivo, aceita limpar página e nota', async () =>
+    expect(erroDeOrigem(true, { ...vazia, arquivo: 'teste.pdf' })).toBeNull())
 })
