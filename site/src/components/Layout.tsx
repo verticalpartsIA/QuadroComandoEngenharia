@@ -1,5 +1,6 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { PAPEIS_PRODUCAO } from '../pages/producao/Guarda';
 
 export default function Layout() {
   const logout = useAuthStore((s) => s.logout);
@@ -17,6 +18,7 @@ export default function Layout() {
     { to: '/assistente', label: 'Dúvidas' },
     { to: '/diagnostico', label: 'Diagnóstico & BOM NICE3000' },
     { to: '/configurador', label: 'Configurador & Fiação QDC' },
+    ...(role && PAPEIS_PRODUCAO.includes(role) ? [{ to: '/producao', label: 'Produção' }] : []),
     { to: '/qr-scan', label: 'QR Scan' },
     { to: '/reports', label: 'Relatórios' },
     ...(role === 'admin'

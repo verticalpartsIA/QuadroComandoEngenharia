@@ -15,6 +15,10 @@ import Privacidade from './pages/acesso/Privacidade';
 import Pedidos from './pages/acesso/Pedidos';
 import Assistente from './pages/Assistente';
 import Fichas from './pages/Fichas';
+import Guarda from './pages/producao/Guarda';
+import Niveis from './pages/producao/Niveis';
+import Nivel from './pages/producao/Nivel';
+import TelaBorne from './pages/producao/TelaBorne';
 
 export default function App() {
   return (
@@ -45,6 +49,11 @@ export default function App() {
           <Route path="/pedidos" element={<Pedidos />} />
           <Route path="/assistente" element={<Assistente />} />
           <Route path="/fichas" element={<Fichas />} />
+          <Route path="/producao" element={<Guarda />}>
+            <Route index element={<Niveis />} />
+            <Route path="nivel/:numero" element={<Nivel />} />
+            <Route path="borne/:id" element={<TelaBorne />} />
+          </Route>
         </Route>
       </Route>
 
