@@ -360,7 +360,78 @@ describe('carga do quadro', () => {
         expect(existsSync(saida)).toBe(false)
 
         // JSON quebrado também
-        writeFileSync(saida, 'velho')
+        writeFileSync(saida, gerarSql(exemplo()))
+        writeFileSync(entrada, '{')
+        expect(rodar(entrada, saida).status).toBe(1)
+        expect(existsSync(saida)).toBe(false)
+      } finally {
+        limpar()
+      }
+    })
+
+    it('argumentos trocados não apagam nem alteram nenhum dos dois arquivos', () => {
+      try {
+        writeFileSync(entrada, JSON.stringify(exemplo()))
+        writeFileSync(saida, gerarSql(exemplo()))
+        const antes = [readFileSync(entrada), readFileSync(saida)]
+        const r = rodar(saida, entrada)
+        expect(r.status).toBe(1)
+        expect(r.stderr.includes('.sql')).toBe(true)
+        expect([readFileSync(entrada), readFileSync(saida)]).toEqual(antes)
+      } finally {
+        limpar()
+      }
+    })
+
+    it('saída sem .sql é recusada antes de ler ou gravar qualquer coisa', () => {
+      try {
+        const outra = join(pasta, 'notas.txt')
+        // a entrada não existe: a recusa vem antes da leitura
+        const semEntrada = rodar(entrada, outra)
+        expect(semEntrada.status).toBe(1)
+        expect(semEntrada.stderr.includes('.sql')).toBe(true)
+        expect(existsSync(outra)).toBe(false)
+
+        // nem um SQL desta ferramenta é tocado quando o nome não termina em .sql
+        for (const conteudo of ['anotações', gerarSql(exemplo())]) {
+          writeFileSync(outra, conteudo)
+          for (const json of ['{', JSON.stringify(exemplo())]) {
+            writeFileSync(entrada, json)
+            expect(rodar(entrada, outra).status).toBe(1)
+            expect(readFileSync(outra, 'utf8')).toBe(conteudo)
+          }
+        }
+      } finally {
+        limpar()
+      }
+    })
+
+    it('arquivo .sql que não é saída desta ferramenta fica intacto, falhe ou não a carga', () => {
+      try {
+        for (const conteudo of ['', 'select 1;\n', 'begin;\ndelete from x;\ncommit;\n', '-- meu\n' + gerarSql(exemplo())]) {
+          writeFileSync(saida, conteudo)
+          for (const json of ['{', JSON.stringify(exemplo())]) {
+            writeFileSync(entrada, json)
+            const r = rodar(entrada, saida)
+            expect(r.status).toBe(1)
+            expect(r.stderr.includes('não é uma saída desta ferramenta')).toBe(true)
+            expect(readFileSync(saida, 'utf8')).toBe(conteudo)
+          }
+        }
+      } finally {
+        limpar()
+      }
+    })
+
+    it('SQL antigo da ferramenta é sobrescrito no sucesso e apagado na falha', () => {
+      try {
+        const antigo = gerarSql(com((e) => (e.componentes[0].nome = 'Nome antigo')))
+        writeFileSync(saida, antigo)
+        writeFileSync(entrada, JSON.stringify(exemplo()))
+        expect(rodar(entrada, saida).status).toBe(0)
+        expect(readFileSync(saida, 'utf8')).toBe(gerarSql(exemplo()))
+
+        writeFileSync(saida, antigo)
         writeFileSync(entrada, '{')
         expect(rodar(entrada, saida).status).toBe(1)
         expect(existsSync(saida)).toBe(false)

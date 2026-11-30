@@ -67,6 +67,9 @@ const idBorne = (codigo: string, marcacao: string) =>
   `(select b.id from public.quadro_bornes b join public.quadro_componentes c on c.id = b.componente_id
     where c.codigo = ${sql(codigo)} and b.marcacao = ${sql(marcacao)})`
 
+/** Começo de todo SQL gerado. É por ele que uma saída anterior é reconhecida. */
+const CABECALHO = ['begin;', 'set local standard_conforming_strings = on;', ''].join('\n')
+
 /** Lança, citando o item, se qualquer coisa estiver fora das regras. */
 export function gerarSql(entrada: unknown): string {
   const raiz = objeto(entrada, 'entrada', ['componentes', 'ligacoes', 'textos', 'referencias'])
@@ -206,7 +209,7 @@ insert into public.quadro_ligacao_notas (ligacao_id, fonte, nota)
   })
 
   // Uma transação só: um código que já exista viola a unicidade e nada é gravado.
-  return ['begin;', 'set local standard_conforming_strings = on;', ...comandos, 'commit;', ''].join('\n')
+  return CABECALHO + [...comandos, 'commit;', ''].join('\n')
 }
 
 /** UTF-8 estrito: um arquivo em Latin-1 viraria "�" calado no SQL. A marca BOM continua aceita. */
@@ -230,13 +233,22 @@ function mesmoArquivo(a: string, b: string): boolean {
   return sa.dev === sb.dev && sa.ino === sb.ino && sa.ino !== 0n
 }
 
+/** Só um arquivo .sql com o cabeçalho exato pode ser sobrescrito ou apagado. */
+const ehSaidaAnterior = (caminho: string): boolean =>
+  /\.sql$/i.test(caminho) && readFileSync(caminho).subarray(0, Buffer.byteLength(CABECALHO)).equals(Buffer.from(CABECALHO))
+
 if (import.meta.main) {
   const [entrada, saida] = process.argv.slice(2)
   let podeApagarSaida = false
   try {
     if (!entrada || !saida) throw new Error('Uso: node tools/carga-quadro.ts <entrada.json> <saida.sql>')
     if (mesmoArquivo(entrada, saida)) throw new Error('Entrada e saída são o mesmo arquivo: a entrada seria apagada.')
-    // Daqui em diante, qualquer falha apaga a saída: um SQL antigo no lugar passaria por resultado desta execução.
+    // Argumentos trocados ou saída errada não podem custar um arquivo: recusa antes de ler ou gravar.
+    if (!/\.sql$/i.test(saida)) throw new Error(`A saída deve terminar em .sql: ${saida}`)
+    if (existsSync(saida) && !ehSaidaAnterior(saida)) {
+      throw new Error(`${saida} já existe e não é uma saída desta ferramenta; ele não foi alterado.`)
+    }
+    // Daqui em diante, qualquer falha apaga a saída antiga: no lugar, ela passaria por resultado desta execução.
     podeApagarSaida = true
     const resultado = gerarSql(lerEntrada(readFileSync(entrada)))
     writeFileSync(saida, resultado)
@@ -244,7 +256,8 @@ if (import.meta.main) {
   } catch (erro) {
     if (podeApagarSaida) {
       try {
-        rmSync(saida, { force: true })
+        // Conferido de novo na hora de apagar.
+        if (existsSync(saida) && ehSaidaAnterior(saida)) rmSync(saida)
       } catch {
         console.error(`Atenção: não foi possível apagar ${saida}; ele NÃO é resultado desta execução.`)
       }
