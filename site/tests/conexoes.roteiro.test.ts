@@ -56,7 +56,7 @@ describe('roteiro do pedido pelo chat', () => {
     expect(lidas[0].obs).toBe(HOSTIL)
 
     const chamada = trocar(bloco('aplicar-modelo'), {
-      '123': String(obra.id), '«tag_sql»': lidas[0].tag_sql, '«antes_sql»': lidas[0].antes_sql, '«obs_sql»': lidas[0].obs_sql,
+      '123': String(obra.id), '«tag_sql»': lidas[0].tag_sql, '«antes_sql»': lidas[0].antes_sql, '«motivo_sql»': lidas[0].obs_sql,
     })
     expect(chamada.includes('«')).toBe(false)
     // o texto inteiro passa por dentro da chamada, inclusive a marca de cifrão que fechava o literal antigo

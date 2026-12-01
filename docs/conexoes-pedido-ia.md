@@ -103,7 +103,9 @@ select private.conexoes_aplicar(
   jsonb_build_array(
     jsonb_build_object('tag', «tag_sql», 'tipo', 'alterar', 'antes', «antes_sql»,
       'depois', jsonb_build_object('corte', '55'),
-      'motivo', «obs_sql»)
+      -- motivo: o resumo curto da IA (como no exemplo completo) é o padrão; o obs_sql da leitura só entra
+      -- aqui se o Gelson pedir a observação palavra por palavra
+      'motivo', «motivo_sql»)
   ),
   'nome de quem aprovou'
 );
@@ -142,9 +144,9 @@ Regras da chamada:
 
 - **`antes` em `alterar` e em `retirar`**: os dez campos de ligação como foram lidos (`antes_sql`). A função recusa
   se qualquer um dos campos enviados não for mais o atual ("a linha … mudou desde a leitura").
-- **Retirar sem `antes` passaria**: a função confere só as chaves enviadas, e em `retirar` não exige nenhuma. Por
-  isso **é regra deste roteiro** sempre mandar o `antes` completo em `retirar`: é ele que garante que se retira a
-  linha que o Gelson viu. `depois` fica ausente.
+- **`retirar` exige os dez campos em `antes`**: sem algum deles a função recusa ("retirar exige o valor anterior do
+  campo …"), para só retirar a linha exatamente como o Gelson a viu. `depois` fica ausente.
+- Texto em branco (vazio ou só espaços) em qualquer campo de `depois` é recusado, em `alterar` e em `incluir`.
 - **`incluir`**: sem `antes`; `depois` com os dez campos e o `bloco`. A tag não pode existir na obra, nem retirada.
 - O terceiro argumento é o nome de quem aprovou no chat; vai para o histórico junto com o `motivo`.
 - **Não use literal entre cifrões** (`$…$`) para montar a chamada. Se em algum caso não houver outro jeito, use

@@ -6,7 +6,7 @@ import { mudancasDe } from '../../lib/conexoes/regras.ts'
 
 export const dataHora = (d: Date) => d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
-const ORIGENS = { tela: 'tela', ia_chat: 'IA pelo chat' }
+const ORIGENS = { tela: 'tela', ia_chat: 'IA pelo chat', banco: 'banco de dados' }
 
 interface Props {
   cliente: SupabaseClient

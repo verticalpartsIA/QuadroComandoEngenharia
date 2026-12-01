@@ -11,6 +11,11 @@ export interface Obra {
   criada_em: string
   criada_por: string | null
   criada_por_nome: string
+  // preenchidos pelo banco (só leitura): quem encerrou e quem reabriu por último
+  encerrada_em: string | null
+  encerrada_por_nome: string
+  reaberta_em: string | null
+  reaberta_por_nome: string
 }
 
 export interface Modelo {
@@ -66,13 +71,15 @@ export interface Evento {
   quando: string
   quem: string | null
   quem_nome: string
-  origem: 'tela' | 'ia_chat'
+  origem: 'tela' | 'ia_chat' | 'banco'
   antes: Record<string, unknown>
   depois: Record<string, unknown>
   motivo: string
 }
 
-const OBRA = 'id, modelo_id, nome, descricao, encerrada, criada_em, criada_por, criada_por_nome'
+const OBRA =
+  'id, modelo_id, nome, descricao, encerrada, criada_em, criada_por, criada_por_nome, ' +
+  'encerrada_em, encerrada_por_nome, reaberta_em, reaberta_por_nome'
 const LINHA =
   'id, obra_id, bloco, ordem, tag, rede, orig, borne_orig, term_orig, dest, borne_dest, term_dest, cor, mm2, ' +
   'corte, obs_manual, perigo, alerta, montado, obs, alterada, antes, retirada, versao'

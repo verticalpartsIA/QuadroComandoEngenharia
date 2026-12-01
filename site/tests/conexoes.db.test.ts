@@ -45,7 +45,13 @@ const alterar = (tag: string, antes: object, depois: object, motivo = 'motivo in
   ({ tag, tipo: 'alterar', antes, depois, motivo })
 const incluir = (tag: string, depois: object = { bloco: 1, ...CAMPOS }) =>
   ({ tag, tipo: 'incluir', antes: {}, depois, motivo: 'fio novo' })
-const retirar = (tag: string) => ({ tag, tipo: 'retirar', antes: {}, depois: {}, motivo: 'fio retirado' })
+const retirar = (tag: string, antes: object = {}) => ({ tag, tipo: 'retirar', antes, depois: {}, motivo: 'fio retirado' })
+/** Os dez campos de ligação como estão agora: o que a pessoa viu ao ler a linha. */
+const lidos = async (obra: number, tag: string) => {
+  const l = await linha(obra, tag)
+  return { ...Object.fromEntries(Object.keys(CAMPOS).map((c) => [c, l[c]])), mm2: Number(l.mm2) }
+}
+const retirarLido = async (obra: number, tag: string) => retirar(tag, await lidos(obra, tag))
 
 async function criarModelo(nome: string, cor: string) {
   const id = (await dono(`insert into public.conexoes_modelos (nome, titulo, subtitulo, rodape, vigente)
@@ -203,7 +209,7 @@ describe('conexões: obras', () => {
     const outra = await retrato(b)
     const base = await doModelo()
     await gravar(TECNICO, (await linha(a, '#001')).id, `montado = true, obs = 'só na primeira'`)
-    await aplicar(a, [alterar('#002', { cor: 'azul' }, { cor: 'preto' }), incluir('#090'), retirar('#003')])
+    await aplicar(a, [alterar('#002', { cor: 'azul' }, { cor: 'preto' }), incluir('#090'), await retirarLido(a, '#003')])
     expect(await retrato(b)).toEqual(outra)
     expect(await doModelo()).toEqual(base)
   })
@@ -309,13 +315,13 @@ describe('conexões: aplicar mudança', () => {
     const obra = await novaObra()
     await gravar(TECNICO, (await linha(obra, '#001')).id, 'montado = true')
     const antes = await retrato(obra)
-    const certas = [alterar('#001', { cor: 'azul' }, { cor: 'preto' }), incluir('#091'), retirar('#003')]
+    const certas = [alterar('#001', { cor: 'azul' }, { cor: 'preto' }), incluir('#091'), await retirarLido(obra, '#003')]
     const erradas = [
       alterar('#002', { cor: 'vermelho' }, { cor: 'preto' }),
       alterar('#002', {}, { cor: 'preto' }),
       alterar('#002', { cor: 'azul' }, { cor: 'preto', mm2: 2.5 }),
       alterar('#002', { cor: 'azul', rede: 'outra' }, { cor: 'preto' }),
-      { ...retirar('#002'), antes: { cor: 'vermelho' } },
+      { ...(await retirarLido(obra, '#002')), antes: { ...(await lidos(obra, '#002')), cor: 'vermelho' } },
       alterar('#001', { cor: 'azul' }, { cor: 'branco' }), // a mesma chamada já mudou a cor
     ]
     for (const errada of erradas) {
@@ -361,14 +367,14 @@ describe('conexões: aplicar mudança', () => {
         [obra, JSON.stringify([alterar('#002', { cor: 'azul' }, { cor: 'preto' })]), 'Aprovador Teste'])
       await tx.query(`update public.conexoes_obra_linhas set obs = 'manual' where id = $1`, [alvo.id])
     })
-    expect((await historico(alvo.id)).at(-1)).toMatchObject({ origem: 'tela', motivo: '', depois: { obs: 'manual' } })
+    expect((await historico(alvo.id)).at(-1)).toMatchObject({ origem: 'banco', quem: null, quem_nome: '', motivo: '', depois: { obs: 'manual' } })
   })
 
   it('aplicar: incluir e retirar', async () => {
     const obra = await novaObra()
     const tres = await linha(obra, '#003')
     await gravar(TECNICO, tres.id, 'montado = true')
-    expect(await aplicar(obra, [incluir('#092'), retirar('#003'), incluir('#093', { bloco: 2, ...CAMPOS })])).toBe(3)
+    expect(await aplicar(obra, [incluir('#092'), await retirarLido(obra, '#003'), incluir('#093', { bloco: 2, ...CAMPOS })])).toBe(3)
     expect(await linha(obra, '#092')).toMatchObject({
       ...CAMPOS, mm2: '0.75', bloco: 1, ordem: 3, obs_manual: '', perigo: false, alerta: false,
       montado: false, obs: '', alterada: true, antes: null, retirada: false, versao: 1,
@@ -387,7 +393,7 @@ describe('conexões: aplicar mudança', () => {
     await expect(gravar(TECNICO, tres.id, 'montado = true')).rejects.toThrow(/linha retirada não pode ser marcada/)
     expect((await gravar(TECNICO, tres.id, `obs = 'anotar'`))[0].obs).toBe('anotar')
     await expect(aplicar(obra, [alterar('#003', { cor: 'azul' }, { cor: 'preto' })])).rejects.toThrow(/a linha #003 foi retirada/)
-    await expect(aplicar(obra, [retirar('#003')])).rejects.toThrow(/a linha #003 foi retirada/)
+    await expect(aplicar(obra, [await retirarLido(obra, '#003')])).rejects.toThrow(/a linha #003 foi retirada/)
   })
 
   it('aplicar: campo não aceito, tag repetida e obra encerrada são recusados', async () => {
@@ -420,7 +426,7 @@ describe('conexões: aplicar mudança', () => {
     await recusa(incluir('#002'), /a linha #002 já existe nesta obra/)
     await expect(aplicar(obra, [incluir('#094'), incluir('#094')])).rejects.toThrow(/a linha #094 já existe nesta obra/)
     await recusa({ ...incluir('#094'), antes: { cor: 'azul' } }, /incluir não aceita valor anterior/)
-    await recusa({ ...retirar('#002'), depois: { cor: 'preto' } }, /retirar não aceita campos em depois/)
+    await recusa({ ...(await retirarLido(obra, '#002')), depois: { cor: 'preto' } }, /retirar não aceita campos em depois/)
     await recusa(alterar('#002', { cor: 'azul' }, { cor: 'azul' }), /a linha #002: nada a alterar/)
     await recusa(alterar('#002', {}, {}), /a linha #002: nada a alterar/)
     await recusa(alterar('#999', { cor: 'azul' }, { cor: 'preto' }), /a linha #999 não existe nesta obra/)
@@ -436,9 +442,147 @@ describe('conexões: aplicar mudança', () => {
     await expect(aplicar(999999, [boa])).rejects.toThrow(/obra não encontrada/)
     expect(await retrato(obra)).toEqual(antes)
     await encerrar(TECNICO, obra, true)
-    for (const m of [boa, incluir('#095'), retirar('#002')]) {
+    for (const m of [boa, incluir('#095'), await retirarLido(obra, '#002')]) {
       await expect(aplicar(obra, [m])).rejects.toThrow(/obra encerrada/)
     }
     expect(await retrato(obra)).toEqual(antes)
+  })
+})
+
+describe('conexões: proteções finais', () => {
+  it('retirar exige os dez campos de ligação com o valor atual', async () => {
+    const obra = await novaObra()
+    const antes = await retrato(obra)
+    const todos = await lidos(obra, '#002')
+    for (const campo of Object.keys(CAMPOS)) {
+      const falta: Record<string, unknown> = { ...todos }
+      delete falta[campo]
+      await expect(aplicar(obra, [retirar('#002', falta)]))
+        .rejects.toThrow(new RegExp(`a linha #002: retirar exige o valor anterior do campo ${campo}$`))
+    }
+    await expect(aplicar(obra, [retirar('#002')])).rejects.toThrow(/retirar exige o valor anterior do campo rede/)
+    await expect(aplicar(obra, [retirar('#002', { cor: 'azul' })])).rejects.toThrow(/retirar exige o valor anterior do campo/)
+    for (const [campo, valor] of [['cor', 'vermelho'], ['mm2', 2.5], ['corte', '1'], ['borne_dest', '9']] as const) {
+      await expect(aplicar(obra, [retirar('#002', { ...todos, [campo]: valor })]))
+        .rejects.toThrow(/a linha #002 mudou desde a leitura/)
+    }
+    // a linha vista era outra (a #001 tem outro borne de destino)
+    await expect(aplicar(obra, [retirar('#002', await lidos(obra, '#001'))])).rejects.toThrow(/mudou desde a leitura/)
+    await expect(aplicar(obra, [retirar('#002', { ...todos, inventado: 'z' })])).rejects.toThrow(/mudou desde a leitura/)
+    expect(await retrato(obra)).toEqual(antes)
+    expect(await aplicar(obra, [retirar('#002', todos)])).toBe(1)
+    expect((await linha(obra, '#002')).retirada).toBe(true)
+  })
+
+  it('incluir e alterar recusam texto vazio ou só espaços; texto válido passa', async () => {
+    const obra = await novaObra()
+    const antes = await retrato(obra)
+    const atuais = await lidos(obra, '#001')
+    for (const vazio of ['', '   ', '\t\n', ' \r\n ']) {
+      for (const campo of Object.keys(CAMPOS).filter((c) => c !== 'mm2')) {
+        await expect(aplicar(obra, [incluir('#096', { bloco: 1, ...CAMPOS, [campo]: vazio })]))
+          .rejects.toThrow(new RegExp(`a linha #096: o campo ${campo} não pode ficar vazio`))
+        await expect(aplicar(obra, [alterar('#001', { [campo]: (atuais as any)[campo] }, { [campo]: vazio })]))
+          .rejects.toThrow(new RegExp(`a linha #001: o campo ${campo} não pode ficar vazio`))
+      }
+    }
+    expect(await retrato(obra)).toEqual(antes)
+    expect(await aplicar(obra, [alterar('#001', { cor: 'azul' }, { cor: ' preto ' }), incluir('#096')])).toBe(2)
+    expect((await linha(obra, '#001')).cor).toBe(' preto ')
+    // número segue as regras dele
+    await expect(aplicar(obra, [incluir('#097', { bloco: 1, ...CAMPOS, mm2: 0 })])).rejects.toThrow(/valor inválido no campo mm2/)
+  })
+
+  it('origem do histórico: site é tela, dono do banco é banco, aplicar é ia_chat', async () => {
+    const obra = await novaObra()
+    const alvo = await linha(obra, '#001')
+    await gravar(TECNICO, alvo.id, 'montado = true')
+    await dono(`update public.conexoes_obra_linhas set obs = 'direto' where id = ${alvo.id}`)
+    await aplicar(obra, [alterar('#001', { cor: 'azul' }, { cor: 'preto' })])
+    expect((await historico(alvo.id)).map((h) => [h.origem, h.quem, h.quem_nome])).toEqual([
+      ['tela', TECNICO, 'Pessoa tecnico'],
+      ['banco', null, ''],
+      ['ia_chat', null, 'Aprovador Teste'],
+    ])
+    // o site não consegue passar por dono do banco nem por IA
+    await banco.db.exec(`set conexoes.aplicando = 'sim'; set conexoes.copiando = 'sim'`)
+    try {
+      await gravar(PRODUCAO, alvo.id, `obs = 'do site'`)
+    } finally {
+      await banco.db.exec('reset conexoes.aplicando; reset conexoes.copiando')
+    }
+    expect((await historico(alvo.id)).at(-1)).toMatchObject({ origem: 'tela', quem: PRODUCAO })
+    await expect(dono(`insert into public.conexoes_historico (obra_id, linha_id, origem, antes, depois)
+      values (${obra}, ${alvo.id}, 'outra', '{}', '{}')`)).rejects.toThrow(/check constraint/)
+  })
+
+  it('linha incluída direto pelo dono fica no histórico como banco; a cópia da obra nova não', async () => {
+    const obra = await novaObra()
+    expect(await dono('select count(*)::int as n from public.conexoes_historico where obra_id = $1', [obra])).toEqual([{ n: 0 }])
+    const id = (await dono(`insert into public.conexoes_obra_linhas (obra_id, bloco, ordem, tag, rede, orig, borne_orig,
+      term_orig, dest, borne_dest, term_dest, cor, mm2, corte) values ($1, 1, 9, '#098', 'R1', 'AA', '1', 'T1', 'BB',
+      '1', 'T2', 'azul', 1, '5') returning id`, [obra]))[0].id
+    expect(await historico(id)).toMatchObject([
+      { origem: 'banco', quem: null, antes: {}, depois: { tag: '#098', bloco: 1, cor: 'azul' } },
+    ])
+    expect(await dono('select count(*)::int as n from public.conexoes_historico where obra_id = $1', [obra])).toEqual([{ n: 1 }])
+    // obra criada pelo dono: também sem histórico da cópia
+    const outra = (await dono(`insert into public.conexoes_obras (nome) values ('Obra Teste do dono') returning id`))[0].id
+    expect(await dono('select count(*)::int as n from public.conexoes_obra_linhas where obra_id = $1', [outra])).toEqual([{ n: 3 }])
+    expect(await dono('select count(*)::int as n from public.conexoes_historico where obra_id = $1', [outra])).toEqual([{ n: 0 }])
+  })
+
+  it('encerrar e reabrir deixam registro de quando e por quem', async () => {
+    const obra = await novaObra()
+    const ler = () => dono(`select encerrada, encerrada_em is not null as fechou, encerrada_por_nome,
+      reaberta_em is not null as abriu, reaberta_por_nome from public.conexoes_obras where id = ${obra}`)
+    expect(await ler()).toEqual([{ encerrada: false, fechou: false, encerrada_por_nome: '', abriu: false, reaberta_por_nome: '' }])
+    await encerrar(TECNICO, obra, true)
+    expect(await ler()).toEqual([
+      { encerrada: true, fechou: true, encerrada_por_nome: 'Pessoa tecnico', abriu: false, reaberta_por_nome: '' },
+    ])
+    const quando = (await dono(`select encerrada_em from public.conexoes_obras where id = ${obra}`))[0].encerrada_em
+    // repetir o mesmo valor não muda o registro
+    await encerrar(PRODUCAO, obra, true)
+    expect(await dono(`select encerrada_em, encerrada_por_nome from public.conexoes_obras where id = ${obra}`))
+      .toEqual([{ encerrada_em: quando, encerrada_por_nome: 'Pessoa tecnico' }])
+    await encerrar(ADMIN, obra, false)
+    expect(await ler()).toEqual([
+      { encerrada: false, fechou: true, encerrada_por_nome: 'Pessoa tecnico', abriu: true, reaberta_por_nome: 'Pessoa admin' },
+    ])
+    await encerrar(PRODUCAO, obra, true)
+    expect(await ler()).toEqual([
+      { encerrada: true, fechou: true, encerrada_por_nome: 'Pessoa producao', abriu: false, reaberta_por_nome: '' },
+    ])
+    // quem pode ver a obra lê os campos novos; o site não os escreve
+    expect(await linhas(TECNICO, `select encerrada_em, encerrada_por_nome, reaberta_em, reaberta_por_nome
+      from public.conexoes_obras where id = ${obra}`)).toHaveLength(1)
+    for (const uid of [TECNICO, ADMIN]) {
+      for (const set of [`encerrada_em = now()`, `encerrada_por_nome = 'z'`, 'reaberta_em = now()', `reaberta_por_nome = 'z'`]) {
+        await expect(linhas(uid, `update public.conexoes_obras set ${set}`)).rejects.toThrow(/permission denied/)
+      }
+    }
+  })
+
+  it('o dono do banco reabre pelo SQL; usuário do site que não é admin continua recusado', async () => {
+    const obra = await novaObra()
+    await encerrar(TECNICO, obra, true)
+    for (const uid of [TECNICO, PRODUCAO]) {
+      await expect(encerrar(uid, obra, false)).rejects.toThrow(/só o administrador reabre uma obra/)
+    }
+    expect(await dono(`update public.conexoes_obras set encerrada = false where id = ${obra} returning encerrada`))
+      .toEqual([{ encerrada: false }])
+    expect((await dono(`select reaberta_em is not null as r from public.conexoes_obras where id = ${obra}`))[0].r).toBe(true)
+  })
+
+  it('aplicar toma a trava da obra até o fim da transação', async () => {
+    const obra = await novaObra()
+    await banco.db.transaction(async (tx) => {
+      const trava = () => tx.query<L>(`select count(*)::int as n from pg_locks where locktype = 'advisory' and objid = $1`, [obra])
+      expect((await trava()).rows[0].n).toBe(0)
+      await tx.query('select private.conexoes_aplicar($1, $2::jsonb, $3)',
+        [obra, JSON.stringify([alterar('#001', { cor: 'azul' }, { cor: 'preto' })]), 'Aprovador Teste'])
+      expect((await trava()).rows[0].n).toBe(1)
+    })
   })
 })

@@ -51,6 +51,12 @@ create table public.conexoes_obras (
   nome text not null check (btrim(nome, E' \t\r\n') <> ''),
   descricao text not null default '',
   encerrada boolean not null default false,
+  -- quem encerrou e quem reabriu por último: preenchidos só pelo gatilho. Reabrir mantém o registro de quem
+  -- encerrou; encerrar de novo apaga o de quem reabriu.
+  encerrada_em timestamptz,
+  encerrada_por_nome text not null default '',
+  reaberta_em timestamptz,
+  reaberta_por_nome text not null default '',
   criada_em timestamptz not null default now(),
   -- sem chave para auth.users: o registro continua valendo se a conta for apagada
   criada_por uuid,
@@ -96,7 +102,8 @@ create table public.conexoes_historico (
   quando timestamptz not null default now(),
   quem uuid,
   quem_nome text not null default '',
-  origem text not null check (origem in ('tela', 'ia_chat')),
+  -- banco: o dono do banco, fora do site e fora de conexoes_aplicar
+  origem text not null check (origem in ('tela', 'ia_chat', 'banco')),
   antes jsonb not null,
   depois jsonb not null,
   motivo text not null default ''
@@ -152,8 +159,20 @@ begin
     new.criada_em := now();
     new.criada_por := auth.uid();
     new.criada_por_nome := coalesce((select full_name from public.profiles where id = auth.uid()), '');
-  elsif old.encerrada and not new.encerrada and not private.is_admin() then
-    raise exception 'só o administrador reabre uma obra' using errcode = '42501';
+  elsif new.encerrada is distinct from old.encerrada then
+    if new.encerrada then
+      new.encerrada_em := now();
+      new.encerrada_por_nome := coalesce((select full_name from public.profiles where id = auth.uid()), '');
+      new.reaberta_em := null;
+      new.reaberta_por_nome := '';
+    else
+      -- pelo site, só o administrador; o dono do banco (sem pessoa logada) também pode, pelo SQL
+      if auth.uid() is not null and not private.is_admin() then
+        raise exception 'só o administrador reabre uma obra' using errcode = '42501';
+      end if;
+      new.reaberta_em := now();
+      new.reaberta_por_nome := coalesce((select full_name from public.profiles where id = auth.uid()), '');
+    end if;
   end if;
   return new;
 end
@@ -168,12 +187,15 @@ create function private.conexoes_obra_copiar() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
+  -- a marca vale só durante a cópia: o gatilho do histórico não a registra como mudança
+  perform set_config('conexoes.copiando', 'sim', true);
   insert into public.conexoes_obra_linhas (obra_id, bloco, ordem, tag, rede, orig, borne_orig, term_orig,
     dest, borne_dest, term_dest, cor, mm2, corte, obs_manual, perigo, alerta)
   select new.id, bloco, ordem, tag, rede, orig, borne_orig, term_orig,
     dest, borne_dest, term_dest, cor, mm2, corte, obs_manual, perigo, alerta
   from public.conexoes_linhas where modelo_id = new.modelo_id
   order by bloco, ordem, id;
+  perform set_config('conexoes.copiando', '', true);
   return null;
 end
 $$;
@@ -210,7 +232,8 @@ create trigger conexoes_obra_linhas_antes
   for each row execute function private.conexoes_linha_antes();
 
 -- Só os campos que mudaram; versao e antes são controle e se deduzem daqui.
--- A origem "ia_chat" exige a marca de conexoes_aplicar E não haver pessoa logada: o site não a consegue imitar.
+-- "ia_chat" exige a marca de conexoes_aplicar E não haver pessoa logada; "banco" é o dono do banco fora disso;
+-- com pessoa logada é sempre "tela". Assim o site não imita nenhuma das outras duas.
 create function private.conexoes_linha_registrar() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
@@ -220,8 +243,9 @@ declare
   v_depois jsonb;
 begin
   if tg_op = 'INSERT' then
-    -- a cópia feita ao criar a obra não é mudança; linha incluída por mudança aprovada é
-    if not v_ia then
+    -- a cópia feita ao criar a obra não é mudança (a marca é posta e tirada pelo gatilho da obra; o site não tem
+    -- como inserir linha); linha incluída por mudança aprovada, ou direto pelo dono do banco, é
+    if coalesce(current_setting('conexoes.copiando', true), '') = 'sim' then
       return null;
     end if;
     v_depois := to_jsonb(new) - array['id', 'obra_id', 'ordem', 'obs_manual', 'perigo', 'alerta',
@@ -240,7 +264,7 @@ begin
     new.obra_id, new.id, auth.uid(),
     case when v_ia then current_setting('conexoes.aprovado_por', true)
       else coalesce((select full_name from public.profiles where id = auth.uid()), '') end,
-    case when v_ia then 'ia_chat' else 'tela' end,
+    case when v_ia then 'ia_chat' when auth.uid() is null then 'banco' else 'tela' end,
     v_antes, v_depois,
     case when v_ia then coalesce(current_setting('conexoes.motivo', true), '') else '' end
   );
@@ -295,6 +319,8 @@ begin
     raise exception 'mudancas precisa ser uma lista com ao menos uma mudança';
   end if;
   -- a mesma trava das marcações da tela: não as bloqueia, mas segura um encerramento simultâneo
+  -- chamadas simultâneas na mesma obra esperam uma pela outra (ordem das linhas incluídas, tags novas)
+  perform pg_advisory_xact_lock(conexoes_aplicar.obra);
   select * into v_obra from public.conexoes_obras o where o.id = conexoes_aplicar.obra for share;
   if not found then
     raise exception 'obra não encontrada';
@@ -341,6 +367,9 @@ begin
       if jsonb_typeof(v_valor) <> (case when v_chave in ('mm2', 'bloco') then 'number' else 'string' end) then
         raise exception 'a linha %: valor inválido no campo %', v_tag, v_chave;
       end if;
+      if jsonb_typeof(v_valor) = 'string' and btrim(v_valor #>> '{}', E' \t\r\n\u00a0') = '' then
+        raise exception 'a linha %: o campo % não pode ficar vazio', v_tag, v_chave;
+      end if;
       if v_chave = 'mm2' then
         if v_valor::text::numeric <= 0 then
           raise exception 'a linha %: valor inválido no campo %', v_tag, v_chave;
@@ -386,6 +415,13 @@ begin
       end if;
       if v_linha.retirada then
         raise exception 'a linha % foi retirada', v_tag;
+      end if;
+      -- retirar só vale para a linha exatamente como a pessoa a viu
+      if v_tipo = 'retirar' then
+        select c into v_chave from unnest(c_campos) with ordinality u (c, n) where not v_antes ? c order by n limit 1;
+        if found then
+          raise exception 'a linha %: retirar exige o valor anterior do campo %', v_tag, v_chave;
+        end if;
       end if;
       -- todo valor anterior informado tem de ser o atual, e todo campo a alterar precisa do seu
       if exists (select 1 from jsonb_each(v_antes) a where a.value is distinct from to_jsonb(v_linha) -> a.key)

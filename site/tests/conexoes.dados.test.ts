@@ -62,6 +62,15 @@ describe('listarObras', () => {
     expect(chamadasDe('conexoes_obras', 'order')).toEqual([['id'], ['id'], ['id']])
   })
 
+  it('pede os campos de encerramento e reabertura, só para leitura', async () => {
+    const { cliente, chamadasDe } = banco({ conexoes_obras: [] })
+    await listarObras(cliente)
+    const colunas = String(chamadasDe('conexoes_obras', 'select')[0][0]).split(', ')
+    for (const c of ['encerrada_em', 'encerrada_por_nome', 'reaberta_em', 'reaberta_por_nome']) {
+      expect(colunas.includes(c)).toBe(true)
+    }
+  })
+
   it('erro rejeita', async () => {
     const { cliente } = banco({}, () => falha)
     await expect(listarObras(cliente)).rejects.toBeTruthy()

@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-01-conexoes-por-obra-design.md` (aprovado em 2026-12-01, com as cinco propostas).
 
-**Referência visual (fora do repositório, só leitura):** `C:\Users\gelso\Downloads\caixaPoço\Conexões\conexoescomponentes.html`. Cores, disposição e textos fixos da tela vêm dela. **Nenhum dado dela (`BLOCOS`, textos de cabeçalho, regras, gates) entra no repositório.**
+**Referência visual (fora do repositório, só leitura):** arquivo do Gelson, fora do repositório. Cores, disposição e textos fixos da tela vêm dela. **Nenhum dado dela (`BLOCOS`, textos de cabeçalho, regras, gates) entra no repositório.**
 
 ## Global Constraints
 - O repositório é público: nenhuma ligação real, obra real ou o arquivo do Gelson em código, teste, migração ou documento. Testes usam componentes `AA`, `BB` e a obra `Obra Teste`.
