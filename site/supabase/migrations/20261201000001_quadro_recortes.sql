@@ -101,7 +101,7 @@ create trigger quadro_recortes_antes
   before insert or update on public.quadro_recortes
   for each row execute function private.quadro_recorte_antes();
 
--- Os três gatilhos abaixo tiram o recorte do ar SEM filtrar por "publicado", e antes de conferir qualquer coisa:
+-- Os gatilhos abaixo tiram o recorte do ar SEM filtrar por "publicado", e antes de conferir qualquer coisa:
 -- o update tranca a linha do recorte mesmo quando ele já está fora do ar. Assim uma publicação simultânea
 -- espera esta mudança (e a enxerga), em vez de pôr no ar um recorte com borne sem ponto.
 create function private.quadro_recorte_ponto_depois() returns trigger
@@ -127,6 +127,25 @@ revoke all on function private.quadro_recorte_ponto_depois() from public;
 create trigger quadro_recorte_pontos_depois
   after insert or update on public.quadro_recorte_pontos
   for each row execute function private.quadro_recorte_ponto_depois();
+
+-- Ponto apagado direto (editor SQL, chave de serviço: o site não tem esse grant) deixa um borne sem ponto.
+-- Profundidade maior que 1 é a troca de imagem ou a retirada de componente, que já tiram o recorte do ar; e na
+-- troca de imagem, alterar o recorte daqui seria recusado ("tuple to be updated was already modified"). A cascata
+-- de um recorte apagado chega com profundidade 1, e o update não acha mais a linha.
+create function private.quadro_recorte_ponto_apagado() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if pg_trigger_depth() = 1 then
+    update public.quadro_recortes set publicado = false where id = old.recorte_id;
+  end if;
+  return null;
+end
+$$;
+revoke all on function private.quadro_recorte_ponto_apagado() from public;
+create trigger quadro_recorte_pontos_apagados
+  after delete on public.quadro_recorte_pontos
+  for each row execute function private.quadro_recorte_ponto_apagado();
 
 create function private.quadro_recorte_componente_depois() returns trigger
 language plpgsql security definer set search_path = ''

@@ -230,6 +230,20 @@ describe('recortes do desenho', () => {
     await expect(publicar(r.id)).rejects.toThrow(/falta ponto/)
   })
 
+  it('ponto apagado direto pelo dono do banco tira o recorte do ar', async () => {
+    const r = await recortePronto()
+    const alheio = await recortePronto()
+    await publicar(r.id)
+    await publicar(alheio.id)
+    await banco.db.exec(`delete from public.quadro_recorte_pontos
+      where recorte_id = ${r.id} and borne_id = ${r.comp.bornes[0]}`)
+    expect(await publicado(r.id)).toBe(false)
+    expect(await publicado(alheio.id)).toBe(true)
+    // apagar o recorte inteiro leva componentes e pontos em cascata, sem erro dos gatilhos
+    await banco.db.exec(`delete from public.quadro_recortes where id = ${alheio.id}`)
+    expect(await pontosDe(alheio.id)).toEqual([])
+  })
+
   it('tirar do ar mantém os pontos', async () => {
     const r = await recortePronto()
     await publicar(r.id)
