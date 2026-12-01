@@ -18,7 +18,12 @@ export default function Layout() {
     { to: '/assistente', label: 'Dúvidas' },
     { to: '/diagnostico', label: 'Diagnóstico & BOM NICE3000' },
     { to: '/configurador', label: 'Configurador & Fiação QDC' },
-    ...(role && PAPEIS_PRODUCAO.includes(role) ? [{ to: '/producao', label: 'Produção' }] : []),
+    ...(role && PAPEIS_PRODUCAO.includes(role)
+      ? [
+          { to: '/producao', label: 'Produção' },
+          { to: '/conexoes', label: 'Conexões' },
+        ]
+      : []),
     { to: '/qr-scan', label: 'QR Scan' },
     { to: '/reports', label: 'Relatórios' },
     ...(role === 'admin'
