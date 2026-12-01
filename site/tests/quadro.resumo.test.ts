@@ -4,7 +4,7 @@ import { ramos, caminhos } from '../src/lib/quadro/caminhos.ts'
 import { resumoBancada } from '../src/lib/quadro/resumo.ts'
 import {
   AVISO_RECORTE, avisoDeRetirada, avisoDeTrocaDeImagem, bornesPorComponente, bornesSemPonto, bornesSemPontoNoRecorte,
-  componentesDoNivelPrimeiro, contagemDoNivel, podePublicarFoto, proximoSemPonto, soPublicados,
+  componentesDoNivelPrimeiro, contagemDoNivel, escolhaDepoisDeGravar, podePublicarFoto, proximoSemPonto, soPublicados,
 } from '../src/lib/quadro/pontos.ts'
 import type { PontoRecorte, Recorte } from '../src/lib/quadro/dados.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
@@ -251,5 +251,20 @@ describe('o que a lista de níveis conta', () => {
 
   it('nível vazio não tem contagem', () => {
     expect(contagemDoNivel(0, 0)).toBeNull()
+  })
+})
+
+describe('a escolha do borne quando a gravação de um ponto termina', () => {
+  it('se a escolha continua no borne gravado, avança ao próximo', () => {
+    expect(escolhaDepoisDeGravar(11, 11, 12)).toBe(12)
+  })
+
+  it('sem próximo, fica sem escolha', () => {
+    expect(escolhaDepoisDeGravar(11, 11, null)).toBeNull()
+  })
+
+  it('outro borne escolhido durante a gravação continua escolhido', () => {
+    expect(escolhaDepoisDeGravar(21, 11, 12)).toBe(21)
+    expect(escolhaDepoisDeGravar(21, 11, null)).toBe(21)
   })
 })

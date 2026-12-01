@@ -8,7 +8,7 @@ import {
 } from '../../lib/quadro/dados.ts'
 import {
   avisoDeRetirada, avisoDeTrocaDeImagem, bornesPorComponente, bornesSemPontoNoRecorte, componentesDoNivelPrimeiro,
-  podePublicarFoto, proximoSemPonto,
+  escolhaDepoisDeGravar, podePublicarFoto, proximoSemPonto,
 } from '../../lib/quadro/pontos.ts'
 import { NIVEIS, type Componente } from '../../lib/quadro/tipos.ts'
 import { ENTRADA, ROTULO } from '../acesso/comum'
@@ -193,7 +193,7 @@ function Edicao({ parametro }: { parametro: string | undefined }) {
     void executar(
       () => salvarPontoRecorte(supabase!, { recorte_id: recorte!.id, borne_id: alvo, x, y }),
       `Ponto marcado: ${nome(alvo)}.${saiu}`,
-    ).then((ok) => ok && setEscolhido(proximo))
+    ).then((ok) => ok && setEscolhido((atual) => escolhaDepoisDeGravar(atual, alvo, proximo)))
   }
 
   const podePublicar = podePublicarFoto({

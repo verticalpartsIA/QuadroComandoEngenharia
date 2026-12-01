@@ -65,6 +65,14 @@ export function proximoSemPonto(ordem: Borne[], marcados: ReadonlySet<number>, a
   return depois.find((b) => !marcados.has(b.id))?.id ?? null
 }
 
+/**
+ * O borne escolhido quando a gravação de um ponto termina. Só avança se a escolha ainda é o borne gravado: se a
+ * pessoa escolheu outro durante a gravação, o próximo toque tem de marcar esse, e não o próximo da lista.
+ */
+export function escolhaDepoisDeGravar(atual: number | null, gravado: number, proximo: number | null): number | null {
+  return atual === gravado ? proximo : atual
+}
+
 /** Pergunta antes de retirar um componente; null quando nenhum ponto seria apagado. */
 export function avisoDeRetirada(codigo: string, comPonto: string[]): string | null {
   if (!comPonto.length) return null
