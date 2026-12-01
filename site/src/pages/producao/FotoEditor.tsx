@@ -2,9 +2,9 @@ import { useState, type ChangeEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { supabase } from '../../auth/cliente'
 import { useAuthStore } from '../../store/authStore'
-import { enviarPeca, fotoDePecaAceita, publicarPeca, salvarPonto } from '../../lib/quadro/dados.ts'
-import { bornesSemPonto, podePublicarFoto } from '../../lib/quadro/pontos.ts'
-import { BOTAO_PRINCIPAL, Carregando, ErroDeLeitura, useLeitura } from './Guarda'
+import { enviarPeca, fotoDePecaAceita, publicarPeca, salvarPonto, tirarDoAr } from '../../lib/quadro/dados.ts'
+import { bornesSemPonto, escolhaDepoisDeGravar, podePublicarFoto } from '../../lib/quadro/pontos.ts'
+import { BOTAO_PRINCIPAL, BOTAO_SECUNDARIO, Carregando, ErroDeLeitura, useLeitura } from './Guarda'
 import FotoPeca, { rotuloDoPonto } from './FotoPeca'
 
 const medir = (arquivo: File) =>
@@ -47,13 +47,14 @@ export default function FotoEditor() {
   const faltam = peca ? bornesSemPonto(bornes, quadro.pontos, peca.id) : bornes
 
   async function executar(acao: () => Promise<boolean>, certo: string) {
-    if (ocupado) return
+    if (ocupado) return false
     setOcupado(true)
     setAviso(null)
     const ok = await acao().catch(() => false)
     setAviso(ok ? { texto: certo, erro: false } : { texto: 'A alteração não foi aplicada.', erro: true })
     setOcupado(false)
     setVersao((v) => v + 1)
+    return ok
   }
 
   async function escolherArquivo(e: ChangeEvent<HTMLInputElement>) {
@@ -70,11 +71,12 @@ export default function FotoEditor() {
 
   function marcar(x: number, y: number) {
     if (!supabase || !peca || escolhido === null) return setAviso({ texto: 'Escolha primeiro o borne na lista.', erro: true })
+    const gravado = escolhido
     const proximo = bornes.find((b) => b.id !== escolhido && !marcados.has(b.id))
     void executar(
-      () => salvarPonto(supabase!, { peca_id: peca.id, borne_id: escolhido, x, y }),
+      () => salvarPonto(supabase!, { peca_id: peca.id, borne_id: gravado, x, y }),
       'Ponto marcado.',
-    ).then(() => setEscolhido(proximo?.id ?? null))
+    ).then((ok) => ok && setEscolhido((atual) => escolhaDepoisDeGravar(atual, gravado, proximo?.id ?? null)))
   }
 
   const podePublicar = !!peca && podePublicarFoto({ peca, aberta: fotoAberta, total: bornes.length, faltam: faltam.length })
@@ -95,9 +97,27 @@ export default function FotoEditor() {
       </label>
       {peca && (
         <>
-          <p className="text-sm font-semibold text-slate-800">
-            {peca.publicada ? 'Publicada.' : 'Não publicada: só o administrador vê.'} {marcados.size} de {bornes.length} bornes marcados.
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm font-semibold text-slate-800">
+              {peca.publicada ? 'Publicada.' : 'Não publicada: só o administrador vê.'} {marcados.size} de {bornes.length} bornes marcados.
+            </p>
+            {peca.publicada && (
+              <button
+                type="button"
+                className={`${BOTAO_SECUNDARIO} disabled:opacity-50`}
+                disabled={ocupado}
+                onClick={() =>
+                  supabase &&
+                  void executar(
+                    () => tirarDoAr(supabase!, 'quadro_pecas', peca.id),
+                    'Foto fora do ar. Os pontos continuam marcados.',
+                  )
+                }
+              >
+                Tirar do ar
+              </button>
+            )}
+          </div>
           <p className="text-sm text-slate-600">1. Escolha o borne. 2. Toque na foto sobre ele. Use "Ampliar" para marcar com precisão.</p>
           <div role="group" aria-label="Borne a marcar" className="flex flex-wrap gap-2">
             {bornes.map((b) => (

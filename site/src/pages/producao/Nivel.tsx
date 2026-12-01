@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { NIVEIS } from '../../lib/quadro/tipos.ts'
 import DesenhoComponente from './DesenhoComponente'
 import FotoPeca from './FotoPeca'
+import RecorteDesenho from './RecorteDesenho'
 import ResumoBancada from './ResumoBancada'
 import { SeletorEstado, TEXTO_OCULTO, lerEstado, useVisao } from './Guarda'
 
@@ -13,7 +14,16 @@ export default function Nivel() {
   const estado = lerEstado(params)
   const nivel = NIVEIS.find((n) => String(n.numero) === numero)
   const componentes = nivel ? quadro.componentes.filter((c) => c.niveis.includes(nivel.numero)) : []
-  const temOculto = quadro.bornes.some((b) => ocultos.has(b.id) && componentes.some((c) => c.id === b.componente_id))
+  // um recorte aparece no nível dele, mesmo que o nível ainda não tenha componente
+  const recortes = quadro.recortes.filter((r) => r.nivel === nivel?.numero)
+  // o recorte pode ter ponto em componente de outro nível: o aviso vale para esse borne também
+  const temOculto = quadro.bornes.some(
+    (b) =>
+      ocultos.has(b.id) &&
+      (componentes.some((c) => c.id === b.componente_id) ||
+        quadro.pontosRecorte.some((p) => p.borne_id === b.id && recortes.some((r) => r.id === p.recorte_id))),
+  )
+  const ir = (borne: number) => navigate(`/producao/borne/${borne}?estado=${estado}`)
 
   return (
     <div className="space-y-4">
@@ -28,7 +38,7 @@ export default function Nivel() {
             Nível {nivel.numero} · {nivel.titulo}
           </h1>
           <SeletorEstado estado={estado} mudar={(e) => setParams({ estado: e }, { replace: true })} />
-          {componentes.length === 0 ? (
+          {componentes.length === 0 && recortes.length === 0 ? (
             <p className="text-slate-600">Em preparação.</p>
           ) : (
             <p className="text-sm text-slate-600">Toque no borne para ver onde ele liga.</p>
@@ -38,9 +48,34 @@ export default function Nivel() {
               {TEXTO_OCULTO}
             </p>
           )}
+          {recortes.map((r) => (
+            <section key={r.id} className="space-y-2" aria-label={r.titulo}>
+              <RecorteDesenho
+                recorte={r}
+                pontos={quadro.pontosRecorte}
+                componentes={quadro.componentes}
+                bornes={quadro.bornes}
+                marcados={[]}
+                ocultos={ocultos}
+                aoEscolher={(b) => ir(b.id)}
+              />
+              {admin && (
+                <Link to={`/producao/recorte/${r.id}`} className="inline-block text-sm font-medium text-blue-800 underline">
+                  Editar recorte
+                </Link>
+              )}
+            </section>
+          ))}
+          {admin && (
+            <Link
+              to={`/producao/recorte/novo/${nivel.numero}`}
+              className="inline-block text-sm font-medium text-blue-800 underline"
+            >
+              Novo recorte neste nível
+            </Link>
+          )}
           <div className="space-y-3">
             {componentes.map((c) => {
-              const ir = (borne: number) => navigate(`/producao/borne/${borne}?estado=${estado}`)
               const peca = quadro.pecas.find((p) => p.componente_id === c.id)
               return (
                 <section key={c.id} className="space-y-2" aria-label={c.codigo}>

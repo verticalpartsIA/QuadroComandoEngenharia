@@ -2,7 +2,11 @@
 import { describe, expect, it } from './vitest-minimo.ts'
 import { ramos, caminhos } from '../src/lib/quadro/caminhos.ts'
 import { resumoBancada } from '../src/lib/quadro/resumo.ts'
-import { bornesSemPonto, podePublicarFoto } from '../src/lib/quadro/pontos.ts'
+import {
+  AVISO_RECORTE, avisoDeRetirada, avisoDeTrocaDeImagem, bornesPorComponente, bornesSemPonto, bornesSemPontoNoRecorte,
+  componentesDoNivelPrimeiro, contagemDoNivel, escolhaDepoisDeGravar, podePublicarFoto, proximoSemPonto, soPublicados,
+} from '../src/lib/quadro/pontos.ts'
+import type { PontoRecorte, Recorte } from '../src/lib/quadro/dados.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
 import type { Borne, Componente, Ligacao } from '../src/lib/quadro/tipos.ts'
 
@@ -127,5 +131,140 @@ describe('publicar a foto exige que ela tenha aparecido na tela', () => {
     ['já publicada', { peca: { ...pronta, publicada: true } }],
   ])('%s: não pode', (_nome: string, mudanca: object) => {
     expect(podePublicarFoto({ ...base, ...mudanca })).toBe(false)
+  })
+})
+
+const recorte = (id: number, publicado: boolean, componentes: number[]): Recorte => ({
+  id, nivel: 1, titulo: 'Recorte AA', folha: 'BB', arquivo: `recortes/${id}.png`, largura: 800, altura: 600,
+  publicado, componentes,
+})
+const pontoDoRecorte = (recorte_id: number, borne_id: number): PontoRecorte =>
+  ({ id: recorte_id * 100 + borne_id, recorte_id, borne_id, x: 0.5, y: 0.5 })
+
+describe('publicar o recorte exige um ponto em cada borne dos componentes dele', () => {
+  const doRecorte = recorte(7, false, [1, 3])
+  const faltam = (pontos: PontoRecorte[]) => bornesSemPontoNoRecorte(bornes, doRecorte, pontos).map((b) => b.id)
+
+  it('lista os bornes sem ponto, só dos componentes escolhidos', () => {
+    expect(faltam([pontoDoRecorte(7, 11)])).toEqual([12, 13, 31])
+  })
+
+  it('ponto de outro recorte não conta', () => {
+    expect(faltam([pontoDoRecorte(8, 11), ...[12, 13, 31].map((b) => pontoDoRecorte(7, b))])).toEqual([11])
+  })
+
+  it('borne de componente fora da lista nunca falta, e o ponto nele não cobre outro', () => {
+    expect(faltam([pontoDoRecorte(7, 21), ...[11, 12, 13].map((b) => pontoDoRecorte(7, b))])).toEqual([31])
+  })
+
+  it('todos marcados: não falta nenhum', () => {
+    expect(faltam([11, 12, 13, 31].map((b) => pontoDoRecorte(7, b)))).toEqual([])
+  })
+
+  it('recorte sem componente não tem borne', () => {
+    expect(bornesSemPontoNoRecorte(bornes, recorte(7, false, []), [])).toEqual([])
+  })
+})
+
+describe('fora do administrador, recorte não publicado não aparece', () => {
+  it('saem o recorte e os pontos dele; os publicados ficam', () => {
+    const noAr = recorte(1, true, [1])
+    const pontos = [pontoDoRecorte(1, 11), pontoDoRecorte(2, 21), pontoDoRecorte(9, 31)]
+    expect(soPublicados([noAr, recorte(2, false, [2])], pontos))
+      .toEqual({ recortes: [noAr], pontosRecorte: [pontos[0]] })
+  })
+})
+
+describe('aviso fixo do recorte', () => {
+  it('tem o texto combinado, sem mudar nada', () => {
+    expect(AVISO_RECORTE).toBe('Desenho do fabricante. Para ligar, vale a resposta confirmada.')
+  })
+})
+
+describe('editor do recorte: componentes e bornes', () => {
+  const doNivel2 = { ...comp(3, 'CC'), niveis: [2, 5] }
+  const lista = [comp(1, 'AA'), comp(2, 'BB'), doNivel2]
+
+  it('separa os componentes do nível dos outros, sem mudar a ordem dentro de cada grupo', () => {
+    expect(componentesDoNivelPrimeiro(lista, 1)).toEqual({ doNivel: [lista[0], lista[1]], outros: [doNivel2] })
+    expect(componentesDoNivelPrimeiro(lista, 5)).toEqual({ doNivel: [doNivel2], outros: [lista[0], lista[1]] })
+  })
+
+  it('agrupa os bornes dos escolhidos por componente, na ordem dos componentes e dos pares', () => {
+    const embaralhados = [bornes[5], bornes[2], bornes[3], bornes[0], bornes[1]]
+    expect(bornesPorComponente([componentes[2], componentes[0], componentes[1]], embaralhados, [1, 3])
+      .map((g) => [g.componente.id, g.bornes.map((b) => b.id)])).toEqual([[3, [31]], [1, [11, 12, 13]]])
+  })
+
+  it('mesmo par: o lado desempata', () => {
+    const par = [{ ...borne(2, 1, 'b', 0), lado: 1 as const }, borne(1, 1, 'a', 0)]
+    expect(bornesPorComponente(componentes, par, [1])[0].bornes.map((b) => b.id)).toEqual([1, 2])
+  })
+
+  it('sem componente escolhido não há grupo', () => {
+    expect(bornesPorComponente(componentes, bornes, [])).toEqual([])
+  })
+})
+
+describe('depois de marcar, avança ao próximo borne sem ponto', () => {
+  const ordem = bornes.slice(0, 4) // 11, 12, 13, 21
+
+  it('o seguinte sem ponto, pulando os marcados', () => {
+    expect(proximoSemPonto(ordem, new Set([12]), 11)).toBe(13)
+  })
+
+  it('no fim da lista, volta ao começo', () => {
+    expect(proximoSemPonto(ordem, new Set([11]), 21)).toBe(12)
+  })
+
+  it('o que acabou de ser marcado não volta; com todos os outros marcados, nenhum', () => {
+    expect(proximoSemPonto(ordem, new Set([11, 12, 13]), 21)).toBeNull()
+  })
+})
+
+describe('confirmações dizem o que será apagado', () => {
+  it('retirar componente com pontos: diz quantos e quais', () => {
+    expect(avisoDeRetirada('AA', ['1', '2 K2'])).toBe(
+      'Retirar AA apaga os pontos dele neste recorte (2: 1, 2 K2) e tira o recorte do ar. Continuar?')
+  })
+
+  it('retirar componente sem ponto não apaga nada: não pergunta', () => {
+    expect(avisoDeRetirada('AA', [])).toBeNull()
+  })
+
+  it.each([
+    [0, 'Trocar a imagem tira o recorte do ar. Não há pontos marcados para apagar. Continuar?'],
+    [1, 'Trocar a imagem apaga o ponto marcado (1) e tira o recorte do ar. Continuar?'],
+    [3, 'Trocar a imagem apaga todos os pontos marcados (3) e tira o recorte do ar. Continuar?'],
+  ])('trocar a imagem com %s pontos', (quantos: number, texto: string) => {
+    expect(avisoDeTrocaDeImagem(quantos)).toBe(texto)
+  })
+})
+
+describe('o que a lista de níveis conta', () => {
+  it.each([[1, 0, '1 componente'], [3, 2, '3 componentes'], [0, 1, '1 recorte'], [0, 2, '2 recortes']])(
+    '%s componentes e %s recortes',
+    (c: number, r: number, texto: string) => {
+      expect(contagemDoNivel(c, r)).toBe(texto)
+    },
+  )
+
+  it('nível vazio não tem contagem', () => {
+    expect(contagemDoNivel(0, 0)).toBeNull()
+  })
+})
+
+describe('a escolha do borne quando a gravação de um ponto termina', () => {
+  it('se a escolha continua no borne gravado, avança ao próximo', () => {
+    expect(escolhaDepoisDeGravar(11, 11, 12)).toBe(12)
+  })
+
+  it('sem próximo, fica sem escolha', () => {
+    expect(escolhaDepoisDeGravar(11, 11, null)).toBeNull()
+  })
+
+  it('outro borne escolhido durante a gravação continua escolhido', () => {
+    expect(escolhaDepoisDeGravar(21, 11, 12)).toBe(21)
+    expect(escolhaDepoisDeGravar(21, 11, null)).toBe(21)
   })
 })
