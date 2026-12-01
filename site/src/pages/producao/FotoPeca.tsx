@@ -19,6 +19,8 @@ interface Props {
   aoEscolher?: (borne: Borne) => void
   /** Só na marcação dos pontos: onde a foto foi tocada, em frações da largura e da altura. */
   aoTocarFoto?: (x: number, y: number) => void
+  /** Avisa qual foto está de fato desenhada na tela; null quando nenhuma está. Precisa ser uma função estável. */
+  aoAbrir?: (arquivo: string | null) => void
 }
 
 const SEM_OCULTOS: ReadonlySet<number> = new Set()
@@ -28,11 +30,13 @@ export const rotuloDoPonto = (b: Borne) => (b.rotulo ? `${b.marcacao} ${b.rotulo
 
 /** A foto real da peça, com um botão sobre cada borne marcado. */
 export default function FotoPeca({
-  componente, peca, pontos, bornes, marcados, ocultos = SEM_OCULTOS, aoEscolher, aoTocarFoto,
+  componente, peca, pontos, bornes, marcados, ocultos = SEM_OCULTOS, aoEscolher, aoTocarFoto, aoAbrir,
 }: Props) {
   const endereco = useContext(EnderecoDaFoto)
   const [foto, setFoto] = useState<{ arquivo: string; url: string | null } | null>(null)
   const [ampliada, setAmpliada] = useState(false)
+  // Ter o endereço não é ter a foto: o navegador ainda pode falhar ou bloquear a imagem.
+  const [imagem, setImagem] = useState<{ url: string; abriu: boolean } | null>(null)
 
   useEffect(() => {
     let atual = true
@@ -42,15 +46,24 @@ export default function FotoPeca({
     )
     return () => {
       atual = false
+      aoAbrir?.(null)
     }
-  }, [endereco, peca.arquivo])
+  }, [endereco, peca.arquivo, aoAbrir])
 
   // Endereço de outra foto nunca aparece com os pontos desta.
   const daVez = foto?.arquivo === peca.arquivo ? foto : null
   const meus = pontos.filter((p) => p.peca_id === peca.id)
+  const desta = daVez?.url && imagem?.url === daVez.url ? imagem : null
+  const aberta = desta?.abriu === true
+  const falhou = !!daVez && (!daVez.url || desta?.abriu === false)
+
+  function resultado(url: string, abriu: boolean) {
+    setImagem({ url, abriu })
+    aoAbrir?.(abriu ? peca.arquivo : null)
+  }
 
   function tocar(e: MouseEvent<HTMLImageElement>) {
-    if (!aoTocarFoto) return
+    if (!aoTocarFoto || !aberta) return
     const caixa = e.currentTarget.getBoundingClientRect()
     const fracao = (v: number) => Math.min(1, Math.max(0, Math.round(v * 10000) / 10000))
     aoTocarFoto(fracao((e.clientX - caixa.left) / caixa.width), fracao((e.clientY - caixa.top) / caixa.height))
@@ -72,9 +85,14 @@ export default function FotoPeca({
           {ampliada ? 'Ajustar à tela' : 'Ampliar'}
         </button>
       </figcaption>
-      {!daVez && <p role="status" className="text-sm text-slate-600">Carregando a foto…</p>}
-      {daVez && !daVez.url && <p role="alert" className="text-sm text-red-700">Não foi possível abrir a foto.</p>}
-      {daVez?.url && (
+      {!falhou && !aberta && <p role="status" className="text-sm text-slate-600">Carregando a foto…</p>}
+      {falhou && (
+        <p role="alert" className="text-sm font-medium text-red-700">
+          Não foi possível abrir a foto.
+          {aoTocarFoto && ' A marcação e a publicação ficam bloqueadas. Atualize a página; se continuar, avise o responsável.'}
+        </p>
+      )}
+      {daVez?.url && !falhou && (
         // a rolagem fica dentro da moldura: a página não rola para o lado
         <div className="overflow-auto max-h-[75vh]">
           <div className="relative mx-auto" style={{ width: ampliada ? '220%' : '100%' }}>
@@ -85,8 +103,10 @@ export default function FotoPeca({
               height={peca.altura}
               className={`block w-full h-auto rounded ${aoTocarFoto ? 'cursor-crosshair' : ''}`}
               onClick={tocar}
+              onLoad={() => resultado(daVez.url!, true)}
+              onError={() => resultado(daVez.url!, false)}
             />
-            {meus.map((p) => {
+            {aberta && meus.map((p) => {
               const b = bornes.find((x) => x.id === p.borne_id)
               if (!b) return null
               const marcado = marcados.includes(b.id)
@@ -110,7 +130,7 @@ export default function FotoPeca({
           </div>
         </div>
       )}
-      {daVez?.url && marcados.some((id) => meus.some((p) => p.borne_id === id)) && (
+      {aberta && marcados.some((id) => meus.some((p) => p.borne_id === id)) && (
         <p className="text-sm text-slate-700">
           Em destaque:{' '}
           <span className="font-mono font-semibold">
