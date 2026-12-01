@@ -1,6 +1,9 @@
 import type { Ponto, PontoRecorte, Recorte } from './dados.ts'
 import type { Borne } from './tipos.ts'
 
+/** Vai junto de todo recorte, para qualquer papel: o desenho do fabricante não vale como instrução de ligação. */
+export const AVISO_RECORTE = 'Desenho do fabricante. Para ligar, vale a resposta confirmada.'
+
 /** Bornes do componente que ainda não têm ponto nesta foto. Com algum faltando, a foto não é publicada. */
 export function bornesSemPonto(doComponente: Borne[], pontos: Ponto[], pecaId: number): Borne[] {
   const marcados = new Set(pontos.filter((p) => p.peca_id === pecaId).map((p) => p.borne_id))

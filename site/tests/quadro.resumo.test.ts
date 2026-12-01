@@ -2,7 +2,7 @@
 import { describe, expect, it } from './vitest-minimo.ts'
 import { ramos, caminhos } from '../src/lib/quadro/caminhos.ts'
 import { resumoBancada } from '../src/lib/quadro/resumo.ts'
-import { bornesSemPonto, bornesSemPontoNoRecorte, podePublicarFoto, soPublicados } from '../src/lib/quadro/pontos.ts'
+import { AVISO_RECORTE, bornesSemPonto, bornesSemPontoNoRecorte, podePublicarFoto, soPublicados } from '../src/lib/quadro/pontos.ts'
 import type { PontoRecorte, Recorte } from '../src/lib/quadro/dados.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
 import type { Borne, Componente, Ligacao } from '../src/lib/quadro/tipos.ts'
@@ -169,5 +169,11 @@ describe('fora do administrador, recorte não publicado não aparece', () => {
     const pontos = [pontoDoRecorte(1, 11), pontoDoRecorte(2, 21), pontoDoRecorte(9, 31)]
     expect(soPublicados([noAr, recorte(2, false, [2])], pontos))
       .toEqual({ recortes: [noAr], pontosRecorte: [pontos[0]] })
+  })
+})
+
+describe('aviso fixo do recorte', () => {
+  it('tem o texto combinado, sem mudar nada', () => {
+    expect(AVISO_RECORTE).toBe('Desenho do fabricante. Para ligar, vale a resposta confirmada.')
   })
 })

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { montarResposta, type Passo } from '../../lib/quadro/caminhos.ts'
 import type { Componente, Ligacao } from '../../lib/quadro/tipos.ts'
@@ -7,6 +7,7 @@ import Caminhos from './Caminhos'
 import DesenhoComponente from './DesenhoComponente'
 import DiagramaLinha from './DiagramaLinha'
 import FotoPeca from './FotoPeca'
+import RecorteDesenho from './RecorteDesenho'
 import ResumoBancada from './ResumoBancada'
 import { LidoAs, SeletorEstado, Selo, TEXTO_OCULTO, TITULO_INCOMPLETO, lerEstado, nomeBorne, useVisao } from './Guarda'
 
@@ -80,6 +81,10 @@ export default function TelaBorne() {
   const doBorne = textos.filter((t) => t.borne_id === origem.id)
   const doComponente = textos.filter((t) => t.borne_id === null && t.componente_id === origem.componente_id)
   const referencias = quadro.referencias.filter((r) => componente?.niveis.includes(r.nivel))
+  // Recortes em que este borne está marcado. Sem liberação, nenhum: o desenho sugeriria uma ligação.
+  const recortes = resposta.semLiberacao
+    ? []
+    : quadro.recortes.filter((r) => quadro.pontosRecorte.some((p) => p.recorte_id === r.id && p.borne_id === origem.id))
 
   return (
     <div className="space-y-4">
@@ -246,7 +251,20 @@ export default function TelaBorne() {
       )}
 
       {aba === 'Desenho do fabricante' && (
-        <Referencias lista={referencias.filter((r) => r.tipo === 'desenho')} />
+        <Referencias lista={referencias.filter((r) => r.tipo === 'desenho')}>
+          {recortes.map((r) => (
+            <RecorteDesenho
+              key={r.id}
+              recorte={r}
+              pontos={quadro.pontosRecorte}
+              componentes={quadro.componentes}
+              bornes={quadro.bornes}
+              marcados={[origem.id, ...destinos]}
+              ocultos={ocultos}
+              aoEscolher={(b) => ir(b.id)}
+            />
+          ))}
+        </Referencias>
       )}
       {aba === 'Manual e catálogo' && <Referencias lista={referencias.filter((r) => r.tipo === 'manual')} />}
     </div>
@@ -282,9 +300,11 @@ function Direta({ passo, destino, admin }: { passo: Passo; destino: string; admi
   )
 }
 
-function Referencias({ lista }: { lista: Referencia[] }) {
+/** `children` aparece acima das referências. */
+function Referencias({ lista, children }: { lista: Referencia[]; children?: ReactNode }) {
   return (
     <div role="tabpanel" className="space-y-2">
+      {children}
       <p className="p-3 rounded-lg border border-amber-300 bg-amber-50 text-sm font-semibold text-slate-900">
         Referência do fabricante, não é a montagem VerticalParts
       </p>
