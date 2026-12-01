@@ -1,5 +1,6 @@
 // Uma ligação da obra: linha da tabela no computador, cartão no celular.
 import { memo } from 'react'
+import { CAMPOS } from '../../lib/conexoes/regras.ts'
 import { situacaoDe, textoDe, type EstadoLinha, type Salvamento } from '../../lib/conexoes/salvamento.ts'
 
 export const COLUNAS = [
@@ -13,25 +14,29 @@ const NO_CARTAO = [
   'Term. (destino)', 'Cor', 'mm²', 'Corte', 'Observação Manual', 'Sua Observação',
 ]
 
-const CAMPOS: Record<string, string> = {
-  rede: 'Rede', orig: 'Origem', borne_orig: 'Borne (origem)', term_orig: 'Term. (origem)', dest: 'Destino',
-  borne_dest: 'Borne (destino)', term_dest: 'Term. (destino)', cor: 'Cor', mm2: 'mm²', corte: 'Corte',
-}
-
 interface Props {
   estado: EstadoLinha
   somenteLeitura: boolean
   salvamento: Salvamento
   /** Chamado também para reler a obra: a falha pode ser porque ela foi encerrada. */
   tentarDeNovo: (id: number) => void
+  /** Só o administrador recebe; sem isto não há botão. */
+  verHistorico?: (id: number) => void
 }
 
-function LinhaConexao({ estado, somenteLeitura, salvamento, tentarDeNovo }: Props) {
+function LinhaConexao({ estado, somenteLeitura, salvamento, tentarDeNovo, verHistorico }: Props) {
   const l = estado.banco
   const situacao = situacaoDe(estado)
   const marcando = estado.gravando === 'marca' || (!!estado.marca && !estado.marca.falhou)
   const falhaMarca = !!estado.marca?.falhou
   const semMarca = falhaMarca || estado.marcaRecusada
+  // sem poder gravar, a única saída para o que ficou por salvar é descartar
+  const descartavel = somenteLeitura && !estado.gravando && (estado.rascunho !== null || estado.marca !== null)
+
+  function descartar() {
+    if (window.confirm(`Descartar o que não foi salvo na linha ${l.tag}? O que não foi salvo será perdido.`))
+      salvamento.descartarPendente(l.id)
+  }
   const classe = [
     l.montado ? 'cx-feita' : l.perigo ? 'cx-perigo' : l.alerta ? 'cx-alerta' : '',
     l.retirada ? 'cx-retirada' : '',
@@ -49,9 +54,13 @@ function LinhaConexao({ estado, somenteLeitura, salvamento, tentarDeNovo }: Prop
       {celula(
         0,
         l.retirada ? (
-          <span className="sr-only">Linha retirada</span>
+          <>
+            <span className="sr-only">Linha retirada</span>
+            <span className="cx-so-impressao cx-marca-impressa">RETIRADA</span>
+          </>
         ) : (
           <>
+            <span className="cx-so-impressao cx-marca-impressa">{l.montado ? '✓' : '☐'}</span>
             <input
               type="checkbox"
               aria-label={`Montado: ${l.tag}`}
@@ -161,6 +170,22 @@ function LinhaConexao({ estado, somenteLeitura, salvamento, tentarDeNovo }: Prop
             {somenteLeitura && estado.rascunho !== null && (
               <div className="cx-erro">O texto do campo não está salvo: a obra está encerrada.</div>
             )}
+            {descartavel && (
+              <div className="cx-acoes">
+                <button type="button" onClick={descartar}>Descartar</button>
+              </div>
+            )}
+          </div>
+          {verHistorico && (
+            <button type="button" className="cx-ver-historico" onClick={() => verHistorico(l.id)}>
+              Histórico<span className="sr-only"> da linha {l.tag}</span>
+            </button>
+          )}
+          {/* no papel só sai o que está salvo: o campo, que pode ter texto não salvo, não é impresso */}
+          <div className="cx-so-impressao">
+            <div className="cx-obs-impressa">{l.obs}</div>
+            {estado.rascunho !== null && <div className="cx-nao-impresso">Há texto não salvo, não impresso.</div>}
+            {estado.marca && <div className="cx-nao-impresso">Marcação não salva: o ✓ é o salvo.</div>}
           </div>
         </>,
         'cx-col-obs',

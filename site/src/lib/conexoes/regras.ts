@@ -46,7 +46,43 @@ export function filtrar(linhas: Linha[], bloco: number | 'todos', busca: string)
   )
 }
 
-/** Conteúdo do arquivo "Exportar JSON": a obra aberta com todas as linhas dela. */
+/** Conteúdo do arquivo "Exportar JSON": a obra aberta com todas as linhas dela. O id de quem criou fica de fora. */
 export function exportacao(obra: Obra, linhas: Linha[]) {
-  return { versao: '1.0', data: new Date().toISOString(), obra, linhas }
+  const { criada_por: _, ...semId } = obra
+  return { versao: '1.0', data: new Date().toISOString(), obra: semId, linhas }
+}
+
+/** Nome do arquivo exportado: o nome da obra, sem o que o sistema de arquivos não aceita, e o dia (local). */
+export function nomeDoArquivo(obra: string, dia: Date): string {
+  const limpo = obra
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  const dois = (n: number) => String(n).padStart(2, '0')
+  return `conexoes-${limpo || 'obra'}-${dia.getFullYear()}-${dois(dia.getMonth() + 1)}-${dois(dia.getDate())}.json`
+}
+
+/** Nomes dos campos de uma linha no histórico e no "Antes:", na ordem da tabela. */
+export const CAMPOS: Record<string, string> = {
+  montado: 'Montado', obs: 'Observação', bloco: 'Bloco', tag: '#', rede: 'Rede', orig: 'Origem',
+  borne_orig: 'Borne (origem)', term_orig: 'Term. (origem)', dest: 'Destino', borne_dest: 'Borne (destino)',
+  term_dest: 'Term. (destino)', cor: 'Cor', mm2: 'mm²', corte: 'Corte', alterada: 'Alterada', retirada: 'Retirada',
+}
+
+const emPalavras = (valor: unknown) =>
+  typeof valor === 'boolean' ? (valor ? 'sim' : 'não') : valor === null || valor === '' ? '(vazio)' : String(valor)
+
+/** Uma entrada do histórico campo a campo, em palavras. Campo sem valor anterior (linha incluída) vira "—". */
+export function mudancasDe(antes: Record<string, unknown>, depois: Record<string, unknown>) {
+  const ordem = Object.keys(CAMPOS)
+  const posicao = (campo: string) => (ordem.indexOf(campo) + 1 || ordem.length + 1)
+  return Object.keys(depois)
+    .sort((a, b) => posicao(a) - posicao(b))
+    .map((chave) => ({
+      campo: CAMPOS[chave] ?? chave,
+      antes: chave in antes ? emPalavras(antes[chave]) : '—',
+      depois: emPalavras(depois[chave]),
+    }))
 }

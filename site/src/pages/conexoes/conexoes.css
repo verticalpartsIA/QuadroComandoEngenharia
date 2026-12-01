@@ -70,7 +70,7 @@
 .cx-tabela tbody tr.cx-perigo td { color: #b71c1c; }
 .cx-tabela tbody tr.cx-alerta { background: #fff8e1; }
 .cx-tabela tr.cx-com-problema td:first-child { box-shadow: inset 4px 0 0 #c62828; }
-.cx-tabela tr.cx-retirada td:not(.cx-col-obs) .cx-valor { text-decoration: line-through; opacity: 0.65; }
+.cx-tabela tr.cx-retirada td:not(.cx-col-obs):not(.cx-caixa) .cx-valor { text-decoration: line-through; opacity: 0.65; }
 .cx-caixa { text-align: center; }
 .cx-caixa input { width: 18px; height: 18px; cursor: pointer; accent-color: #2e7d32; }
 .cx-caixa input:disabled { cursor: default; }
@@ -104,12 +104,12 @@
 .cx-aviso-fixo .cx-erro { margin-top: 4px; }
 
 /* telas entre o celular e a largura em que as 14 colunas cabem: a rolagem fica na tabela, não na página */
-@media (min-width: 900px) and (max-width: 1279.98px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   .cx-rolagem { overflow-x: auto; }
 }
 
 /* celular: cada linha é um cartão com os mesmos campos */
-@media (max-width: 899.98px) {
+@media screen and (max-width: 899.98px) {
   .cx { padding: 10px; }
   .cx-cabecalho { padding: 16px; }
   .cx-cabecalho h1 { font-size: 18px; }
@@ -133,4 +133,57 @@
   .cx-obs { min-height: 44px; font-size: 16px; }
   .cx-situacao { font-size: 12px; }
   .cx-situacao button { padding: 7px 10px; }
+}
+
+/* histórico de uma linha (administrador) */
+.cx-ver-historico { margin-top: 4px; border: 1px solid #90a4ae; background: white; color: #0d47a1; border-radius: 4px; padding: 2px 8px; font-size: 11px; }
+.cx-historico { margin: auto; width: min(640px, calc(100vw - 24px)); max-height: 85vh; overflow-y: auto; border: none; border-radius: 12px; padding: 16px 20px; background: white; color: #1a1a1a; font-size: 13px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+.cx-historico::backdrop { background: rgba(0,0,0,0.45); }
+.cx-historico-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.cx-historico h2 { font-size: 16px; font-weight: 700; color: #0d47a1; }
+.cx-historico ol > li { border-top: 1px solid #e0e0e0; padding: 8px 0; }
+.cx-historico ul li { margin-top: 3px; white-space: pre-wrap; }
+.cx-valor-antes { color: #666; }
+.cx-valor-depois { font-weight: 600; }
+.cx-motivo { margin-top: 4px; font-style: italic; white-space: pre-wrap; }
+
+/* o que só existe no papel */
+.cx-so-impressao { display: none; }
+
+/* folha deitada só para esta tela: as 14 colunas não cabem em pé */
+@page conexoes { size: A4 landscape; margin: 8mm; }
+@media print {
+  /* sem o menu do site */
+  body:has(.cx) nav { display: none !important; }
+  body:has(.cx) { background: white; }
+  body:has(.cx) .min-h-screen { min-height: 0; display: block; background: white; }
+  .cx { page: conexoes; padding: 0; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cx button, .cx-barra-obra, .cx-nova, .cx-ferramentas, .cx-abas, .cx-explicacao, .cx-aviso-erro,
+  .cx-aviso-fixo .cx-erro, .cx-nao-marcou, .cx-caixa input, .cx-obs, .cx-situacao, .cx-historico { display: none !important; }
+  /* o título do bloco é um botão */
+  .cx-bloco-topo h2 button { display: inline !important; padding: 0; opacity: 1; }
+  .cx-so-impressao { display: block; }
+  .cx-folha { font-size: 11px; margin-bottom: 6px; }
+  .cx-marca-impressa { font-size: 13px; font-weight: 700; }
+  .cx-tabela tr.cx-retirada .cx-marca-impressa { font-size: 8px; }
+  .cx-obs-impressa { white-space: pre-wrap; }
+  .cx-nao-impresso { font-weight: 700; color: #b71c1c; }
+  .cx-cabecalho { padding: 6px 0; margin-bottom: 8px; border-radius: 0; box-shadow: none; background: none; color: #1a1a1a; border-bottom: 2px solid #0d47a1; }
+  .cx-cabecalho h1 { font-size: 15px; margin-bottom: 2px; }
+  .cx-obra { padding: 4px 0; margin-bottom: 6px; box-shadow: none; }
+  .cx-cartoes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+  .cx-cartao { padding: 6px 8px; box-shadow: none; border: 1px solid #ddd; border-left: 4px solid #1976d2; }
+  .cx-cartao-valor { font-size: 15px; margin-top: 0; }
+  .cx-bloco { padding: 0; margin-bottom: 10px; box-shadow: none; }
+  .cx-bloco-topo { margin-bottom: 6px; padding-bottom: 4px; break-after: avoid; }
+  .cx-regra, .cx-gate { margin-bottom: 6px; break-after: avoid; }
+  .cx-tabela { font-size: 9px; }
+  .cx-tabela th { position: static; padding: 3px; }
+  .cx-tabela td { padding: 3px; }
+  .cx-tabela tr { break-inside: avoid; }
+  .cx-tabela th.cx-col-manual { min-width: 130px; }
+  .cx-tabela th.cx-col-obs { min-width: 130px; }
+  .cx-manual, .cx-antes { font-size: 8px; max-width: none; }
+  .cx-selo { font-size: 7px; padding: 1px 3px; margin-left: 2px; }
+  .cx-aviso-fixo { position: static; box-shadow: none; break-inside: avoid; }
 }

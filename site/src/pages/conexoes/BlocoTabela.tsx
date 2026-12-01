@@ -15,6 +15,7 @@ interface Props {
   somenteLeitura: boolean
   salvamento: Salvamento
   tentarDeNovo: (id: number) => void
+  verHistorico?: (id: number) => void
 }
 
 export default function BlocoTabela(p: Props) {
@@ -71,6 +72,7 @@ export default function BlocoTabela(p: Props) {
                     somenteLeitura={p.somenteLeitura}
                     salvamento={p.salvamento}
                     tentarDeNovo={p.tentarDeNovo}
+                    verHistorico={p.verHistorico}
                   />
                 ))}
               </tbody>

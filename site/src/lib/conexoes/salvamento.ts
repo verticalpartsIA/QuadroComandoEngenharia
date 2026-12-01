@@ -304,6 +304,17 @@ export function criarSalvamento(obraId: number, portas: Portas) {
     },
 
     /**
+     * Abandona o texto e a marcação não salvos de uma linha. É a saída de quem não pode mais gravar (obra
+     * encerrada). Com gravação em andamento não faz nada: a resposta ainda pode confirmar.
+     */
+    descartarPendente(id: number) {
+      const e = estados.get(id)
+      if (!e || e.gravando) return
+      cancelarRelogio(id)
+      mudar(id, { ...SEM_RASCUNHO, marca: null, marcaRecusada: false, salvo: false })
+    },
+
+    /**
      * Grava já os textos à espera e aguarda tudo o que está em andamento. false se sobrou algo sem salvar.
      * Conflito não se grava; marcação que falhou não se repete sozinha.
      */

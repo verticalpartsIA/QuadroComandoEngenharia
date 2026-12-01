@@ -1,6 +1,6 @@
 // Regras puras das conexões por obra. Todos os dados aqui são inventados (o repositório é público).
 import { describe, expect, it } from './vitest-minimo.ts'
-import { exportacao, filtrar, indicadores, metrosDe } from '../src/lib/conexoes/regras.ts'
+import { exportacao, filtrar, indicadores, metrosDe, mudancasDe, nomeDoArquivo } from '../src/lib/conexoes/regras.ts'
 import type { Linha, Obra } from '../src/lib/conexoes/dados.ts'
 
 const linha = (id: number, campos: Partial<Linha> = {}): Linha => ({
@@ -89,16 +89,67 @@ describe('filtrar', () => {
 describe('exportacao', () => {
   const obra: Obra = {
     id: 1, modelo_id: 1, nome: 'Obra Teste', descricao: 'inventada', encerrada: false,
-    criada_em: '2026-01-01T00:00:00Z', criada_por: null, criada_por_nome: 'Fulano Inventado',
+    criada_em: '2026-01-01T00:00:00Z', criada_por: '00000000-0000-0000-0000-000000000001',
+    criada_por_nome: 'Fulano Inventado',
   }
 
-  it('leva versão, data, a obra e todas as linhas, inclusive as retiradas', () => {
+  it('leva versão, data e todas as linhas, inclusive as retiradas', () => {
     const linhas = [linha(1, { obs: 'com "aspas"\ne quebra' }), linha(2, { retirada: true })]
     const antes = Date.now()
     const saida = exportacao(obra, linhas)
-    expect(saida).toMatchObject({ versao: '1.0', obra, linhas })
+    expect(saida).toMatchObject({ versao: '1.0', linhas })
     expect(new Date(saida.data).toISOString()).toBe(saida.data)
     expect(Date.parse(saida.data) >= antes && Date.parse(saida.data) <= Date.now()).toBe(true)
     expect(JSON.parse(JSON.stringify(saida))).toEqual(saida)
+  })
+
+  it('não leva o id de quem criou; leva nome, descrição, nome de quem criou e data', () => {
+    const saida = exportacao(obra, [])
+    expect(saida.obra).toEqual({
+      id: 1, modelo_id: 1, nome: 'Obra Teste', descricao: 'inventada', encerrada: false,
+      criada_em: '2026-01-01T00:00:00Z', criada_por_nome: 'Fulano Inventado',
+    })
+    expect(JSON.stringify(saida).includes('00000000-0000')).toBe(false)
+    // a obra da tela continua inteira
+    expect(obra.criada_por).toBe('00000000-0000-0000-0000-000000000001')
+  })
+})
+
+describe('nomeDoArquivo', () => {
+  // meio-dia: o dia local é o mesmo em qualquer fuso
+  const dia = new Date(2026, 0, 5, 12)
+
+  it.each([
+    ['Obra Teste', 'conexoes-obra-teste-2026-01-05.json'],
+    ['  Edifício São João / Torre 2 ', 'conexoes-edificio-sao-joao-torre-2-2026-01-05.json'],
+    ['../..', 'conexoes-obra-2026-01-05.json'],
+  ])('%s vira %s', (nome: string, esperado: string) => {
+    expect(nomeDoArquivo(nome, dia)).toBe(esperado)
+  })
+})
+
+describe('mudancasDe', () => {
+  it('marcação e observação em palavras, com o vazio dito', () => {
+    expect(mudancasDe({ obs: '', montado: false }, { montado: true, obs: 'nota' })).toEqual([
+      { campo: 'Montado', antes: 'não', depois: 'sim' },
+      { campo: 'Observação', antes: '(vazio)', depois: 'nota' },
+    ])
+  })
+
+  it('mudança de ligação sai com os nomes das colunas, na ordem da tabela', () => {
+    expect(mudancasDe({ mm2: 1.5, borne_dest: '2', alterada: false }, { alterada: true, borne_dest: '9', mm2: 2.5 }))
+      .toEqual([
+        { campo: 'Borne (destino)', antes: '2', depois: '9' },
+        { campo: 'mm²', antes: '1.5', depois: '2.5' },
+        { campo: 'Alterada', antes: 'não', depois: 'sim' },
+      ])
+  })
+
+  it('linha incluída não tem antes; campo que a tela não conhece aparece com o próprio nome', () => {
+    expect(mudancasDe({}, { novo_campo: null, tag: 'T9', bloco: 3 })).toEqual([
+      { campo: 'Bloco', antes: '—', depois: '3' },
+      { campo: '#', antes: '—', depois: 'T9' },
+      { campo: 'novo_campo', antes: '—', depois: '(vazio)' },
+    ])
   })
 })

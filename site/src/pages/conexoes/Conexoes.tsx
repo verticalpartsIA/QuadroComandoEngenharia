@@ -1,21 +1,27 @@
 // Conexões por obra: a pessoa escolhe a obra e marca cada ligação montada, com observações.
 // O ✓ é "montado nesta obra", não aprovação de engenharia. Nenhum dado de ligação está no código: tudo vem do banco.
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { useAuthStore } from '../../store/authStore'
-import { criarObra, lerObra, listarObras, type Bloco, type Modelo, type Obra } from '../../lib/conexoes/dados.ts'
-import { filtrar, indicadores } from '../../lib/conexoes/regras.ts'
-import { situacaoDe } from '../../lib/conexoes/salvamento.ts'
+import {
+  criarObra, lerObra, listarObras, mudarEncerramento, type Bloco, type Modelo, type Obra,
+} from '../../lib/conexoes/dados.ts'
+import { encerrar } from '../../lib/conexoes/encerramento.ts'
+import { exportacao, filtrar, indicadores, nomeDoArquivo } from '../../lib/conexoes/regras.ts'
+import { pendente, situacaoDe } from '../../lib/conexoes/salvamento.ts'
 import { PAPEIS_PRODUCAO } from '../producao/Guarda'
 import BlocoTabela from './BlocoTabela'
+import Historico, { dataHora } from './Historico'
 import Indicadores from './Indicadores'
 import { ClienteConexoes, salvamentoDe, usePendentes, useSalvamento } from './useSalvamento'
 import './conexoes.css'
 
 const AVISO = '✓ significa montado nesta obra. Não é aprovação de engenharia.'
-/** Quanto a troca de obra espera a gravação antes de perguntar. */
-const ESPERA_NA_TROCA_MS = 8000
+/** Quanto a troca e o encerramento de obra esperam a gravação antes de perguntar. */
+const ESPERA_DA_GRAVACAO_MS = 8000
+const esperarGravacao = () => new Promise<void>((ok) => setTimeout(ok, ESPERA_DA_GRAVACAO_MS))
 // Voltar à tela dispara "focus" e "visibilitychange" quase juntos.
 const JANELA_DE_RELEITURA_MS = 2000
 
@@ -76,7 +82,7 @@ function Pagina({ cliente, usuario }: { cliente: SupabaseClient; usuario: string
     const atual = obraId === null ? undefined : salvamentoDe(usuario, obraId)
     if (atual?.haPendente()) {
       setTrocando(true)
-      await Promise.race([atual.gravarTudo(), new Promise((ok) => setTimeout(ok, ESPERA_NA_TROCA_MS))])
+      await Promise.race([atual.gravarTudo(), esperarGravacao()])
       setTrocando(false)
       if (
         atual.haPendente() &&
@@ -149,7 +155,7 @@ function Pagina({ cliente, usuario }: { cliente: SupabaseClient; usuario: string
           nada se marca.
         </p>
       ) : (
-        <ObraAberta key={obraId} cliente={cliente} usuario={usuario} obraId={obraId} />
+        <ObraAberta key={obraId} cliente={cliente} usuario={usuario} obraId={obraId} relerObras={lerObras} />
       )}
     </div>
   )
@@ -220,8 +226,54 @@ interface DadosDaObra {
 
 const hora = (d: Date) => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
-function ObraAberta({ cliente, usuario, obraId }: { cliente: SupabaseClient; usuario: string; obraId: number }) {
+/** A hora em que a impressão foi pedida, enquanto ela dura. Vale para o botão e para o menu do navegador. */
+function useImpressao() {
+  const [pedidaEm, setPedidaEm] = useState<Date | null>(null)
+  useEffect(() => {
+    // a página tem de estar pronta antes de o navegador a copiar para o papel
+    const antes = () => flushSync(() => setPedidaEm(new Date()))
+    const depois = () => setPedidaEm(null)
+    window.addEventListener('beforeprint', antes)
+    window.addEventListener('afterprint', depois)
+    return () => {
+      window.removeEventListener('beforeprint', antes)
+      window.removeEventListener('afterprint', depois)
+    }
+  }, [])
+  return pedidaEm
+}
+
+function baixar(nome: string, conteudo: unknown) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(conteudo, null, 2)], { type: 'application/json' }))
+  const ligacao = document.createElement('a')
+  ligacao.href = url
+  ligacao.download = nome
+  ligacao.click()
+  // dá tempo de o navegador começar a baixar
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+}
+
+function ObraAberta({
+  cliente, usuario, obraId, relerObras,
+}: {
+  cliente: SupabaseClient
+  usuario: string
+  obraId: number
+  relerObras: () => void
+}) {
   const { salvamento, estados, nomear } = useSalvamento(cliente, usuario, obraId)
+  const admin = useAuthStore((s) => s.role) === 'admin'
+  const [historicoDe, setHistoricoDe] = useState<number | null>(null)
+  const [mudando, setMudando] = useState(false)
+  const [erroEncerramento, setErroEncerramento] = useState('')
+  const impressao = useImpressao()
+  const naTela = useRef(true)
+  useEffect(() => {
+    naTela.current = true
+    return () => {
+      naTela.current = false
+    }
+  }, [])
   const [dados, setDados] = useState<DadosDaObra | null>(null)
   const [falhaLeitura, setFalhaLeitura] = useState(false)
   const [busca, setBusca] = useState('')
@@ -297,6 +349,62 @@ function ObraAberta({ cliente, usuario, obraId }: { cliente: SupabaseClient; usu
     )
   }
 
+  const porSalvar = todos.filter(pendente).length
+  const emLinhas = (n: number) => (n === 1 ? '1 linha' : `${n} linhas`)
+  const historico = admin && historicoDe !== null ? estados.get(historicoDe)?.banco : undefined
+
+  /** Depois da resposta do banco: aplica o que ele confirmou e relê, porque uma resposta pode se perder. */
+  function conferirEncerramento(confirmado: boolean | null) {
+    if (confirmado !== null) setDados((d) => d && { ...d, obra: { ...d.obra, encerrada: confirmado } })
+    ler()
+    relerObras()
+  }
+
+  async function encerrarObra() {
+    setMudando(true)
+    setErroEncerramento('')
+    const resultado = await encerrar({
+      salvamento,
+      esperar: esperarGravacao,
+      aindaAqui: () => naTela.current,
+      confirmar: (sobrou) => {
+        const linhasPorSalvar = [...salvamento.estados().values()].filter(pendente).length
+        return window.confirm(
+          sobrou
+            ? `Há alteração não salva em ${emLinhas(linhasPorSalvar)} desta obra, e obra encerrada não grava nada.\n\n` +
+                'Encerrar a obra mesmo assim? O que não foi salvo fica só nesta aba, até ser descartado ou até o ' +
+                'administrador reabrir a obra. Fechar a aba o perde.'
+            : `Encerrar a obra "${obra.nome}"?\n\nEla passa a ser só leitura. Só o administrador pode reabrir.`,
+        )
+      },
+      mudar: () => mudarEncerramento(cliente, obraId, true),
+    })
+    setMudando(false)
+    if (resultado === 'cancelada') return
+    if (resultado === 'falhou')
+      setErroEncerramento('Não foi possível confirmar o encerramento. Veja se a obra aparece como encerrada.')
+    conferirEncerramento(resultado === 'encerrada' ? true : null)
+  }
+
+  async function reabrirObra() {
+    setMudando(true)
+    setErroEncerramento('')
+    const feito = await mudarEncerramento(cliente, obraId, false)
+    setMudando(false)
+    if (!feito) setErroEncerramento('Não foi possível confirmar a reabertura. Veja se a obra continua encerrada.')
+    conferirEncerramento(feito ? false : null)
+  }
+
+  function exportar() {
+    if (
+      salvamento.haPendente() &&
+      !window.confirm('Há alteração não salva nesta obra. O arquivo leva só o que está salvo.\n\nExportar assim mesmo?')
+    )
+      return
+    // as linhas como estão no banco: rascunho não vai para o arquivo
+    baixar(nomeDoArquivo(obra.nome, new Date()), exportacao(obra, todos.map((e) => e.banco)))
+  }
+
   function mostrarProblema() {
     const primeiro = comProblema[0]
     if (!primeiro) return
@@ -316,6 +424,24 @@ function ObraAberta({ cliente, usuario, obraId }: { cliente: SupabaseClient; usu
           <button type="button" onClick={ler}>Tentar de novo</button>
         </div>
       )}
+
+      {erroEncerramento && (
+        <div role="alert" className="cx-aviso-erro">{erroEncerramento}</div>
+      )}
+
+      <div className="cx-so-impressao cx-folha">
+        <p><strong>{AVISO}</strong></p>
+        <p>
+          Impresso em {dataHora(impressao ?? new Date())}. Dados lidos em {dataHora(dados.lidoEm)}
+          {falhaLeitura ? ' (a última atualização falhou)' : ''}.
+        </p>
+        {porSalvar > 0 && (
+          <p>
+            Há alteração não salva em {emLinhas(porSalvar)}. Ela não está nesta impressão: o ✓ e as observações são os
+            salvos.
+          </p>
+        )}
+      </div>
 
       <header className="cx-cabecalho">
         <h1>{modelo.titulo}</h1>
@@ -345,6 +471,22 @@ function ObraAberta({ cliente, usuario, obraId }: { cliente: SupabaseClient; usu
         <button type="button" className="cx-botao" onClick={() => setFechados(new Set(blocos.map((b) => b.numero)))}>
           📁 Recolher
         </button>
+        <button type="button" className="cx-botao cx-botao-secundario" onClick={exportar}>
+          💾 Exportar JSON
+        </button>
+        <button type="button" className="cx-botao cx-botao-secundario" onClick={() => window.print()}>
+          🖨️ Imprimir
+        </button>
+        {!obra.encerrada && (
+          <button type="button" className="cx-botao cx-botao-secundario" disabled={mudando} onClick={encerrarObra}>
+            {mudando ? 'Encerrando…' : 'Encerrar obra'}
+          </button>
+        )}
+        {obra.encerrada && admin && (
+          <button type="button" className="cx-botao cx-botao-secundario" disabled={mudando} onClick={reabrirObra}>
+            {mudando ? 'Reabrindo…' : 'Reabrir obra'}
+          </button>
+        )}
       </div>
 
       <div className="cx-abas" role="group" aria-label="Blocos">
@@ -355,7 +497,8 @@ function ObraAberta({ cliente, usuario, obraId }: { cliente: SupabaseClient; usu
       {visiveis.size === 0 && <p className="cx-explicacao">Nenhuma linha encontrada.</p>}
       {blocos.map((bloco) => {
         const doBloco = todos.filter((e) => e.banco.bloco === bloco.numero)
-        const aVista = doBloco.filter((e) => visiveis.has(e.banco.id))
+        // no papel sai a obra inteira: busca, aba e bloco recolhido não escondem ligação
+        const aVista = impressao ? doBloco : doBloco.filter((e) => visiveis.has(e.banco.id))
         if (!aVista.length) return null
         return (
           <BlocoTabela
@@ -363,7 +506,7 @@ function ObraAberta({ cliente, usuario, obraId }: { cliente: SupabaseClient; usu
             bloco={bloco}
             todas={doBloco}
             visiveis={aVista}
-            aberto={!fechados.has(bloco.numero)}
+            aberto={!!impressao || !fechados.has(bloco.numero)}
             alternar={() => {
               const novos = new Set(fechados)
               if (!novos.delete(bloco.numero)) novos.add(bloco.numero)
@@ -372,16 +515,21 @@ function ObraAberta({ cliente, usuario, obraId }: { cliente: SupabaseClient; usu
             somenteLeitura={obra.encerrada}
             salvamento={salvamento}
             tentarDeNovo={tentarDeNovo}
+            verHistorico={admin ? setHistoricoDe : undefined}
           />
         )
       })}
+
+      {historico && (
+        <Historico key={historico.id} cliente={cliente} linha={historico} fechar={() => setHistoricoDe(null)} />
+      )}
 
       {/* sempre à vista, junto da tabela, mesmo com filtro ou bloco recolhido escondendo a linha com problema */}
       <div className="cx-aviso-fixo">
         <p>{AVISO}</p>
         {comProblema.length > 0 && (
           <p role="alert" className="cx-erro">
-            Não salvou em {comProblema.length === 1 ? '1 linha' : `${comProblema.length} linhas`}:{' '}
+            Não salvou em {emLinhas(comProblema.length)}:{' '}
             {comProblema.slice(0, 5).map((e) => e.banco.tag).join(', ')}
             {comProblema.length > 5 ? '…' : ''}{' '}
             <button type="button" onClick={mostrarProblema}>Mostrar</button>
