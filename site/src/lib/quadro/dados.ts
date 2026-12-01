@@ -20,6 +20,29 @@ export interface Ponto {
   y: number
 }
 
+/** Recorte do desenho do fabricante, com vários componentes. Fora do administrador, só chega o publicado. */
+export interface Recorte {
+  id: number
+  nivel: number
+  titulo: string
+  folha: string
+  arquivo: string
+  largura: number
+  altura: number
+  publicado: boolean
+  /** Ids dos componentes escolhidos (tabela quadro_recorte_componentes). */
+  componentes: number[]
+}
+
+/** Onde está um borne no recorte: x e y são frações da largura e da altura. */
+export interface PontoRecorte {
+  id: number
+  recorte_id: number
+  borne_id: number
+  x: number
+  y: number
+}
+
 export interface Texto {
   id: number
   componente_id: number | null
@@ -53,6 +76,8 @@ export interface Quadro {
   notas: Nota[]
   pecas: Peca[]
   pontos: Ponto[]
+  recortes: Recorte[]
+  pontosRecorte: PontoRecorte[]
   /** Bornes com ligação ainda não liberada. */
   ocultos: Set<number>
 }
@@ -108,7 +133,10 @@ export async function lerQuadro(cliente: SupabaseClient): Promise<Quadro> {
   // São requisições separadas e a aprovação pode mudar entre elas. Os ocultos são lidos antes e depois das
   // ligações: quem mudou de situação no meio fica com o aviso, em vez de sumir do caminho sem aviso.
   const ocultosAntes = await lerOcultos()
-  const [componentes, bornes, ligacoes, textos, referencias, notas, pecas, pontos] = await Promise.all([
+  const [
+    componentes, bornes, ligacoes, textos, referencias, notas, pecas, pontos,
+    linhasDeRecorte, doRecorte, pontosRecorte,
+  ] = await Promise.all([
     ler<Componente>('quadro_componentes', 'id, codigo, nome, tipo_desenho, niveis, apelidos'),
     ler<Borne>('quadro_bornes', 'id, componente_id, marcacao, rotulo, par, lado'),
     ler<Ligacao>(
@@ -121,10 +149,26 @@ export async function lerQuadro(cliente: SupabaseClient): Promise<Quadro> {
     ler<Nota>('quadro_ligacao_notas', 'ligacao_id, fonte, nota', 'ligacao_id'),
     ler<Peca>('quadro_pecas', 'id, componente_id, arquivo, largura, altura, publicada'),
     ler<Ponto>('quadro_pontos', 'id, peca_id, borne_id, x, y'),
+    ler<Omit<Recorte, 'componentes'>>(
+      'quadro_recortes',
+      'id, nivel, titulo, folha, arquivo, largura, altura, publicado',
+    ),
+    // o id só serve à paginação
+    ler<{ id: number; recorte_id: number; componente_id: number }>(
+      'quadro_recorte_componentes',
+      'id, recorte_id, componente_id',
+    ),
+    ler<PontoRecorte>('quadro_recorte_pontos', 'id, recorte_id, borne_id, x, y'),
   ])
   const ocultos = new Set([...ocultosAntes, ...(await lerOcultos())])
+  const recortes = linhasDeRecorte.map((r) => ({
+    ...r,
+    componentes: doRecorte.filter((c) => c.recorte_id === r.id).map((c) => c.componente_id),
+  }))
 
-  return { componentes, bornes, ligacoes, textos, referencias, notas, pecas, pontos, ocultos }
+  return {
+    componentes, bornes, ligacoes, textos, referencias, notas, pecas, pontos, recortes, pontosRecorte, ocultos,
+  }
 }
 
 /**
@@ -295,6 +339,16 @@ export async function urlDaPeca(cliente: SupabaseClient, arquivo: string): Promi
   return error ? null : (data?.signedUrl ?? null)
 }
 
+/** Envia uma imagem aceita ao bucket das peças, sempre com nome novo. Devolve o caminho, ou null se não foi enviada. */
+async function enviarImagem(cliente: SupabaseClient, pasta: string, arquivo: Blob): Promise<string | null> {
+  if (!fotoDePecaAceita(arquivo)) return null
+  const caminho = `${pasta}/${crypto.randomUUID()}.${PECA_EXTENSAO[arquivo.type]}`
+  const { error } = await cliente.storage
+    .from(PECAS_BUCKET)
+    .upload(caminho, arquivo, { upsert: false, contentType: arquivo.type })
+  return error ? null : caminho
+}
+
 /** Envia a foto de um componente (nova ou no lugar da atual). Trocar a foto apaga os pontos e despublica (gatilho). */
 export async function enviarPeca(
   cliente: SupabaseClient,
@@ -303,12 +357,8 @@ export async function enviarPeca(
   arquivo: Blob,
   tamanho: { largura: number; altura: number },
 ): Promise<boolean> {
-  if (!fotoDePecaAceita(arquivo)) return false
-  const caminho = `componentes/${componenteId}/${crypto.randomUUID()}.${PECA_EXTENSAO[arquivo.type]}`
-  const { error } = await cliente.storage
-    .from(PECAS_BUCKET)
-    .upload(caminho, arquivo, { upsert: false, contentType: arquivo.type })
-  if (error) return false
+  const caminho = await enviarImagem(cliente, `componentes/${componenteId}`, arquivo)
+  if (!caminho) return false
   const campos = { arquivo: caminho, ...tamanho }
   const tabela = cliente.from('quadro_pecas')
   const gravar =
@@ -334,4 +384,82 @@ export async function publicarPeca(cliente: SupabaseClient, id: number, arquivo:
     .eq('arquivo', arquivo)
     .select('id')
   return voltou(resposta as Resposta)
+}
+
+/**
+ * Cria um recorte, ainda fora do ar: envia a imagem e grava a linha. Devolve o id só se a linha voltou.
+ * Os limites da imagem são os de fotoDePecaAceita, e o endereço dela sai de urlDaPeca.
+ */
+export async function criarRecorte(
+  cliente: SupabaseClient,
+  campos: { nivel: number; titulo: string; folha: string },
+  arquivo: Blob,
+  tamanho: { largura: number; altura: number },
+): Promise<number | null> {
+  const caminho = await enviarImagem(cliente, 'recortes', arquivo)
+  if (!caminho) return null
+  const resposta = (await cliente
+    .from('quadro_recortes')
+    .insert({ ...campos, arquivo: caminho, ...tamanho })
+    .select('id')) as Resposta
+  return voltou(resposta) ? (resposta.data![0] as { id: number }).id : null
+}
+
+/** Trocar a imagem apaga os pontos do recorte e o tira do ar (gatilho). */
+export async function trocarImagemDoRecorte(
+  cliente: SupabaseClient,
+  id: number,
+  arquivo: Blob,
+  tamanho: { largura: number; altura: number },
+): Promise<boolean> {
+  const caminho = await enviarImagem(cliente, 'recortes', arquivo)
+  if (!caminho) return false
+  return voltou((await alterar(cliente, 'quadro_recortes', id, { arquivo: caminho, ...tamanho })) as Resposta)
+}
+
+/** Inclui ou retira um componente. Tira o recorte do ar; ao retirar, os pontos dos bornes dele são apagados (gatilho). */
+export async function mudarComponenteDoRecorte(
+  cliente: SupabaseClient,
+  recorteId: number,
+  componenteId: number,
+  incluir: boolean,
+): Promise<boolean> {
+  const tabela = cliente.from('quadro_recorte_componentes')
+  const gravar = incluir
+    ? tabela.insert({ recorte_id: recorteId, componente_id: componenteId })
+    : tabela.delete().eq('recorte_id', recorteId).eq('componente_id', componenteId)
+  return voltou((await gravar.select('id')) as Resposta)
+}
+
+/** Marca ou move o ponto de um borne no recorte. Tira o recorte do ar até ser publicado de novo (gatilho). */
+export async function salvarPontoRecorte(
+  cliente: SupabaseClient,
+  ponto: { recorte_id: number; borne_id: number; x: number; y: number },
+): Promise<boolean> {
+  const resposta = await cliente
+    .from('quadro_recorte_pontos')
+    .upsert(ponto, { onConflict: 'recorte_id,borne_id' })
+    .select('id')
+  return voltou(resposta as Resposta)
+}
+
+/** Publica só se a imagem ainda for a que a pessoa conferiu. false também se o banco recusar por faltar ponto. */
+export async function publicarRecorte(cliente: SupabaseClient, id: number, arquivo: string): Promise<boolean> {
+  const resposta = await cliente
+    .from('quadro_recortes')
+    .update({ publicado: true })
+    .eq('id', id)
+    .eq('arquivo', arquivo)
+    .select('id')
+  return voltou(resposta as Resposta)
+}
+
+/** Tira do ar uma foto de peça ou um recorte. Os pontos ficam. */
+export async function tirarDoAr(
+  cliente: SupabaseClient,
+  tabela: 'quadro_pecas' | 'quadro_recortes',
+  id: number,
+): Promise<boolean> {
+  const campos = tabela === 'quadro_pecas' ? { publicada: false } : { publicado: false }
+  return voltou((await alterar(cliente, tabela, id, campos)) as Resposta)
 }

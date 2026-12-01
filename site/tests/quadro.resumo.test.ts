@@ -2,7 +2,8 @@
 import { describe, expect, it } from './vitest-minimo.ts'
 import { ramos, caminhos } from '../src/lib/quadro/caminhos.ts'
 import { resumoBancada } from '../src/lib/quadro/resumo.ts'
-import { bornesSemPonto, podePublicarFoto } from '../src/lib/quadro/pontos.ts'
+import { bornesSemPonto, bornesSemPontoNoRecorte, podePublicarFoto, soPublicados } from '../src/lib/quadro/pontos.ts'
+import type { PontoRecorte, Recorte } from '../src/lib/quadro/dados.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
 import type { Borne, Componente, Ligacao } from '../src/lib/quadro/tipos.ts'
 
@@ -127,5 +128,46 @@ describe('publicar a foto exige que ela tenha aparecido na tela', () => {
     ['já publicada', { peca: { ...pronta, publicada: true } }],
   ])('%s: não pode', (_nome: string, mudanca: object) => {
     expect(podePublicarFoto({ ...base, ...mudanca })).toBe(false)
+  })
+})
+
+const recorte = (id: number, publicado: boolean, componentes: number[]): Recorte => ({
+  id, nivel: 1, titulo: 'Recorte AA', folha: 'BB', arquivo: `recortes/${id}.png`, largura: 800, altura: 600,
+  publicado, componentes,
+})
+const pontoDoRecorte = (recorte_id: number, borne_id: number): PontoRecorte =>
+  ({ id: recorte_id * 100 + borne_id, recorte_id, borne_id, x: 0.5, y: 0.5 })
+
+describe('publicar o recorte exige um ponto em cada borne dos componentes dele', () => {
+  const doRecorte = recorte(7, false, [1, 3])
+  const faltam = (pontos: PontoRecorte[]) => bornesSemPontoNoRecorte(bornes, doRecorte, pontos).map((b) => b.id)
+
+  it('lista os bornes sem ponto, só dos componentes escolhidos', () => {
+    expect(faltam([pontoDoRecorte(7, 11)])).toEqual([12, 13, 31])
+  })
+
+  it('ponto de outro recorte não conta', () => {
+    expect(faltam([pontoDoRecorte(8, 11), ...[12, 13, 31].map((b) => pontoDoRecorte(7, b))])).toEqual([11])
+  })
+
+  it('borne de componente fora da lista nunca falta, e o ponto nele não cobre outro', () => {
+    expect(faltam([pontoDoRecorte(7, 21), ...[11, 12, 13].map((b) => pontoDoRecorte(7, b))])).toEqual([31])
+  })
+
+  it('todos marcados: não falta nenhum', () => {
+    expect(faltam([11, 12, 13, 31].map((b) => pontoDoRecorte(7, b)))).toEqual([])
+  })
+
+  it('recorte sem componente não tem borne', () => {
+    expect(bornesSemPontoNoRecorte(bornes, recorte(7, false, []), [])).toEqual([])
+  })
+})
+
+describe('fora do administrador, recorte não publicado não aparece', () => {
+  it('saem o recorte e os pontos dele; os publicados ficam', () => {
+    const noAr = recorte(1, true, [1])
+    const pontos = [pontoDoRecorte(1, 11), pontoDoRecorte(2, 21), pontoDoRecorte(9, 31)]
+    expect(soPublicados([noAr, recorte(2, false, [2])], pontos))
+      .toEqual({ recortes: [noAr], pontosRecorte: [pontos[0]] })
   })
 })

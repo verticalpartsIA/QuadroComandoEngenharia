@@ -3,6 +3,7 @@ import { Navigate, Outlet, useLocation, useOutletContext } from 'react-router-do
 import { supabase } from '../../auth/cliente'
 import { useAuthStore } from '../../store/authStore'
 import { lerQuadro, type Quadro, type Texto } from '../../lib/quadro/dados.ts'
+import { soPublicados } from '../../lib/quadro/pontos.ts'
 import type { Borne, Componente, Estado, Ligacao, Situacao } from '../../lib/quadro/tipos.ts'
 
 export const PAPEIS_PRODUCAO = ['tecnico', 'producao', 'admin']
@@ -31,10 +32,10 @@ export function montarVisao(quadro: Quadro, admin: boolean): Visao {
   // com o aviso de caminho incompleto, para nada sumir em silêncio.
   const ocultos = new Set(quadro.ocultos)
   for (const l of ativas) if (l.situacao !== 'confirmada') ocultos.add(l.borne_a).add(l.borne_b)
-  // foto não publicada não deve chegar; se chegar, não aparece
+  // foto ou recorte não publicado não deve chegar; se chegar, não aparece
   const pecas = quadro.pecas.filter((p) => p.publicada)
   return {
-    quadro: { ...quadro, pecas },
+    quadro: { ...quadro, pecas, ...soPublicados(quadro.recortes, quadro.pontosRecorte) },
     admin,
     ligacoes: ativas.filter((l) => l.situacao === 'confirmada'),
     textos: textos.filter((t) => t.situacao === 'confirmada'),

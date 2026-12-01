@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it } from './vitest-minimo.ts'
 import {
   FOTO_MAXIMO, enviarFoto, lerQuadro, ligacaoComoVista, mudarSituacao, salvarLigacao, salvarNota, salvarTexto, vistoDaLigacao, vistoDoTexto,
+  criarRecorte, trocarImagemDoRecorte, mudarComponenteDoRecorte, salvarPontoRecorte, publicarRecorte, tirarDoAr,
   type Texto,
 } from '../src/lib/quadro/dados.ts'
 import type { Ligacao } from '../src/lib/quadro/tipos.ts'
@@ -18,6 +19,9 @@ const TABELAS = [
   'quadro_ligacao_notas',
   'quadro_pecas',
   'quadro_pontos',
+  'quadro_recortes',
+  'quadro_recorte_componentes',
+  'quadro_recorte_pontos',
 ]
 const RPC = 'quadro_bornes_incompletos'
 
@@ -105,6 +109,9 @@ describe('lerQuadro', () => {
       quadro_ligacao_notas: [nota],
       quadro_pecas: [{ id: 6 }],
       quadro_pontos: [{ id: 7 }],
+      quadro_recortes: [{ id: 10 }],
+      quadro_recorte_componentes: [{ id: 11, recorte_id: 10, componente_id: 1 }],
+      quadro_recorte_pontos: [{ id: 12 }],
       [RPC]: [8, 9],
     })
     expect(await lerQuadro(cliente)).toEqual({
@@ -116,9 +123,25 @@ describe('lerQuadro', () => {
       notas: [nota],
       pecas: [{ id: 6 }],
       pontos: [{ id: 7 }],
+      recortes: [{ id: 10, componentes: [1] }],
+      pontosRecorte: [{ id: 12 }],
       ocultos: new Set([8, 9]),
     })
     expect(de('quadro_ligacao_notas', 'order')).toEqual([['ligacao_id'], ['ligacao_id']])
+  })
+
+  it('junta a cada recorte os componentes dele; recorte sem componente vem com a lista vazia', async () => {
+    const { cliente } = falso({
+      quadro_recortes: [{ id: 1 }, { id: 2 }, { id: 3 }],
+      quadro_recorte_componentes: [
+        { id: 1, recorte_id: 2, componente_id: 7 },
+        { id: 2, recorte_id: 1, componente_id: 5 },
+        { id: 3, recorte_id: 2, componente_id: 6 },
+      ],
+    })
+    expect((await lerQuadro(cliente)).recortes).toEqual([
+      { id: 1, componentes: [5] }, { id: 2, componentes: [7, 6] }, { id: 3, componentes: [] },
+    ])
   })
 
   it('pagina os ramos ocultos sem pedir ordem: a função devolve números, já ordenados', async () => {
@@ -277,7 +300,7 @@ function gravador(resposta: Resposta, upload: Resposta = { data: { path: 'x' }, 
   const consulta: Record<string, unknown> = {
     then: (ok: (v: Resposta) => unknown) => Promise.resolve(resposta).then(ok),
   }
-  for (const metodo of ['insert', 'update', 'upsert', 'eq', 'is', 'select'])
+  for (const metodo of ['insert', 'update', 'upsert', 'delete', 'eq', 'is', 'select'])
     consulta[metodo] = (...args: unknown[]) => {
       chamadas.push([metodo, ...args])
       return consulta
@@ -425,5 +448,149 @@ describe('enviarFoto', () => {
       expect(await enviarFoto(cliente, 7, arquivo)).toBeNull()
       expect(chamadas).toEqual([])
     }
+  })
+})
+
+const voltouUma = { data: [{ id: 4 }], error: null }
+// negação silenciosa do RLS e erro do banco
+const semLinha = [{ data: [], error: null }, { data: null, error: { message: 'falhou' } }]
+const imagem = (tipo: string, tamanho = 10) => new Blob([new Uint8Array(tamanho)], { type: tipo })
+const medida = { largura: 800, altura: 600 }
+const NOME_NOVO = /^recortes\/[\w-]+\.png$/
+
+describe('criarRecorte', () => {
+  const campos = { nivel: 3, titulo: 'Recorte AA', folha: 'BB' }
+
+  it('envia a imagem com nome novo ao bucket das peças, grava a linha e devolve o id', async () => {
+    const { cliente, chamadas } = gravador(voltouUma)
+    const arquivo = imagem('image/png')
+    expect(await criarRecorte(cliente, campos, arquivo, medida)).toBe(4)
+    const caminho = chamadas[0][2] as string
+    expect(NOME_NOVO.test(caminho)).toBe(true)
+    expect(chamadas).toEqual([
+      ['upload', 'quadro-pecas', caminho, arquivo, { upsert: false, contentType: 'image/png' }],
+      ['from', 'quadro_recortes'], ['insert', { ...campos, arquivo: caminho, ...medida }], ['select', 'id'],
+    ])
+  })
+
+  it('tipo não aceito ou arquivo grande demais: null, sem enviar nada', async () => {
+    for (const arquivo of [imagem('application/pdf'), imagem('image/heic'), imagem('image/png', FOTO_MAXIMO + 1)]) {
+      const { cliente, chamadas } = gravador(voltouUma)
+      expect(await criarRecorte(cliente, campos, arquivo, medida)).toBeNull()
+      expect(chamadas).toEqual([])
+    }
+  })
+
+  it('envio que falha não grava linha', async () => {
+    const { cliente, chamadas } = gravador(voltouUma, { data: null, error: { message: 'falhou' } })
+    expect(await criarRecorte(cliente, campos, imagem('image/png'), medida)).toBeNull()
+    expect(chamadas.map((c) => c[0])).toEqual(['upload'])
+  })
+
+  it('nenhuma linha volta: null', async () => {
+    for (const resposta of semLinha)
+      expect(await criarRecorte(gravador(resposta).cliente, campos, imagem('image/png'), medida)).toBeNull()
+  })
+})
+
+describe('trocarImagemDoRecorte', () => {
+  it('envia com nome novo e troca arquivo e tamanho só daquele recorte', async () => {
+    const { cliente, chamadas } = gravador(voltouUma)
+    expect(await trocarImagemDoRecorte(cliente, 4, imagem('image/png'), medida)).toBe(true)
+    const caminho = chamadas[0][2] as string
+    expect(NOME_NOVO.test(caminho)).toBe(true)
+    expect(chamadas.slice(1)).toEqual([
+      ['from', 'quadro_recortes'], ['update', { arquivo: caminho, ...medida }], ['eq', 'id', 4], ['select', 'id'],
+    ])
+  })
+
+  it('tipo não aceito: nada é enviado; envio que falha não grava', async () => {
+    const recusado = gravador(voltouUma)
+    expect(await trocarImagemDoRecorte(recusado.cliente, 4, imagem('application/pdf'), medida)).toBe(false)
+    expect(recusado.chamadas).toEqual([])
+    const falhou = gravador(voltouUma, { data: null, error: { message: 'falhou' } })
+    expect(await trocarImagemDoRecorte(falhou.cliente, 4, imagem('image/png'), medida)).toBe(false)
+    expect(falhou.chamadas.map((c) => c[0])).toEqual(['upload'])
+  })
+
+  it('nenhuma linha volta: false', async () => {
+    for (const resposta of semLinha)
+      expect(await trocarImagemDoRecorte(gravador(resposta).cliente, 4, imagem('image/png'), medida)).toBe(false)
+  })
+})
+
+describe('mudarComponenteDoRecorte', () => {
+  it('incluir cria a linha', async () => {
+    const { cliente, chamadas } = gravador(voltouUma)
+    expect(await mudarComponenteDoRecorte(cliente, 4, 7, true)).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_recorte_componentes'], ['insert', { recorte_id: 4, componente_id: 7 }], ['select', 'id'],
+    ])
+  })
+
+  it('retirar apaga só aquele componente daquele recorte', async () => {
+    const { cliente, chamadas } = gravador(voltouUma)
+    expect(await mudarComponenteDoRecorte(cliente, 4, 7, false)).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_recorte_componentes'], ['delete'], ['eq', 'recorte_id', 4], ['eq', 'componente_id', 7],
+      ['select', 'id'],
+    ])
+  })
+
+  it('nenhuma linha volta: false, ao incluir e ao retirar', async () => {
+    for (const resposta of semLinha)
+      for (const incluir of [true, false])
+        expect(await mudarComponenteDoRecorte(gravador(resposta).cliente, 4, 7, incluir)).toBe(false)
+  })
+})
+
+describe('salvarPontoRecorte', () => {
+  const ponto = { recorte_id: 4, borne_id: 11, x: 0.25, y: 0.75 }
+
+  it('marca ou move o ponto do borne naquele recorte', async () => {
+    const { cliente, chamadas } = gravador(voltouUma)
+    expect(await salvarPontoRecorte(cliente, ponto)).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_recorte_pontos'], ['upsert', ponto, { onConflict: 'recorte_id,borne_id' }], ['select', 'id'],
+    ])
+  })
+
+  it('nenhuma linha volta: false', async () => {
+    for (const resposta of semLinha)
+      expect(await salvarPontoRecorte(gravador(resposta).cliente, ponto)).toBe(false)
+  })
+})
+
+describe('publicarRecorte', () => {
+  it('publica só se a imagem ainda for a conferida', async () => {
+    const { cliente, chamadas } = gravador(voltouUma)
+    expect(await publicarRecorte(cliente, 4, 'recortes/aa.png')).toBe(true)
+    expect(chamadas).toEqual([
+      ['from', 'quadro_recortes'], ['update', { publicado: true }], ['eq', 'id', 4], ['eq', 'arquivo', 'recortes/aa.png'],
+      ['select', 'id'],
+    ])
+  })
+
+  // o erro é, por exemplo, o do banco quando falta ponto em algum borne
+  it('nenhuma linha volta ou o banco recusa: false', async () => {
+    for (const resposta of semLinha)
+      expect(await publicarRecorte(gravador(resposta).cliente, 4, 'recortes/aa.png')).toBe(false)
+  })
+})
+
+describe('tirarDoAr', () => {
+  it.each([['quadro_pecas', 'publicada'], ['quadro_recortes', 'publicado']])(
+    '%s: desliga a coluna %s',
+    async (tabela: 'quadro_pecas' | 'quadro_recortes', coluna: string) => {
+      const { cliente, chamadas } = gravador(voltouUma)
+      expect(await tirarDoAr(cliente, tabela, 4)).toBe(true)
+      expect(chamadas).toEqual([['from', tabela], ['update', { [coluna]: false }], ['eq', 'id', 4], ['select', 'id']])
+    },
+  )
+
+  it('nenhuma linha volta: false', async () => {
+    for (const resposta of semLinha)
+      for (const tabela of ['quadro_pecas', 'quadro_recortes'] as const)
+        expect(await tirarDoAr(gravador(resposta).cliente, tabela, 4)).toBe(false)
   })
 })

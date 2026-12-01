@@ -1,4 +1,4 @@
-import type { Ponto } from './dados.ts'
+import type { Ponto, PontoRecorte, Recorte } from './dados.ts'
 import type { Borne } from './tipos.ts'
 
 /** Bornes do componente que ainda não têm ponto nesta foto. Com algum faltando, a foto não é publicada. */
@@ -12,4 +12,20 @@ export function podePublicarFoto(
   { peca, aberta, total, faltam }: { peca: { arquivo: string; publicada: boolean }; aberta: string | null; total: number; faltam: number },
 ): boolean {
   return !peca.publicada && aberta === peca.arquivo && total > 0 && faltam === 0
+}
+
+/** Bornes dos componentes do recorte que ainda não têm ponto nele. Com algum faltando, o recorte não é publicado. */
+export function bornesSemPontoNoRecorte(bornes: Borne[], recorte: Recorte, pontos: PontoRecorte[]): Borne[] {
+  const marcados = new Set(pontos.filter((p) => p.recorte_id === recorte.id).map((p) => p.borne_id))
+  return bornes.filter((b) => recorte.componentes.includes(b.componente_id) && !marcados.has(b.id))
+}
+
+/** O que sobra fora do administrador: recortes publicados e os pontos deles. */
+export function soPublicados(
+  recortes: Recorte[],
+  pontos: PontoRecorte[],
+): { recortes: Recorte[]; pontosRecorte: PontoRecorte[] } {
+  const noAr = recortes.filter((r) => r.publicado)
+  const ids = new Set(noAr.map((r) => r.id))
+  return { recortes: noAr, pontosRecorte: pontos.filter((p) => ids.has(p.recorte_id)) }
 }
