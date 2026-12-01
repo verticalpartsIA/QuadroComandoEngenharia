@@ -8,6 +8,7 @@ import DesenhoComponente from './DesenhoComponente'
 import DiagramaLinha from './DiagramaLinha'
 import FotoPeca from './FotoPeca'
 import RecorteDesenho from './RecorteDesenho'
+import { temPontoOculto } from '../../lib/quadro/pontos.ts'
 import ResumoBancada from './ResumoBancada'
 import { LidoAs, SeletorEstado, Selo, TEXTO_OCULTO, TITULO_INCOMPLETO, lerEstado, nomeBorne, useVisao } from './Guarda'
 
@@ -144,18 +145,7 @@ export default function TelaBorne() {
           </p>
           <LidoAs quando={lidoEm} />
 
-          {resposta.incompletos.length > 0 && (
-            <section role="alert" className="p-3 rounded-lg border-2 border-red-300 bg-red-50 text-red-900 space-y-1">
-              <h2 className="font-bold">{TITULO_INCOMPLETO}</h2>
-              <ul className="space-y-1 text-sm">
-                {resposta.incompletos.map((b) => (
-                  <li key={b}>
-                    <span className="font-mono font-semibold">{nome(b)}</span>: {TEXTO_OCULTO}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <CaminhoIncompleto bornes={resposta.incompletos} nome={nome} />
 
           {resposta.diretos.length > 0 && (
             <section className="space-y-2" aria-label="Ligações diretas">
@@ -252,6 +242,13 @@ export default function TelaBorne() {
 
       {aba === 'Desenho do fabricante' && (
         <Referencias lista={referencias.filter((r) => r.tipo === 'desenho')}>
+          {/* o aviso vale também nesta aba: sem ele, o desenho pareceria mostrar o caminho inteiro */}
+          <CaminhoIncompleto bornes={resposta.incompletos} nome={nome} />
+          {temPontoOculto(recortes, quadro.pontosRecorte, ocultos) && (
+            <p className="p-3 rounded-lg border-2 border-red-300 bg-red-50 text-sm font-medium text-red-900">
+              Ponto com borda vermelha: {TITULO_INCOMPLETO}. {TEXTO_OCULTO}
+            </p>
+          )}
           {recortes.map((r) => (
             <RecorteDesenho
               key={r.id}
@@ -268,6 +265,23 @@ export default function TelaBorne() {
       )}
       {aba === 'Manual e catálogo' && <Referencias lista={referencias.filter((r) => r.tipo === 'manual')} />}
     </div>
+  )
+}
+
+/** Os bornes do caminho que seguem por algo ainda não liberado. Nada, quando não há nenhum. */
+function CaminhoIncompleto({ bornes, nome }: { bornes: number[]; nome: (borne: number) => string }) {
+  if (!bornes.length) return null
+  return (
+    <section role="alert" className="p-3 rounded-lg border-2 border-red-300 bg-red-50 text-red-900 space-y-1">
+      <h2 className="font-bold">{TITULO_INCOMPLETO}</h2>
+      <ul className="space-y-1 text-sm">
+        {bornes.map((b) => (
+          <li key={b}>
+            <span className="font-mono font-semibold">{nome(b)}</span>: {TEXTO_OCULTO}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
