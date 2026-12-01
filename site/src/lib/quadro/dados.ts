@@ -333,9 +333,13 @@ const PECA_EXTENSAO: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png'
 
 export const fotoDePecaAceita = (arquivo: Blob) => arquivo.type in PECA_EXTENSAO && arquivo.size <= FOTO_MAXIMO
 
-/** Endereço temporário (1 hora) da foto privada, ou null. O RLS decide quem consegue. */
+// O endereço assinado vale sozinho até vencer: "Tirar do ar" não o cancela. A tela o usa assim que o recebe,
+// para desenhar a imagem, e pede outro quando volta a montar.
+const VALIDADE_DO_ENDERECO_S = 60
+
+/** Endereço temporário (1 minuto) da imagem privada, ou null. O RLS decide quem consegue. */
 export async function urlDaPeca(cliente: SupabaseClient, arquivo: string): Promise<string | null> {
-  const { data, error } = await cliente.storage.from(PECAS_BUCKET).createSignedUrl(arquivo, 3600)
+  const { data, error } = await cliente.storage.from(PECAS_BUCKET).createSignedUrl(arquivo, VALIDADE_DO_ENDERECO_S)
   return error ? null : (data?.signedUrl ?? null)
 }
 

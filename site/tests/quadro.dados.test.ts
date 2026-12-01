@@ -5,6 +5,7 @@ import {
   FOTO_MAXIMO, enviarFoto, lerQuadro, ligacaoComoVista, mudarSituacao, salvarLigacao, salvarNota, salvarTexto, vistoDaLigacao, vistoDoTexto,
   criarRecorte, trocarImagemDoRecorte, mudarComponenteDoRecorte, salvarPontoRecorte, publicarRecorte, tirarDoAr,
   type Texto,
+  urlDaPeca,
 } from '../src/lib/quadro/dados.ts'
 import type { Ligacao } from '../src/lib/quadro/tipos.ts'
 
@@ -592,5 +593,24 @@ describe('tirarDoAr', () => {
     for (const resposta of semLinha)
       for (const tabela of ['quadro_pecas', 'quadro_recortes'] as const)
         expect(await tirarDoAr(gravador(resposta).cliente, tabela, 4)).toBe(false)
+  })
+})
+
+describe('endereço da imagem privada', () => {
+  // o endereço assinado vale sozinho até vencer, mesmo depois de "Tirar do ar": por isso ele dura pouco
+  it('vence em um minuto', async () => {
+    const pedidos: [string, number][] = []
+    const cliente = {
+      storage: {
+        from: () => ({
+          createSignedUrl: async (arquivo: string, segundos: number) => {
+            pedidos.push([arquivo, segundos])
+            return { data: { signedUrl: 'https://exemplo.test/assinado' }, error: null }
+          },
+        }),
+      },
+    } as unknown as SupabaseClient
+    expect(await urlDaPeca(cliente, 'recortes/1.png')).toBe('https://exemplo.test/assinado')
+    expect(pedidos).toEqual([['recortes/1.png', 60]])
   })
 })
