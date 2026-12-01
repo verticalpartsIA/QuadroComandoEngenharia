@@ -2,7 +2,8 @@
 
 - **Data:** 2026-12-01
 - **Solicitante e aprovador:** Gelson Simões
-- **Estado:** abordagem aceita pelo Gelson; **este documento aguarda aprovação**. Nada foi programado.
+- **Estado:** aprovado pelo Gelson em 2026-12-01 e implementado neste branch. **Ainda não aplicado ao banco real nem
+  publicado.**
 - Complementa `2026-11-30-telas-producao-quadro-design.md`. Onde divergir, vale este.
 
 ## O que se quer, e por quê
@@ -56,6 +57,8 @@ nele e um ponto por borne. Um borne pode ter ponto em mais de um recorte, e no m
 - No nível, vê os recortes publicados e toca num ponto.
 - Na tela do borne, vê os recortes publicados que contêm o borne, com ele destacado. Destinos só são destacados
   quando a ligação está confirmada, como na resposta de hoje.
+- Como foi construído: na tela do borne os recortes ficam na aba "Desenho do fabricante" e somem quando o borne não
+  tem liberação.
 - Borne com ligação não liberada mantém o aviso de caminho incompleto, também no ponto.
 
 ### Aviso fixo
@@ -103,9 +106,9 @@ Depois, um por vez: KCB (/21), caixa de teto **D3-G** (/37; a montada, segundo o
 - A foto de peça continua passando nos testes atuais.
 
 ## Em aberto
-- **Permissão de uso dos desenhos.** O documento de 2026-11-30 exige confirmar, antes de publicar páginas do
-  fabricante, a permissão de uso; sem ela, o site mostra só documento e página. O Gelson ainda não respondeu sobre
-  a permissão. **Não impede construir; impede publicar o primeiro recorte para a equipe.**
+- **Permissão de uso dos desenhos (respondida).** O documento de 2026-11-30 exige confirmar, antes de publicar páginas
+  do fabricante, a permissão de uso; sem ela, o site mostra só documento e página. Em 2026-12-01 o Gelson escreveu:
+  "Confirmo mostrar desenho inovance".
 
 ## Fica a cargo de quem construir
 Nomes e formato das tabelas, como reaproveitar a tela de foto e a de marcação, onde fica o botão de criar recorte e

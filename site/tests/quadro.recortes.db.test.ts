@@ -283,11 +283,101 @@ describe('recortes do desenho', () => {
 
   it('título, folha e arquivo vazios, tamanho zero e nível fora de 1 a 15 são recusados', async () => {
     for (const valores of [
-      `(0, 't', '1', 'a', 1, 1)`, `(16, 't', '1', 'a', 1, 1)`, `(1, ' ', '1', 'a', 1, 1)`,
-      `(1, 't', '', 'a', 1, 1)`, `(1, 't', '1', '', 1, 1)`, `(1, 't', '1', 'a', 0, 1)`, `(1, 't', '1', 'a', 1, 0)`,
+      `(0, 't', '1', 'recortes/a', 1, 1)`, `(16, 't', '1', 'recortes/a', 1, 1)`, `(1, ' ', '1', 'recortes/a', 1, 1)`,
+      `(1, 't', '', 'recortes/a', 1, 1)`, `(1, 't', '1', '', 1, 1)`, `(1, 't', '1', 'recortes/a', 0, 1)`,
+      `(1, 't', '1', 'recortes/a', 1, 0)`,
     ]) {
       await expect(linhas(ADMIN, `insert into public.quadro_recortes
         (nivel, titulo, folha, arquivo, largura, altura) values ${valores}`)).rejects.toThrow(/check constraint/)
     }
+  })
+
+  // a política de leitura vale pelo nome do arquivo: sem isto, publicar um recorte abriria a foto de uma peça
+  it('arquivo fora da pasta dos recortes (foto de peça) é recusado', async () => {
+    const r = await recortePronto()
+    await expect(linhas(ADMIN, `insert into public.quadro_recortes (nivel, titulo, folha, arquivo, largura, altura)
+      values (1, 't', '1', 'componentes/1/aa.png', 10, 10)`)).rejects.toThrow(/check constraint/)
+    await expect(linhas(ADMIN, `update public.quadro_recortes set arquivo = 'componentes/1/aa.png'
+      where id = ${r.id}`)).rejects.toThrow(/check constraint/)
+    expect(await pontosDe(r.id)).toEqual(r.comp.bornes)
+  })
+
+  it('dois recortes não usam o mesmo arquivo', async () => {
+    const r = await recortePronto()
+    const outro = await recortePronto()
+    await expect(linhas(ADMIN, `insert into public.quadro_recortes (nivel, titulo, folha, arquivo, largura, altura)
+      values (1, 't', '1', '${r.arquivo}', 10, 10)`)).rejects.toThrow(/duplicate key/)
+    await expect(linhas(ADMIN, `update public.quadro_recortes set arquivo = '${r.arquivo}'
+      where id = ${outro.id}`)).rejects.toThrow(/duplicate key/)
+    expect(await pontosDe(outro.id)).toEqual(outro.comp.bornes)
+  })
+
+  it('borne levado a outro componente pelo dono do banco tira do ar os recortes dos dois', async () => {
+    const origem = await recortePronto()
+    const bb = await novoComponente('BB', 0)
+    const destino = await criarRecorte()
+    const cc = await novoComponente('BB', 0)
+    await incluir(destino.id, bb.id)
+    await incluir(destino.id, cc.id)
+    // o destino precisa de um borne próprio para ir ao ar antes da mudança
+    const proprio = await novoBorne(cc.id, 1)
+    await marcar(destino.id, proprio)
+    const ambos = await criarRecorte()
+    await incluir(ambos.id, origem.comp.id)
+    await incluir(ambos.id, bb.id)
+    for (const b of origem.comp.bornes) await marcar(ambos.id, b)
+    const alheio = await recortePronto()
+    for (const r of [origem, destino, ambos, alheio]) await publicar(r.id)
+
+    const [levado, fica] = origem.comp.bornes
+    await banco.db.exec(`update public.quadro_bornes set componente_id = ${bb.id}, marcacao = '9', par = 9
+      where id = ${levado}`)
+
+    expect(await publicado(origem.id)).toBe(false)
+    expect(await publicado(destino.id)).toBe(false)
+    expect(await publicado(ambos.id)).toBe(false)
+    expect(await publicado(alheio.id)).toBe(true)
+    // o ponto sai de onde o componente novo não aparece e fica onde aparece
+    expect(await pontosDe(origem.id)).toEqual([fica])
+    expect(await pontosDe(ambos.id)).toEqual(origem.comp.bornes)
+    expect(await pontosDe(destino.id)).toEqual([proprio])
+    expect(await pontosDe(alheio.id)).toEqual(alheio.comp.bornes)
+    await expect(publicar(destino.id)).rejects.toThrow(/falta ponto/)
+  })
+
+  it('alterar o borne sem mudar de componente não tira o recorte do ar', async () => {
+    const r = await recortePronto()
+    await publicar(r.id)
+    await banco.db.exec(`update public.quadro_bornes set componente_id = componente_id, par = 7
+      where id = ${r.comp.bornes[0]}`)
+    expect(await publicado(r.id)).toBe(true)
+    expect(await pontosDe(r.id)).toEqual(r.comp.bornes)
+  })
+
+  it('trocar componente ou recorte numa linha da lista é recusado, até para o dono do banco', async () => {
+    const r = await recortePronto()
+    const outro = await criarRecorte()
+    const bb = await novoComponente('BB', 1)
+    await publicar(r.id)
+    for (const mudanca of [`componente_id = ${bb.id}`, `recorte_id = ${outro.id}`]) {
+      await expect(banco.db.exec(`update public.quadro_recorte_componentes set ${mudanca}
+        where recorte_id = ${r.id}`)).rejects.toThrow(/retire e inclua de novo/)
+    }
+    expect(await publicado(r.id)).toBe(true)
+    expect(await contar(ADMIN, r)).toEqual([1, 1, 2, 1])
+  })
+
+  it('conta não aprovada não vê nada de um recorte publicado, nem com perfil de técnico', async () => {
+    const PENDENTE = '00000000-0000-0000-0000-000000000003'
+    await banco.novo(PENDENTE, 'pendente@exemplo.test', { full_name: 'pendente' })
+    const r = await recortePronto()
+    await publicar(r.id)
+    expect(await contar(TECNICO, r)).toEqual([1, 1, 2, 1])
+    expect(await contar(PENDENTE, r)).toEqual([0, 0, 0, 0])
+    // só falta a aprovação
+    await banco.db.exec(`update public.profiles set role = 'tecnico' where id = '${PENDENTE}'`)
+    expect((await banco.db.query<L>(`select status from public.profiles where id = '${PENDENTE}'`)).rows[0].status)
+      .toBe('pendente')
+    expect(await contar(PENDENTE, r)).toEqual([0, 0, 0, 0])
   })
 })

@@ -16,7 +16,7 @@
 - Aviso fixo, texto exato, junto de todo recorte e para todos os perfis: `Desenho do fabricante. Para ligar, vale a resposta confirmada.`
 - **Ordem de entrega: a migração vai ao banco real ANTES do merge.** `lerQuadro` falha se uma tabela não existe, e isso derruba todas as telas de produção. A migração só acrescenta; o site atual continua funcionando com ela. A prévia do PR usa o banco real e só funciona depois da migração.
 - Migração no banco real exige `CONFIRMO` do Gelson na conversa; push, PR, merge e carga de dados, o pedido dele.
-- Publicar o primeiro recorte para a equipe depende de o Gelson responder sobre a permissão de uso dos desenhos.
+- Permissão de uso dos desenhos, respondida: em 2026-12-01 o Gelson escreveu "Confirmo mostrar desenho inovance".
 - Interface em português; uso no celular, sem rolagem lateral da página.
 - Comandos rodam em `site/`. Suíte: `npm test`; build: `npm run build`.
 
@@ -136,4 +136,4 @@
 1. Aplicar a migração `20261201000001` no `vpquadrocomando` (`CONFIRMO`) e conferir tabelas, políticas e avisos do Supabase.
 2. Push e PR; conferir a prévia; merge; conferir no site publicado.
 3. Carga do nível 13.
-4. O Gelson cria o recorte, envia a imagem, marca os pontos, confere e publica (depois da resposta sobre a permissão).
+4. O Gelson cria o recorte, envia a imagem, marca os pontos, confere e publica.

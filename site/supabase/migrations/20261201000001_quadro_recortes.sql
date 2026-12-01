@@ -4,7 +4,9 @@ create table public.quadro_recortes (
   nivel smallint not null check (nivel between 1 and 15),
   titulo text not null check (btrim(titulo) <> ''),
   folha text not null check (btrim(folha) <> ''),
-  arquivo text not null check (arquivo <> ''),
+  -- só a pasta dos recortes, e um recorte por arquivo: a política de leitura do armazenamento vale pelo nome, e
+  -- apontar para a foto de uma peça a abriria junto com o recorte
+  arquivo text not null unique check (arquivo like 'recortes/%'),
   largura int not null check (largura > 0),
   altura int not null check (altura > 0),
   publicado boolean not null default false
@@ -183,6 +185,47 @@ revoke all on function private.quadro_recorte_borne_novo() from public;
 create trigger quadro_bornes_tiram_recorte_do_ar
   after insert on public.quadro_bornes
   for each row execute function private.quadro_recorte_borne_novo();
+
+-- Borne levado a outro componente (só o dono do banco consegue): o pino publicado levaria a outra peça, e o
+-- componente de destino ficaria com borne sem ponto. O ponto só fica no recorte que também mostra o componente novo.
+-- O delete daqui chega ao gatilho dos pontos apagados com profundidade 2, que não tira do ar: o update é daqui, e antes.
+create function private.quadro_recorte_borne_movido() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  update public.quadro_recortes r set publicado = false
+  where exists (
+    select 1 from public.quadro_recorte_componentes c
+    where c.recorte_id = r.id and c.componente_id in (old.componente_id, new.componente_id)
+  );
+  delete from public.quadro_recorte_pontos p
+  where p.borne_id = new.id and not exists (
+    select 1 from public.quadro_recorte_componentes c
+    where c.recorte_id = p.recorte_id and c.componente_id = new.componente_id
+  );
+  return null;
+end
+$$;
+revoke all on function private.quadro_recorte_borne_movido() from public;
+create trigger quadro_bornes_movidos_tiram_recorte_do_ar
+  after update of componente_id on public.quadro_bornes
+  for each row when (old.componente_id is distinct from new.componente_id)
+  execute function private.quadro_recorte_borne_movido();
+
+-- Linha da lista de componentes não se altera: retirar e incluir já tiram do ar e limpam os pontos.
+create function private.quadro_recorte_componente_alterado() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  raise exception 'não se troca o componente nem o recorte desta linha: retire e inclua de novo'
+    using errcode = '23514';
+end
+$$;
+revoke all on function private.quadro_recorte_componente_alterado() from public;
+create trigger quadro_recorte_componentes_alterados
+  before update of componente_id, recorte_id on public.quadro_recorte_componentes
+  for each row when ((old.componente_id, old.recorte_id) is distinct from (new.componente_id, new.recorte_id))
+  execute function private.quadro_recorte_componente_alterado();
 
 -- As imagens ficam no bucket das fotos de peça, que já é privado e já deixa o administrador enviar e ver.
 -- Esta política só acrescenta a leitura do arquivo de um recorte publicado.
