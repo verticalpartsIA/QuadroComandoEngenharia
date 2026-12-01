@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { acharBornes } from '../../lib/quadro/busca.ts'
+import { contagemDoNivel } from '../../lib/quadro/pontos.ts'
 import { NIVEIS, type Borne } from '../../lib/quadro/tipos.ts'
 import { ENTRADA, ROTULO } from '../acesso/comum'
 import { BOTAO_PRINCIPAL, nomeBorne, useVisao } from './Guarda'
 
 export default function Niveis() {
-  const { quadro } = useVisao()
+  const { quadro, admin } = useVisao()
   const navigate = useNavigate()
   const [texto, setTexto] = useState('')
   const [achados, setAchados] = useState<Borne[] | null>(null)
@@ -74,7 +75,11 @@ export default function Niveis() {
         <h2 className="font-semibold text-slate-900 mb-2">Níveis do quadro</h2>
         <ol className="space-y-2">
           {NIVEIS.map((n) => {
-            const quantos = quadro.componentes.filter((c) => c.niveis.includes(n.numero)).length
+            const contagem = contagemDoNivel(
+              quadro.componentes.filter((c) => c.niveis.includes(n.numero)).length,
+              // fora do administrador, aqui só há recortes publicados
+              quadro.recortes.filter((r) => r.nivel === n.numero).length,
+            )
             const conteudo = (
               <>
                 <span className="inline-flex shrink-0 items-center justify-center w-8 h-8 rounded-md bg-blue-950 text-yellow-400 font-mono font-bold">
@@ -82,13 +87,14 @@ export default function Niveis() {
                 </span>
                 <span className="flex-1 min-w-0 font-medium">{n.titulo}</span>
                 <span className="text-xs text-slate-600 shrink-0">
-                  {quantos ? `${quantos} componente${quantos > 1 ? 's' : ''}` : 'em preparação'}
+                  {contagem ?? 'em preparação'}
                 </span>
               </>
             )
             return (
               <li key={n.numero}>
-                {quantos ? (
+                {/* o administrador entra também no nível vazio, para criar nele o primeiro recorte */}
+                {contagem || admin ? (
                   <Link
                     to={`/producao/nivel/${n.numero}`}
                     className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-white text-slate-900 hover:border-blue-950"

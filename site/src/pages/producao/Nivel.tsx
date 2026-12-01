@@ -49,17 +49,31 @@ export default function Nivel() {
             </p>
           )}
           {recortes.map((r) => (
-            <RecorteDesenho
-              key={r.id}
-              recorte={r}
-              pontos={quadro.pontosRecorte}
-              componentes={quadro.componentes}
-              bornes={quadro.bornes}
-              marcados={[]}
-              ocultos={ocultos}
-              aoEscolher={(b) => ir(b.id)}
-            />
+            <section key={r.id} className="space-y-2" aria-label={r.titulo}>
+              <RecorteDesenho
+                recorte={r}
+                pontos={quadro.pontosRecorte}
+                componentes={quadro.componentes}
+                bornes={quadro.bornes}
+                marcados={[]}
+                ocultos={ocultos}
+                aoEscolher={(b) => ir(b.id)}
+              />
+              {admin && (
+                <Link to={`/producao/recorte/${r.id}`} className="inline-block text-sm font-medium text-blue-800 underline">
+                  Editar recorte
+                </Link>
+              )}
+            </section>
           ))}
+          {admin && (
+            <Link
+              to={`/producao/recorte/novo/${nivel.numero}`}
+              className="inline-block text-sm font-medium text-blue-800 underline"
+            >
+              Novo recorte neste nível
+            </Link>
+          )}
           <div className="space-y-3">
             {componentes.map((c) => {
               const peca = quadro.pecas.find((p) => p.componente_id === c.id)

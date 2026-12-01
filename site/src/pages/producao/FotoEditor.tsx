@@ -2,9 +2,9 @@ import { useState, type ChangeEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { supabase } from '../../auth/cliente'
 import { useAuthStore } from '../../store/authStore'
-import { enviarPeca, fotoDePecaAceita, publicarPeca, salvarPonto } from '../../lib/quadro/dados.ts'
+import { enviarPeca, fotoDePecaAceita, publicarPeca, salvarPonto, tirarDoAr } from '../../lib/quadro/dados.ts'
 import { bornesSemPonto, podePublicarFoto } from '../../lib/quadro/pontos.ts'
-import { BOTAO_PRINCIPAL, Carregando, ErroDeLeitura, useLeitura } from './Guarda'
+import { BOTAO_PRINCIPAL, BOTAO_SECUNDARIO, Carregando, ErroDeLeitura, useLeitura } from './Guarda'
 import FotoPeca, { rotuloDoPonto } from './FotoPeca'
 
 const medir = (arquivo: File) =>
@@ -95,9 +95,27 @@ export default function FotoEditor() {
       </label>
       {peca && (
         <>
-          <p className="text-sm font-semibold text-slate-800">
-            {peca.publicada ? 'Publicada.' : 'Não publicada: só o administrador vê.'} {marcados.size} de {bornes.length} bornes marcados.
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm font-semibold text-slate-800">
+              {peca.publicada ? 'Publicada.' : 'Não publicada: só o administrador vê.'} {marcados.size} de {bornes.length} bornes marcados.
+            </p>
+            {peca.publicada && (
+              <button
+                type="button"
+                className={`${BOTAO_SECUNDARIO} disabled:opacity-50`}
+                disabled={ocupado}
+                onClick={() =>
+                  supabase &&
+                  void executar(
+                    () => tirarDoAr(supabase!, 'quadro_pecas', peca.id),
+                    'Foto fora do ar. Os pontos continuam marcados.',
+                  )
+                }
+              >
+                Tirar do ar
+              </button>
+            )}
+          </div>
           <p className="text-sm text-slate-600">1. Escolha o borne. 2. Toque na foto sobre ele. Use "Ampliar" para marcar com precisão.</p>
           <div role="group" aria-label="Borne a marcar" className="flex flex-wrap gap-2">
             {bornes.map((b) => (

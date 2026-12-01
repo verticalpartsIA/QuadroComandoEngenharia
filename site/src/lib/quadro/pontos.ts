@@ -1,5 +1,5 @@
 import type { Ponto, PontoRecorte, Recorte } from './dados.ts'
-import type { Borne } from './tipos.ts'
+import type { Borne, Componente } from './tipos.ts'
 
 /** Vai junto de todo recorte, para qualquer papel: o desenho do fabricante não vale como instrução de ligação. */
 export const AVISO_RECORTE = 'Desenho do fabricante. Para ligar, vale a resposta confirmada.'
@@ -31,4 +31,56 @@ export function soPublicados(
   const noAr = recortes.filter((r) => r.publicado)
   const ids = new Set(noAr.map((r) => r.id))
   return { recortes: noAr, pontosRecorte: pontos.filter((p) => ids.has(p.recorte_id)) }
+}
+
+/** Para escolher os componentes do recorte: os do nível dele vêm primeiro. */
+export function componentesDoNivelPrimeiro(
+  componentes: Componente[],
+  nivel: number,
+): { doNivel: Componente[]; outros: Componente[] } {
+  return {
+    doNivel: componentes.filter((c) => c.niveis.includes(nivel)),
+    outros: componentes.filter((c) => !c.niveis.includes(nivel)),
+  }
+}
+
+/** Bornes dos componentes escolhidos, agrupados na ordem em que os componentes vieram. */
+export function bornesPorComponente(
+  componentes: Componente[],
+  bornes: Borne[],
+  escolhidos: number[],
+): { componente: Componente; bornes: Borne[] }[] {
+  return componentes
+    .filter((c) => escolhidos.includes(c.id))
+    .map((componente) => ({
+      componente,
+      bornes: bornes.filter((b) => b.componente_id === componente.id).sort((a, b) => a.par - b.par || a.lado - b.lado),
+    }))
+}
+
+/** O próximo borne sem ponto depois do que acabou de ser marcado, dando a volta na lista; null se não sobrou. */
+export function proximoSemPonto(ordem: Borne[], marcados: ReadonlySet<number>, atual: number): number | null {
+  const i = ordem.findIndex((b) => b.id === atual)
+  const depois = [...ordem.slice(i + 1), ...ordem.slice(0, Math.max(i, 0))]
+  return depois.find((b) => !marcados.has(b.id))?.id ?? null
+}
+
+/** Pergunta antes de retirar um componente; null quando nenhum ponto seria apagado. */
+export function avisoDeRetirada(codigo: string, comPonto: string[]): string | null {
+  if (!comPonto.length) return null
+  return `Retirar ${codigo} apaga os pontos dele neste recorte (${comPonto.length}: ${comPonto.join(', ')}) e tira o recorte do ar. Continuar?`
+}
+
+export function avisoDeTrocaDeImagem(pontos: number): string {
+  const apaga =
+    pontos === 0
+      ? 'tira o recorte do ar. Não há pontos marcados para apagar'
+      : `apaga ${pontos === 1 ? 'o ponto marcado' : 'todos os pontos marcados'} (${pontos}) e tira o recorte do ar`
+  return `Trocar a imagem ${apaga}. Continuar?`
+}
+
+/** O que a lista de níveis diz de cada um; null quando ainda não há nada para ver nele. */
+export function contagemDoNivel(componentes: number, recortes: number): string | null {
+  const [quantos, nome] = componentes ? [componentes, 'componente'] : [recortes, 'recorte']
+  return quantos ? `${quantos} ${nome}${quantos > 1 ? 's' : ''}` : null
 }
