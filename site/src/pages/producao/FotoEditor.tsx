@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { supabase } from '../../auth/cliente'
 import { useAuthStore } from '../../store/authStore'
 import { enviarPeca, fotoDePecaAceita, publicarPeca, salvarPonto } from '../../lib/quadro/dados.ts'
-import { bornesSemPonto } from '../../lib/quadro/pontos.ts'
+import { bornesSemPonto, podePublicarFoto } from '../../lib/quadro/pontos.ts'
 import { BOTAO_PRINCIPAL, Carregando, ErroDeLeitura, useLeitura } from './Guarda'
 import FotoPeca, { rotuloDoPonto } from './FotoPeca'
 
@@ -18,6 +18,7 @@ export default function FotoEditor() {
   const [escolhido, setEscolhido] = useState<number | null>(null)
   const [aviso, setAviso] = useState<{ texto: string; erro: boolean } | null>(null)
   const [ocupado, setOcupado] = useState(false)
+  const [fotoAberta, setFotoAberta] = useState<string | null>(null)
   // pausado: abrir o seletor de arquivo dispara foco, e reler no meio apagaria a escolha. Relê após cada ação.
   const leitura = useLeitura(`foto:${parametro}:${versao}`, admin, true)
 
@@ -76,8 +77,10 @@ export default function FotoEditor() {
     ).then(() => setEscolhido(proximo?.id ?? null))
   }
 
+  const podePublicar = !!peca && podePublicarFoto({ peca, aberta: fotoAberta, total: bornes.length, faltam: faltam.length })
+
   function publicar() {
-    if (!supabase || !peca || faltam.length > 0) return
+    if (!supabase || !peca || !podePublicar) return
     if (!window.confirm(`Conferiu que cada ponto está sobre o borne certo? A foto de ${componente!.codigo} passa a aparecer para o chão de fábrica.`))
       return
     void executar(() => publicarPeca(supabase!, peca.id, peca.arquivo), 'Foto publicada.')
@@ -118,6 +121,7 @@ export default function FotoEditor() {
             bornes={quadro.bornes}
             marcados={escolhido === null ? [] : [escolhido]}
             aoTocarFoto={marcar}
+            aoAbrir={setFotoAberta}
           />
           {faltam.length > 0 && (
             <p className="text-sm font-medium text-red-700">
@@ -127,7 +131,7 @@ export default function FotoEditor() {
           <button
             type="button"
             className={`${BOTAO_PRINCIPAL} disabled:opacity-50`}
-            disabled={ocupado || peca.publicada || bornes.length === 0 || faltam.length > 0}
+            disabled={ocupado || !podePublicar}
             onClick={publicar}
           >
             Publicar foto

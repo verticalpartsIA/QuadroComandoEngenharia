@@ -2,7 +2,7 @@
 import { describe, expect, it } from './vitest-minimo.ts'
 import { ramos, caminhos } from '../src/lib/quadro/caminhos.ts'
 import { resumoBancada } from '../src/lib/quadro/resumo.ts'
-import { bornesSemPonto } from '../src/lib/quadro/pontos.ts'
+import { bornesSemPonto, podePublicarFoto } from '../src/lib/quadro/pontos.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
 import type { Borne, Componente, Ligacao } from '../src/lib/quadro/tipos.ts'
 
@@ -102,5 +102,30 @@ describe('publicar a foto exige um ponto em cada borne', () => {
 
   it('todos marcados: não falta nenhum', () => {
     expect(bornesSemPonto(doAA, [ponto(7, 11), ponto(7, 12), ponto(7, 13)], 7)).toEqual([])
+  })
+})
+
+describe('publicar a foto exige que ela tenha aparecido na tela', () => {
+  const pronta = { arquivo: 'componentes/1/a.jpg', publicada: false }
+  const base = { peca: pronta, aberta: 'componentes/1/a.jpg', total: 3, faltam: 0 }
+
+  it('foto na tela, todos os bornes marcados: pode', () => {
+    expect(podePublicarFoto(base)).toBe(true)
+  })
+
+  it('foto que não abriu não pode, mesmo com todos os pontos gravados', () => {
+    expect(podePublicarFoto({ ...base, aberta: null })).toBe(false)
+  })
+
+  it('outra foto na tela (a anterior, antes de trocar) não vale', () => {
+    expect(podePublicarFoto({ ...base, aberta: 'componentes/1/antiga.jpg' })).toBe(false)
+  })
+
+  it.each([
+    ['falta um borne', { faltam: 1 }],
+    ['componente sem borne', { total: 0 }],
+    ['já publicada', { peca: { ...pronta, publicada: true } }],
+  ])('%s: não pode', (_nome: string, mudanca: object) => {
+    expect(podePublicarFoto({ ...base, ...mudanca })).toBe(false)
   })
 })

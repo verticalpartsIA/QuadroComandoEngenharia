@@ -18,7 +18,7 @@ Options -Indexes
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self' https://udztutvvmnnvfqklucya.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self' https://udztutvvmnnvfqklucya.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://udztutvvmnnvfqklucya.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
   # Só os arquivos com hash no nome ficam em cache longo
   <If "%{REQUEST_URI} =~ m#^/_app/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
