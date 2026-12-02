@@ -92,7 +92,7 @@ type Faixa = (de: number, ate: number) => PromiseLike<{ data: unknown; error: un
  * página para a outra: um servidor que ignore o range devolve de novo o começo, e isso tem de ser erro, não um laço
  * sem fim nem linhas repetidas.
  */
-async function lerPaginas<T>(nome: string, faixa: Faixa, chave: (linha: unknown) => unknown): Promise<T[]> {
+export async function lerPaginas<T>(nome: string, faixa: Faixa, chave: (linha: unknown) => unknown): Promise<T[]> {
   const todas: T[] = []
   let ultima = -Infinity
   // Uma página curta pode ser só o corte do servidor: avança pelo que chegou e só a página vazia encerra.
