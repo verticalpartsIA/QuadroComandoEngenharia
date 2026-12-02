@@ -41,6 +41,13 @@ export function usePendentes(usuario: string): { obraId: number; nome: string }[
   return JSON.parse(texto)
 }
 
+/** Antes de sair da conta: grava o que falta; se algo não gravar, pede confirmação para não perder o texto. */
+export async function podeSair(): Promise<boolean> {
+  if (!registro.haPendente()) return true
+  if (await registro.gravarTodosEsperar()) return true
+  return window.confirm('Há texto ou marcação de Conexões que não foi salvo. Se sair agora, será perdido. Sair mesmo assim?')
+}
+
 // Valem enquanto a aba durar, mesmo com a tela de conexões fechada.
 window.addEventListener('beforeunload', (evento) => {
   if (!registro.haPendente()) return

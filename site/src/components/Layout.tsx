@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { PAPEIS_PRODUCAO } from '../pages/producao/Guarda';
+import { podeSair } from '../pages/conexoes/useSalvamento';
 
 export default function Layout() {
   const logout = useAuthStore((s) => s.logout);
@@ -8,7 +9,8 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  function handleLogout() {
+  async function handleLogout() {
+    if (!(await podeSair())) return;
     logout();
     navigate('/login');
   }

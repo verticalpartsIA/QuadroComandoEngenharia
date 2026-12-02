@@ -164,4 +164,22 @@ describe('registro das obras abertas', () => {
     await andar()
     expect(pedidos.map((p) => [p.id, p.valor])).toEqual([[10, 'um'], [20, 'dois']])
   })
+
+  it('gravarTodosEsperar: true quando tudo grava, false quando algo falha (a saída da conta pede confirmação)', async () => {
+    const { registro, pedidos, abrir } = aba()
+    abrir(1).g.salvamento.digitar(10, 'um')
+    abrir(2).g.salvamento.digitar(20, 'dois')
+    const ok = registro.gravarTodosEsperar()
+    await andar()
+    await pedidos[0].responder(salvo(1, 'um'))
+    await pedidos[1].responder(falhou)
+    expect(await ok).toBe(false)
+    expect(registro.haPendente()).toBe(true)
+  })
+
+  it('gravarTodosEsperar sem pendência devolve true', async () => {
+    const { registro, abrir } = aba()
+    abrir(1)
+    expect(await registro.gravarTodosEsperar()).toBe(true)
+  })
 })

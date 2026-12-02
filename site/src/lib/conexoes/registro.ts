@@ -82,6 +82,12 @@ export function criarRegistro<C>(criar: (cliente: C, obraId: number) => Salvamen
       for (const g of guardados.values()) void g.salvamento.gravarTudo()
     },
 
+    /** Grava tudo e espera. false se sobrou algo sem salvar (falha de rede, conflito). */
+    async gravarTodosEsperar(): Promise<boolean> {
+      const resultados = await Promise.all([...guardados.values()].map((g) => g.salvamento.gravarTudo()))
+      return resultados.every(Boolean)
+    },
+
     assinar(ouvinte: () => void) {
       ouvintes.add(ouvinte)
       return () => {
