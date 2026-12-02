@@ -92,3 +92,8 @@ export function contagemDoNivel(componentes: number, recortes: number): string |
   const [quantos, nome] = componentes ? [componentes, 'componente'] : [recortes, 'recorte']
   return quantos ? `${quantos} ${nome}${quantos > 1 ? 's' : ''}` : null
 }
+
+/** Algum dos desenhos na tela tem ponto de borne com ligação não liberada: a borda vermelha precisa de legenda. */
+export function temPontoOculto(recortes: { id: number }[], pontos: PontoRecorte[], ocultos: ReadonlySet<number>): boolean {
+  return pontos.some((p) => ocultos.has(p.borne_id) && recortes.some((r) => r.id === p.recorte_id))
+}

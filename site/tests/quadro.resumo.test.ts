@@ -4,7 +4,7 @@ import { ramos, caminhos } from '../src/lib/quadro/caminhos.ts'
 import { resumoBancada } from '../src/lib/quadro/resumo.ts'
 import {
   AVISO_RECORTE, avisoDeRetirada, avisoDeTrocaDeImagem, bornesPorComponente, bornesSemPonto, bornesSemPontoNoRecorte,
-  componentesDoNivelPrimeiro, contagemDoNivel, escolhaDepoisDeGravar, podePublicarFoto, proximoSemPonto, soPublicados,
+  componentesDoNivelPrimeiro, contagemDoNivel, escolhaDepoisDeGravar, podePublicarFoto, temPontoOculto, proximoSemPonto, soPublicados,
 } from '../src/lib/quadro/pontos.ts'
 import type { PontoRecorte, Recorte } from '../src/lib/quadro/dados.ts'
 import { acharBornes } from '../src/lib/quadro/busca.ts'
@@ -266,5 +266,25 @@ describe('a escolha do borne quando a gravação de um ponto termina', () => {
   it('outro borne escolhido durante a gravação continua escolhido', () => {
     expect(escolhaDepoisDeGravar(21, 11, 12)).toBe(21)
     expect(escolhaDepoisDeGravar(21, 11, null)).toBe(21)
+  })
+})
+
+describe('aviso de ponto oculto no desenho', () => {
+  const recortes = [{ id: 1 }, { id: 2 }]
+  const pontos = [
+    { id: 1, recorte_id: 1, borne_id: 11, x: 0, y: 0 },
+    { id: 2, recorte_id: 3, borne_id: 12, x: 0, y: 0 },
+  ]
+
+  it('há quando um desenho mostrado tem ponto de borne oculto', () => {
+    expect(temPontoOculto(recortes, pontos, new Set([11]))).toBe(true)
+  })
+
+  it.each([
+    ['nada oculto', new Set<number>()],
+    ['oculto só em desenho que não está na tela', new Set([12])],
+    ['oculto sem ponto no desenho', new Set([13])],
+  ])('não há: %s', (_nome: string, ocultos: Set<number>) => {
+    expect(temPontoOculto(recortes, pontos, ocultos)).toBe(false)
   })
 })
