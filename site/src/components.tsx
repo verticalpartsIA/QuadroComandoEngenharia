@@ -1,6 +1,8 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { toDataURL } from 'qrcode'
-import { optimizedImage, request, type Payload } from './data'
+import { optimizedImage, type Payload } from './data'
+import { isDemoOrder } from './demo'
+import { useWorkspaceRequest } from './workspace-api'
 
 export function Brand() {
   return <div className="brand"><span className="mark" aria-hidden="true">VP</span><div><strong>Bancada Digital</strong><small>VerticalParts</small></div></div>
@@ -80,6 +82,7 @@ export function PhotoInput({ label, onChange }: { label: string; onChange: (valu
 }
 
 export function ImageViewer({ action, payload, label }: { action: string; payload: Payload; label: string }) {
+  const api = useWorkspaceRequest()
   const [image, setImage] = useState<string | undefined>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -92,7 +95,7 @@ export function ImageViewer({ action, payload, label }: { action: string; payloa
       setBusy(true)
       setError('')
       try {
-        setImage(await request<string | null>(action, payload) || '')
+        setImage(await api<string | null>(action, payload) || '')
       } catch (failure) {
         setError((failure as Error).message)
       } finally {
@@ -108,6 +111,7 @@ export function ImageViewer({ action, payload, label }: { action: string; payloa
 export function OrderQr({ id, code }: { id: string; code: string }) {
   const [image, setImage] = useState('')
   const [error, setError] = useState('')
+  const demo = isDemoOrder(id)
   return <div className="qr">
     <button className="secondary" onClick={async () => {
       if (image) {
@@ -124,6 +128,6 @@ export function OrderQr({ id, code }: { id: string; code: string }) {
       }
     }}>{image ? 'Ocultar QR Code' : 'QR Code da ordem'}</button>
     <ErrorMessage message={error} />
-    {image && <div className="qr-card"><img alt={`QR Code da ordem ${code}`} src={image} /><a download={`ordem-${id}.png`} href={image}>Baixar QR Code</a></div>}
+    {image && <div className="qr-card"><img alt={`QR Code da ordem ${code}`} src={image} /><a download={`ordem-${id}.png`} href={image}>Baixar QR Code</a>{demo && <small>O QR abre um exemplo. Alterações locais não são compartilhadas.</small>}</div>}
   </div>
 }

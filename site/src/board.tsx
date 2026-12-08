@@ -1,9 +1,9 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { readProcedureLink } from './procedure-links'
 import { ImageViewer, PhotoInput, SaveForm } from './components'
 import { currentProcedures, date, stepName, steps, type Board, type BoardOrder, type Mutate, type Procedure } from './data'
 
-export function Kanban({ board, onOrder, onCreate }: { board: Board; onOrder: (id: string) => void; onCreate: () => void }) {
+export function Kanban({ board, onOrder, onCreate, guide }: { board: Board; onOrder: (id: string) => void; onCreate: () => void; guide?: ReactNode }) {
   const [search, setSearch] = useState('')
   const pending = board.issues.filter(issue => !issue.resolved_at).length
   const filter = search.trim().toLowerCase()
@@ -13,6 +13,7 @@ export function Kanban({ board, onOrder, onCreate }: { board: Board; onOrder: (i
     <div className="heading"><div><span className="eyebrow">Engenharia e produção</span><h1>Ordens de produção</h1></div>
       {board.member.role === 'engenharia' && <button className="primary" onClick={onCreate}>+ Nova ordem</button>}
     </div>
+    {guide}
     <div className="stats">
       <Metric label="Ordens ativas" value={board.orders.filter(order => !order.released_at).length} />
       <Metric label="Aguardando expedição" value={board.orders.filter(order => order.step === 6 && !order.released_at).length} />
