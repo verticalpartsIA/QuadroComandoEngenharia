@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Session } from '@supabase/supabase-js'
 import { Deviations, Kanban, NewOrder, Procedures } from './board'
-import { Brand, ErrorMessage, SaveForm } from './components'
+import { Brand, ErrorMessage } from './components'
 import { client, request, type Board, type Detail, type Order, type Payload } from './data'
 import { OrderDetail } from './order'
 import './style.css'
@@ -17,30 +17,28 @@ function App() {
     const subscription = client?.auth.onAuthStateChange((_, next) => setSession(next)).data.subscription
     return () => subscription?.unsubscribe()
   }, [])
-  if (!client) return <Access><h1>Configuração pendente</h1><p className="muted">Configure a conexão com o Supabase para acessar a Bancada Digital.</p></Access>
-  if (session === undefined) return <Access><p role="status">Carregando acesso…</p></Access>
-  if (!session) return <Login />
-  return <Workspace key={session.user.id} />
+  if (session) return <Workspace key={session.user.id} />
+
+  const message = !client
+    ? 'A conexão da Bancada Digital precisa ser configurada.'
+    : session === undefined
+      ? 'Verificando o acesso…'
+      : 'O acesso às ordens e aos procedimentos será feito pelo portal vpsistema.com quando a integração estiver disponível.'
+
+  return <WorkspaceFrame>
+    <section className="panel entry-panel">
+      <span className="eyebrow">Engenharia e produção</span>
+      <h1>Bancada Digital</h1>
+      <p className="muted" role="status">{message}</p>
+    </section>
+  </WorkspaceFrame>
 }
 
-function Access({ children }: { children: React.ReactNode }) {
-  return <main className="access">
-    <section className="access-side"><Brand /><div><h1>Engenharia <br />e produção</h1><p>Instruções de trabalho, execução na bancada e histórico por quadro.</p></div></section>
-    <section className="access-content"><div>{children}</div></section>
-  </main>
-}
-
-function Login() {
-  return <Access>
-    <span className="eyebrow">Área interna</span><h1>Entrar na Bancada</h1>
-    <SaveForm label="Entrar" onSave={async values => {
-      const { error } = await client!.auth.signInWithPassword({ email: String(values.get('email')).trim(), password: String(values.get('password')) })
-      if (error) throw new Error(error.status === 400 ? 'E-mail ou senha inválidos.' : 'Não foi possível entrar. Tente novamente.')
-    }}>
-      <label>E-mail<input name="email" type="email" autoComplete="username" required /></label>
-      <label>Senha<input name="password" type="password" autoComplete="current-password" required /></label>
-    </SaveForm>
-  </Access>
+function WorkspaceFrame({ sidebar, children }: { sidebar?: ReactNode; children: ReactNode }) {
+  return <div className="workspace">
+    <aside className="side"><Brand />{sidebar}</aside>
+    <main className="main">{children}</main>
+  </div>
 }
 
 function Workspace() {
@@ -100,8 +98,7 @@ function Workspace() {
     setRefresh(value => value + 1)
   }
 
-  return <div className="workspace">
-    <aside className="side"><Brand />
+  return <WorkspaceFrame sidebar={<>
       <nav aria-label="Menu principal">{Object.entries(pageTitles).map(([target, label]) =>
         <button key={target} aria-current={page === target || (target === 'board' && ['detail','create'].includes(page)) ? 'page' : undefined}
           onClick={() => go(target as Page)}>{label}</button>)}</nav>
@@ -112,8 +109,7 @@ function Workspace() {
           if (logoutError) setError('Não foi possível sair. Tente novamente.')
         }}>Sair</button>
       </div>
-    </aside>
-    <main className="main">
+    </>}>
       {board && <div className="topline"><span>Fabricação de quadros</span>
         <button className="text-button" disabled={loading} onClick={() => setRefresh(value => value + 1)}>{loading ? 'Atualizando…' : 'Atualizar'}</button>
       </div>}
@@ -132,8 +128,7 @@ function Workspace() {
         {page === 'detail' && detail && detail.order.id === orderId && !detailError &&
           <OrderDetail key={orderId} board={board} detail={detail} mutate={mutate} onBack={() => go('board')} />}
       </>}
-    </main>
-  </div>
+  </WorkspaceFrame>
 }
 
 createRoot(document.getElementById('root')!).render(<App />)
