@@ -1,8 +1,0 @@
--- Aviso do advisor: função SECURITY DEFINER chamável pela API por visitante e por usuário logado.
-do $$
-begin
-  if to_regprocedure('public.rls_auto_enable()') is not null then
-    revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
-  end if;
-end
-$$;
