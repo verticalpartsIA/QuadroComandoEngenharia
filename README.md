@@ -10,6 +10,8 @@ A Bancada Digital acompanha a fabricação de quadros de comando em [automacao.v
 4. O operador registra desvios na própria ordem. A Engenharia documenta o tratamento. A liberação para expedição exige todas as etapas concluídas e todos os desvios tratados.
 5. O histórico mostra a revisão usada, quem iniciou e concluiu cada etapa, as evidências e a liberação.
 
+Na lista de procedimentos, busque por título, modelo ou etapa. Abra a revisão para conferir o checklist e a exigência de foto. Desenhos e vídeos hospedados podem ser vinculados no texto do procedimento, um por linha, no formato `[Nome da referência](https://endereço)`. Use links permanentes de versões específicas e com as permissões da equipe, para que o histórico continue apontando para o material da revisão.
+
 Comece com um modelo de caixa e o gabarito de 48 furos. Cadastre apenas desenhos, instruções e itens de conferência homologados pela Engenharia. O aplicativo vem vazio para a equipe inserir os procedimentos que de fato utiliza.
 
 ## Desenvolvimento

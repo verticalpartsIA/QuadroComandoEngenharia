@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
+import { readProcedureLink } from './procedure-links'
 import { ImageViewer, PhotoInput, SaveForm } from './components'
 import { currentProcedures, date, stepName, steps, type Board, type BoardOrder, type Mutate, type Procedure } from './data'
 
@@ -76,8 +77,12 @@ export function Procedures({ board, mutate }: { board: Board; mutate: Mutate }) 
   const [selected, setSelected] = useState<Procedure | null>(null)
   const [editor, setEditor] = useState<Procedure | 'new' | null>(null)
   const [history, setHistory] = useState(false)
+  const [search, setSearch] = useState('')
   const engineer = board.member.role === 'engenharia'
-  const procedures = history ? board.procedures : currentProcedures(board.procedures)
+  const catalog = history ? board.procedures : currentProcedures(board.procedures)
+  const term = search.trim().toLocaleLowerCase('pt-BR')
+  const procedures = catalog.filter(procedure => [procedure.title, procedure.model, stepName(procedure.step)]
+    .some(value => value.toLocaleLowerCase('pt-BR').includes(term)))
 
   return <>
     <div className="heading"><div><span className="eyebrow">Engenharia</span><h1>Procedimentos</h1></div>
@@ -88,16 +93,22 @@ export function Procedures({ board, mutate }: { board: Board; mutate: Mutate }) 
     {selected && !editor && <section className="panel" key={selected.id}>
       <div className="heading compact"><h2>{selected.title}</h2><button className="text-button" onClick={() => setSelected(null)}>Fechar</button></div>
       <ProcedureContent procedure={selected} />
+      <ProcedureChecklist procedure={selected} />
       {engineer && <button className="secondary" onClick={() => setEditor(selected)}>Criar revisão</button>}
     </section>}
     <section className="panel">
-      <label className="check"><input type="checkbox" checked={history} onChange={event => setHistory(event.target.checked)} /> Exibir revisões anteriores</label>
+      <div className="heading compact procedure-filters">
+        <label className="search"><span className="sr-only">Buscar procedimentos</span>
+          <input type="search" placeholder="Buscar por título, modelo ou etapa" value={search} onChange={event => setSearch(event.target.value)} />
+        </label>
+        <label className="check"><input type="checkbox" checked={history} onChange={event => setHistory(event.target.checked)} /> Exibir revisões anteriores</label>
+      </div>
       <div className="list">
         {procedures.map(procedure => <button className="list-row" key={procedure.id} onClick={() => { setSelected(procedure); setEditor(null) }}>
           <span><strong>{procedure.title}</strong><small>{procedure.model} · {stepName(procedure.step)}</small></span>
           <span className="badge">Rev. {procedure.revision}</span>
         </button>)}
-        {!procedures.length && <p className="muted">Nenhum procedimento publicado.</p>}
+        {!procedures.length && <p className="muted" role="status">{term ? 'Nenhum procedimento corresponde à busca.' : 'Nenhum procedimento publicado.'}</p>}
       </div>
     </section>
   </>
@@ -109,10 +120,14 @@ function ProcedureEditor({ origin, procedures, onCancel, onSave }: {
   const [model, setModel] = useState(origin?.model || '')
   const [step, setStep] = useState(origin?.step || 1)
   const [image, setImage] = useState<string | null>(null)
-  const current = procedures.find(procedure => procedure.model === model.trim().toUpperCase() && procedure.step === step)
+  const [publicationBase] = useState(procedures)
+  const current = publicationBase.find(procedure => procedure.model === model.trim().toUpperCase() && procedure.step === step)
+  const live = procedures.find(procedure => procedure.model === model.trim().toUpperCase() && procedure.step === step)
+  const changed = live?.id !== current?.id
   return <section className="panel form-panel">
     <div className="heading compact"><h2>Publicar revisão {(current?.revision || 0) + 1}</h2><button className="text-button" onClick={onCancel}>Cancelar</button></div>
-    <SaveForm label="Publicar revisão" onSave={async values => {
+    {changed && <p className="error" role="alert">Uma revisão foi publicada enquanto você editava. Guarde seu texto e reabra o editor a partir da revisão atual.</p>}
+    <SaveForm label="Publicar revisão" disabled={changed} onSave={async values => {
       const checklist = String(values.get('checklist')).split(/\r?\n/).map(line => line.trim()).filter(Boolean)
       if (!checklist.length || checklist.length > 30) throw new Error('Informe de 1 a 30 itens de checklist.')
       await onSave({ model, step, previous_revision: current?.revision || 0, title: values.get('title'),
@@ -124,7 +139,8 @@ function ProcedureEditor({ origin, procedures, onCancel, onSave }: {
         {steps.slice(0, 5).map((label, index) => <option key={label} value={index + 1}>{label}</option>)}
       </select></div>
       <label>Título<input name="title" required maxLength={160} defaultValue={origin?.title} /></label>
-      <label>Instruções<textarea name="instructions" rows={6} required maxLength={12000} defaultValue={origin?.instructions} /></label>
+      <label>Instruções<textarea name="instructions" rows={6} required maxLength={12000} defaultValue={origin?.instructions} aria-describedby="procedure-reference-format" /></label>
+      <small id="procedure-reference-format">Para incluir um desenho ou vídeo, use uma linha no formato [Nome da referência](https://endereço).</small>
       <label>Itens do checklist (um por linha)<textarea name="checklist" rows={4} required maxLength={7200} defaultValue={origin?.checklist.join('\n')} /></label>
       <PhotoInput label="Imagem de referência (opcional)" onChange={setImage} />
       {origin?.has_image && !image && <label className="check"><input type="checkbox" name="reuse_image" defaultChecked /> Manter imagem da revisão de origem</label>}
@@ -136,9 +152,22 @@ function ProcedureEditor({ origin, procedures, onCancel, onSave }: {
 export function ProcedureContent({ procedure }: { procedure: Procedure }) {
   return <>
     <p className="muted">{procedure.model} · {stepName(procedure.step)} · Rev. {procedure.revision} · Publicada por {procedure.published_by} em {date(procedure.published_at)}</p>
-    <p className="instructions">{procedure.instructions}</p>
+    <p className="instructions">{procedure.instructions.split(/\r?\n/).map((line, index) => {
+      const link = readProcedureLink(line)
+      return <Fragment key={index}>{index > 0 && '\n'}{link
+        ? <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+        : line}</Fragment>
+    })}</p>
     {procedure.has_image && <ImageViewer action="procedure_image" payload={{ id: procedure.id }} label="Ver imagem de referência" />}
   </>
+}
+
+export function ProcedureChecklist({ procedure }: { procedure: Procedure }) {
+  return <div className="procedure-checklist">
+    <h3>Checklist da revisão</h3>
+    <ul>{procedure.checklist.map(item => <li key={item}>{item}</li>)}</ul>
+    {procedure.needs_photo && <p>Foto obrigatória ao concluir a etapa.</p>}
+  </div>
 }
 
 export function Deviations({ board, onOrder }: { board: Board; onOrder: (id: string) => void }) {

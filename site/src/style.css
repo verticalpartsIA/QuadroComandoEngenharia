@@ -92,6 +92,9 @@ textarea { resize: vertical; }
 .list-row:hover { background: #f4f7f2; }
 .list-row small { display: block; }
 .list-row .badge { flex-shrink: 0; }
+.heading.procedure-filters { justify-content: flex-start; flex-wrap: wrap; }
+.procedure-checklist { margin: 12px 0; }
+.procedure-checklist ul { margin: 4px 0; }
 .instructions { white-space: pre-wrap; margin: 8px 0 13px; max-width: 82ch; }
 .image-viewer { margin: 9px 0; }
 .evidence { display: block; max-width: min(100%, 900px); height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; }

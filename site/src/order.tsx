@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ProcedureContent } from './board'
+import { ProcedureChecklist, ProcedureContent } from './board'
 import { ImageViewer, OrderQr, PhotoInput, SaveForm } from './components'
 import { date, stepName, steps, type Board, type Detail, type Issue, type Mutate } from './data'
 
@@ -59,7 +59,7 @@ export function OrderDetail({ board, detail, mutate, onBack }: { board: Board; d
         {execution ? <ExecutionForm key={execution.procedure_id} checklist={procedure.checklist} needsPhoto={procedure.needs_photo}
           onSave={(checked, image) => mutate('complete', { ...orderPayload, checked, image })} />
           : <SaveForm label="Iniciar etapa" onSave={() => mutate('begin', { ...orderPayload, procedure_id: procedure.id })}>
-            <h3>Checklist desta etapa</h3><ul>{procedure.checklist.map(item => <li key={item}>{item}</li>)}</ul>
+            <ProcedureChecklist procedure={procedure} />
           </SaveForm>}
       </div>}
     </section>}
