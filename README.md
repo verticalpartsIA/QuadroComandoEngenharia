@@ -2,6 +2,10 @@
 
 A Bancada Digital acompanha a fabricação de quadros de comando em [automacao.vpsistema.com](https://automacao.vpsistema.com). Reúne ordens, procedimentos por modelo, checklists de execução, evidências e tratamento de desvios.
 
+## Demonstração sem login
+
+A Bancada abre o Kanban de demonstração para quem acessar sem sessão. Use `DEMO-001` para simular a furação, `DEMO-002` para consultar uma ordem em montagem e `DEMO-003` para simular a inspeção final com foto e um desvio em aberto. A demonstração permite cadastrar ordens e procedimentos, publicar revisões e acompanhar o fluxo até a liberação. Os exemplos e as alterações ficam no armazenamento do navegador e não são enviados ao Supabase. Use somente dados e fotos fictícios. A opção **Reiniciar demonstração** restaura os exemplos iniciais.
+
 ## Fluxo de trabalho
 
 1. A Engenharia publica o procedimento aprovado de furação para um modelo e cadastra a ordem de produção. A ordem pode receber seu número de série durante a fabricação.
@@ -33,7 +37,7 @@ Os testes executam o SQL em PostgreSQL local via PGlite. Exercitam permissões, 
 
 ## Banco e acessos
 
-A instalação aplica uma vez `site/supabase/bancada.sql` no Supabase. Ela cria o esquema privado `vp_bancada` e a função pública autenticada `vp_bancada_request`. A função confere a associação ativa e o perfil antes de acessar as tabelas. Os registros da instalação anterior ficam no esquema legado para possibilitar retorno. A Bancada abre direto no domínio e usa uma sessão válida do Supabase Auth quando disponível. A entrada via SSO do portal `vpsistema.com` será integrada posteriormente. Enquanto a sessão estiver ausente, a interface exibe o estado de acesso e mantém o endereço da ordem. A futura integração deverá criar uma sessão válida para a Bancada e preservar o parâmetro `ordem` no retorno do portal.
+A instalação aplica uma vez `site/supabase/bancada.sql` no Supabase. Ela cria o esquema privado `vp_bancada` e a função pública autenticada `vp_bancada_request`. A função confere a associação ativa e o perfil antes de acessar as tabelas. Os registros da instalação anterior ficam no esquema legado para possibilitar retorno. A Bancada abre direto no domínio e usa uma sessão válida do Supabase Auth quando disponível. A entrada via SSO do portal `vpsistema.com` será integrada posteriormente. Enquanto a sessão estiver ausente, a interface oferece o ambiente de demonstração. Em links de ordens reais, preserva o endereço e informa que é necessária uma sessão autorizada. A futura integração deverá criar uma sessão válida para a Bancada e preservar o parâmetro `ordem` no retorno do portal.
 
 A Engenharia publica, cadastra ordens, atualiza a série, trata desvios e libera expedição. Operadores consultam procedimentos, iniciam e concluem etapas e reportam desvios. Um administrador provisiona cada acesso no painel do banco. Use o UUID do usuário do Supabase Auth e o nome que deve aparecer no histórico.
 

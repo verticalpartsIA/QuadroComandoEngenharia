@@ -114,8 +114,6 @@ textarea { resize: vertical; }
 .history-item:last-child { border-bottom: 0; }
 .history-item p + p { margin-top: 4px; }
 
-.entry-panel { max-width: 690px; margin-top: clamp(6px, 4vw, 48px); }
-
 @media (max-width: 900px) {
   .workspace { grid-template-columns: 170px minmax(0, 1fr); }
   .side { padding-inline: 11px; }
@@ -134,5 +132,48 @@ textarea { resize: vertical; }
   .heading.compact:has(.search) { flex-wrap: wrap; }
   .stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
   .metric { padding: 9px 11px; }
-  .kanban { grid-template-columns: repeat(6, minmax(178px, 52vw)); }
+}
+
+.demo-status {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 16px;
+  margin: 0 0 22px;
+  border: 1px solid #e6d6af;
+  border-radius: 10px;
+  background: #fcf4e3;
+  color: #63440f;
+  font-size: .9rem;
+}
+.demo-status .text-button { color: #63440f; flex-shrink: 0; }
+.demo-status strong { display: block; }
+.demo-status p { line-height: 1.4; }
+.demo-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: clamp(16px, 3vw, 29px);
+  margin-bottom: 20px;
+  border: 1px solid #cbdacd;
+  border-radius: 14px;
+  background: #e7f1e6;
+}
+.demo-guide h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); }
+.demo-guide p { margin: 5px 0 13px; color: #355849; max-width: 59ch; }
+.guide-links { display: grid; gap: 8px; justify-items: stretch; }
+.guide-links button { text-align: left; }
+.order-link-notice { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin-bottom: 12px; }
+.qr-card small { max-width: 180px; text-align: center; }
+@media (max-width: 670px) {
+  .demo-guide { grid-template-columns: 1fr; gap: 12px; }
+  .guide-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-links button { font-size: .86rem; }
+  .demo-status { flex-wrap: wrap; row-gap: 0; margin-bottom: 15px; }
+  .demo-status .text-button { min-height: 28px; }
+  .kanban { grid-template-columns: 1fr; }
+  .lane { min-height: auto; }
+  .lane h3 { min-height: auto; margin-bottom: 5px; }
 }
