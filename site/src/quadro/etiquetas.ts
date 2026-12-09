@@ -1,0 +1,60 @@
+import { acharRevisao } from './catalogo.ts'
+import type { Catalogo, Etiqueta, ItemCatalogo, ItemPedido, Pedido, PontaFio } from './tipos.ts'
+
+const nomeDoItemNaoAchado = 'Item não encontrado neste pedido.'
+
+function base(item: ItemCatalogo, id: string, editado: ItemPedido['etiquetaEditada'] | undefined, linhas: string[], extra: Partial<Etiqueta> = {}): Etiqueta {
+  const novas = editado?.linhas ?? null
+  return {
+    id, itemId: item.id, familia: item.etiqueta.familia, bloco: item.bloco,
+    linhas: novas ?? linhas,
+    pendente: item.etiqueta.familia === 'componente' && item.codigoPeca === null,
+    excede: false, // calculado na geração do ZPL (zpl.ts), que conhece o tamanho real da etiqueta
+    editada: novas !== null,
+    ...extra
+  }
+}
+
+const bandeira = (ponta: PontaFio): string[] => [ponta.borne, ponta.componente, ponta.borne]
+
+export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] {
+  const revisao = acharRevisao(catalogo, pedido.variante, pedido.revisao)
+  const todas: Etiqueta[] = []
+  for (const item of revisao.itens) {
+    const editado = pedido.itens.find(i => i.itemId === item.id)?.etiquetaEditada
+    if (editado?.removida) continue
+    const modelo = item.etiqueta
+    if (modelo.familia === 'componente') {
+      for (let n = 1; n <= item.quantidade; n++) todas.push(base(item, `${item.id}#${n}`, editado, modelo.linhas))
+    } else if (modelo.familia === 'fio') {
+      todas.push(base(item, `${item.id}#A`, editado, bandeira(modelo.pontaA), { pontaA: modelo.pontaA, pontaB: modelo.pontaB }))
+      todas.push(base(item, `${item.id}#B`, editado, bandeira(modelo.pontaB), { pontaA: modelo.pontaB, pontaB: modelo.pontaA }))
+    } else {
+      const { numero, cliente, destino, variante } = pedido
+      todas.push(base(item, `${item.id}#1`, editado, [numero, cliente, destino, `${variante.tensao} V · ${variante.potenciaKw} kW`]))
+    }
+  }
+  return todas
+}
+
+export function selecionar(todas: Etiqueta[], filtro: { blocos?: string[]; ids?: string[] }): Etiqueta[] {
+  const { blocos, ids } = filtro
+  return todas.filter(e => (!blocos || blocos.includes(e.bloco)) && (!ids || ids.includes(e.id)))
+}
+
+export function blocosDe(todas: Etiqueta[]): { bloco: string; total: number }[] {
+  const contagem = new Map<string, number>()
+  for (const e of todas) contagem.set(e.bloco, (contagem.get(e.bloco) ?? 0) + 1)
+  return [...contagem].map(([bloco, total]) => ({ bloco, total }))
+}
+
+function alterar(pedido: Pedido, itemId: string, mudanca: (atual: ItemPedido['etiquetaEditada']) => ItemPedido['etiquetaEditada']): Pedido {
+  if (!pedido.itens.some(i => i.itemId === itemId)) throw new Error(nomeDoItemNaoAchado)
+  return { ...pedido, itens: pedido.itens.map(i => (i.itemId === itemId ? { ...i, etiquetaEditada: mudanca(i.etiquetaEditada) } : i)) }
+}
+
+export const editarEtiqueta = (pedido: Pedido, itemId: string, linhas: string[]): Pedido =>
+  alterar(pedido, itemId, atual => ({ ...atual, linhas }))
+
+export const removerEtiqueta = (pedido: Pedido, itemId: string): Pedido =>
+  alterar(pedido, itemId, atual => ({ ...atual, removida: true }))
