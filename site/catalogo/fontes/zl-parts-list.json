@@ -705,19 +705,19 @@
     {
       "tag": "DQFB1",
       "local": "Control cabinat",
-      "significado": "DQFB1 (aparece na foto do painel N2, não consta no diagrama ZL)",
+      "significado": "Módulo DR (diferencial residual) ao lado do QFB1",
       "posicao": ""
     },
     {
       "tag": "DQFB2",
       "local": "Control cabinat",
-      "significado": "DQFB2 (aparece na foto do painel N2, não consta no diagrama ZL)",
+      "significado": "Módulo DR (diferencial residual) ao lado do QFB2",
       "posicao": ""
     },
     {
       "tag": "DQFB3",
       "local": "Control cabinat",
-      "significado": "DQFB3 (aparece na foto do painel N2, não consta no diagrama ZL)",
+      "significado": "Módulo DR (diferencial residual) ao lado do QFB3",
       "posicao": ""
     }
   ],

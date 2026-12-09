@@ -1,1 +1,18 @@
-{}
+{
+  "NICE-L-C-40XX": "VPB-196",
+  "MCTC-KCB-B4A": "VPB-156",
+  "MCTC-PCB-D1": "VPB-157",
+  "MCTC-ERB-A": "VPB-381",
+  "SW": "VPMP-847",
+  "BY": "VPMP-850",
+  "FX": "VPMP-849",
+  "QF": "VPMP-865",
+  "TRF": "VPMP-898",
+  "CZ": "VPMP-852",
+  "QFB1": "VPMP-333",
+  "QFB2": "VPMP-333",
+  "QFB3": "VPMP-333",
+  "DQFB1": "VPMP-761",
+  "DQFB2": "VPMP-761",
+  "DQFB3": "VPMP-761"
+}

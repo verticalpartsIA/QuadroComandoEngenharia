@@ -1,11 +1,11 @@
-# Relatório de conferência do catálogo mrl-220v-7.5kw r2
+# Relatório de conferência do catálogo mrl-220v-7.5kw r3
 
 Gerado por `npm run catalogo`. A Engenharia confere item a item antes de o catálogo valer.
 
 ## Resumo
-- Itens no catálogo: 287
-- Itens sem código de peça: 202
-- Pendências: 101
+- Itens no catálogo: 275
+- Itens sem código de peça: 186
+- Pendências: 73
 
 ## Como resolver
 Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o código tem de existir na lista de materiais) e rode `npm run catalogo` de novo.
@@ -17,35 +17,18 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - tipo em branco: VPMP-242
 - código sem mapa: CTRL
 - endereço sem mapa: CTRL
-- código sem mapa: CZ
 - código sem mapa: DRT-A
 - endereço sem mapa: DRT-A
-- código sem mapa: FX
 - código sem mapa: LIHS1
 - endereço sem mapa: LIHS1
-- código sem mapa: MCTC-ERB-A
-- código sem mapa: MCTC-KCB-B4A
 - código sem mapa: MCTC-KCB-B4A-F1
 - código sem mapa: MCTC-KCB-B4A-F2
 - código sem mapa: MCTC-KCB-B4A-F3
 - código sem mapa: MCTC-KCB-B4A-OVP
-- código sem mapa: MCTC-PCB-D1
 - código sem mapa: MCTC-PG-E
-- código sem mapa: NICE-L-C-40XX
-- código sem mapa: QF
-- código sem mapa: QFB1
-- código sem mapa: QFB2
-- código sem mapa: QFB3
 - código sem mapa: QFB4
 - endereço sem mapa: QFB4
-- código sem mapa: SW
-- código sem mapa: TRF
-- código sem mapa: BY
-- código sem mapa: DQFB1
-- código sem mapa: DQFB2
-- código sem mapa: DQFB3
 - lista de materiais tem 11 bloco(s) NA (VPMP-861) e a botoeira pede 13
-- tag sem mapa: VPMP-852
 - tag sem mapa: VPMP-885
 - tag sem mapa: VPMP-504
 - tag sem mapa: VPMP-851
@@ -71,20 +54,12 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - tag sem mapa: VPMP-797
 - tag sem mapa: VPMP-798
 - tag sem mapa: VPMP-799
-- tag sem mapa: VPMP-849
-- tag sem mapa: VPMP-847
 - tag sem mapa: VPMP-897
 - tag sem mapa: VPMP-891
 - tag sem mapa: VPMP-918
-- tag sem mapa: VPMP-761
-- tag sem mapa: VPMP-850
-- tag sem mapa: VPMP-333
-- tag sem mapa: VPMP-865
 - tag sem mapa: VPMP-305
 - tag sem mapa: VPMP-159
 - tag sem mapa: VPMP-921
-- tag sem mapa: VPB-157
-- tag sem mapa: VPB-156
 - tag sem mapa: VPMP-855
 - tag sem mapa: VPMP-043
 - tag sem mapa: VPMP-302
@@ -95,7 +70,6 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - tag sem mapa: VPMP-889
 - tag sem mapa: VPMP-390
 - tag sem mapa: VPMP-084
-- tag sem mapa: VPMP-898
 - tag sem mapa: VPMP-112
 - tag sem mapa: VPMP-054
 - tag sem mapa: VPMP-886
@@ -103,8 +77,6 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - tag sem mapa: VPMP-884
 - tag sem mapa: VPMP-857
 - tag sem mapa: VPMP-863
-- tag sem mapa: VPB-196
-- tag sem mapa: VPB-381
 - tag sem mapa: VPMP-899
 - tag sem mapa: VPMP-888
 - tag sem mapa: VPMP-393

@@ -264,7 +264,7 @@ function principal() {
   const arquivoDestinos = resolve(saida, 'fontes/botoeira-inspecao-destinos.txt')
   const destinosBotoeira = existsSync(arquivoDestinos) ? lerDestinosBotoeira(readFileSync(arquivoDestinos, 'utf8'), blocosBotoeira) : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, revisao: Number(opcao('revisao', '2')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, revisao: Number(opcao('revisao', '3')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
