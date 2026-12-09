@@ -134,3 +134,8 @@
 .quadros-grade-blocos .quadros-marca { margin: 2px 0; font-size: .85rem; }
 .quadros-titulo-bloco { margin: 14px 0 4px; font-size: .9rem; }
 .quadros-lista-etiquetas { max-height: none; }
+@media (max-width: 760px) {
+  /* No celular o documento rola; o pai com overflow:hidden impedia o sticky de grudar. */
+  .quadros-coluna { overflow: visible; }
+  .quadros-selecao-fixa { max-height: 50vh; overflow-y: auto; }
+}
