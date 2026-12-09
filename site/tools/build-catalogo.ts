@@ -81,9 +81,22 @@ function itemDoFio(f: Fio): ItemCatalogo {
   }
 }
 
-// Blocos dos itens do quadro. Decisão do construtor, a Engenharia confere no relatório.
-const BOTOEIRA_INSPECAO = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
-const blocoDe = (tag: string) => tag.startsWith('MCTC-KCB-B4A') ? 'kcb-b4a' : BOTOEIRA_INSPECAO.has(tag) ? 'botoeira-inspecao' : 'quadro'
+// Blocos dos componentes, na ordem do painel N2 (mesmas letras do mapa de endereços). O que não tem endereço entra pela tag.
+const BLOCOS_COMPONENTES: { bloco: string; letras: string; tags: string[] }[] = [
+  { bloco: 'comp-a-inversor', letras: 'A', tags: [] },
+  { bloco: 'comp-b-placas', letras: "B", tags: ['MCTC-KCB-B4A', 'MCTC-PCB-D1'] },
+  { bloco: 'comp-c-liberacao-freio', letras: 'C', tags: [] },
+  { bloco: 'comp-d-botoeira-inspecao', letras: 'D', tags: ['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'] },
+  { bloco: 'comp-e-h-disjuntores', letras: 'EH', tags: ['QF', 'QFB1', 'QFB2', 'QFB3', 'QFB4', 'DQFB1', 'DQFB2', 'DQFB3', 'BC-1'] },
+  { bloco: 'comp-f-contatores', letras: 'F', tags: ['BY', 'FX', 'SW'] },
+  { bloco: 'comp-g-transformador', letras: 'G', tags: [] },
+  { bloco: 'comp-j-tomada-e-luz', letras: 'J', tags: ['CZ', 'CTRL', 'DRT-A', 'LIHS1'] }
+]
+const blocoDe = (tag: string, endereco?: string) => {
+  const letra = endereco?.match(/^N2-([A-Z])/)?.[1]
+  const achado = BLOCOS_COMPONENTES.find(b => (letra && b.letras.includes(letra)) || b.tags.some(t => tag === t || tag.startsWith(t + '-')))
+  return achado?.bloco ?? 'comp-outros'
+}
 const slug = (texto: string) => texto.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 type Entrada = { variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; revisao: number; agora?: () => string }
@@ -114,7 +127,7 @@ export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fi
     const endereco = enderecos?.[parte.tag]
     if (enderecos && !endereco) pendencias.push(`endereço sem mapa: ${parte.tag}`)
     itens.push({
-      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag), ...(endereco ? { endereco } : {}), local: parte.local,
+      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag, endereco), ...(endereco ? { endereco } : {}), local: parte.local,
       codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao,
       fonte: 'zl', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [parte.tag] }
     })

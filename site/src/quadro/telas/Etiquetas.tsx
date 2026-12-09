@@ -9,6 +9,27 @@ import { MINIMO_QUADRO_MM, etiquetaQuadroZpl, etiquetaZpl, linhasZpl, paginasHtm
 const TAMANHOS = { '150': { larguraMm: 150, alturaMm: 150 }, '100': { larguraMm: 100, alturaMm: 100 } } as const
 type Tamanho = keyof typeof TAMANHOS | 'outro'
 
+const TITULO_BLOCO: Record<string, string> = {
+  quadro: 'Etiqueta do quadro',
+  'comp-a-inversor': 'Componentes · N2-A inversor e PG',
+  'comp-b-placas': 'Componentes · N2-B placas KCB-B4A e PCB-D1',
+  'comp-c-liberacao-freio': 'Componentes · N2-C liberação de freio (ERB)',
+  'comp-d-botoeira-inspecao': 'Componentes · N2-D botoeira de inspeção',
+  'comp-e-h-disjuntores': 'Componentes · N2-E/H disjuntores e chave geral',
+  'comp-f-contatores': 'Componentes · N2-F contatores (BY, FX, SW)',
+  'comp-g-transformador': 'Componentes · N2-G transformador',
+  'comp-j-tomada-e-luz': 'Componentes · N2-J tomada, luz e interfone',
+  'comp-outros': 'Componentes · outros',
+  'fios-1-pe': 'Fios 1 · PE (aterramento)',
+  'fios-2-potencia': 'Fios 2 · potência',
+  'fios-3-220vca': 'Fios 3 · 220 VCA',
+  'fios-4-110vca-freio': 'Fios 4 · 110 VCA e freio',
+  'fios-5-24vcc': 'Fios 5 · 24 VCC',
+  'fios-6-botoeira': 'Fios 6 · botoeira',
+  'fios-7-can-jumpers': 'Fios 7 · CAN e jumpers',
+  'material-sem-tag': 'Material de consumo (sem tag)'
+}
+
 export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const { catalogo, store } = useQuadro()
   const [pedido, setPedido] = useState<Pedido>(() => store.listar().find(p => p.id === aberto.id) ?? aberto)
@@ -88,7 +109,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       {blocos.map(b => {
         const ids = daLinha.filter(e => e.bloco === b.bloco).map(e => e.id)
         const ligadas = ids.filter(id => !desmarcadas.has(id)).length
-        return <label key={b.bloco} className="quadros-marca"><input type="checkbox" checked={ligadas === ids.length} onChange={e => alternar(ids, e.target.checked)} /> {b.bloco} ({ligadas}/{b.total})</label>
+        return <label key={b.bloco} className="quadros-marca"><input type="checkbox" checked={ligadas === ids.length} onChange={e => alternar(ids, e.target.checked)} /> {TITULO_BLOCO[b.bloco] ?? b.bloco} ({ligadas}/{b.total})</label>
       })}
       {quadro && <label className="quadros-marca"><input type="checkbox" checked={comQuadro} onChange={e => setComQuadro(e.target.checked)} /> Etiqueta do quadro (pedido, cliente, destino)</label>}
       <label>Tamanho da etiqueta do quadro
