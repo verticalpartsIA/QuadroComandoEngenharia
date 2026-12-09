@@ -9,12 +9,16 @@ export const VAO = 1 * PONTOS_POR_MM // 12
 export const COLUNAS = 4
 export const LARGURA_LINHA = COLUNAS * LARGURA + (COLUNAS - 1) * VAO // 1236 com o vão de 12 pontos
 export const FONTE_MINIMA = 2 * PONTOS_POR_MM // 24 pontos = 2 mm
+// Componentes saem em etiqueta de 20 × 30 mm (largura × altura), 5 por linha no mesmo rolo de 103 mm; fios continuam em 25 × 15.
+export const LARGURA_COMP = 20 * PONTOS_POR_MM // 240
+export const ALTURA_COMP = 30 * PONTOS_POR_MM // 360
+export const COLUNAS_COMP = 5
+export const VAO_COMP = Math.floor((LARGURA_LINHA - COLUNAS_COMP * LARGURA_COMP) / (COLUNAS_COMP - 1)) // 9 pontos
+const ENTRELINHA = 1.15
+const VAO_ENTRE_TEXTOS = 12
 const MARGEM = 6
 const FAIXA_BORNE = 5 * PONTOS_POR_MM // 60
 const LARGURA_FONTE = 0.8 // largura do caractere / altura (como nas etiquetas atuais da fábrica)
-
-/** Orientação do texto do componente: 'N' lê na horizontal, 'R' gira 90°. Trocar aqui se o teste na Zebra pedir. */
-export const ORIENTACAO_COMPONENTE: 'N' | 'R' = 'N'
 
 const limpar = (texto: string) => texto.replace(/[\^~\\\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim()
 const larguraTexto = (texto: string, altura: number) => texto.length * Math.round(altura * LARGURA_FONTE)
@@ -29,36 +33,69 @@ function ajustar(texto: string, maxima: number, disponivel: number): { altura: n
 
 const fonte = (orientacao: 'N' | 'R', altura: number) => `^A0${orientacao},${altura},${Math.round(altura * LARGURA_FONTE)}`
 
-function componente(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
-  const tag = limpar(e.linhas[0] ?? '')
-  const descricao = limpar(e.linhas.slice(1).join(' '))
-  const util = LARGURA - 2 * MARGEM
-  const a = ajustar(tag, descricao ? 60 : 84, util)
-  let zpl = ''
-  let excede = !a.cabe
-  if (!descricao) {
-    zpl += `^FO${x},${Math.round((ALTURA - a.altura) / 2)}${fonte('N', a.altura)}^FB${LARGURA},1,0,C,0^FD${tag}^FS`
-    return { zpl, excede }
+/** Quebra o texto em linhas de no máximo `disponivel` pontos, cortando só depois de hífen, barra ou espaço; null se uma palavra sozinha não couber. */
+function quebrar(texto: string, altura: number, disponivel: number): string[] | null {
+  const porLinha = Math.floor(disponivel / Math.max(1, Math.round(altura * LARGURA_FONTE)))
+  if (porLinha < 1) return null
+  const linhas: string[] = []
+  let atual = ''
+  for (const pedaco of texto.split(/(?<=[-/ ])/)) {
+    if (pedaco.trimEnd().length > porLinha) return null
+    if ((atual + pedaco).trimEnd().length <= porLinha) atual += pedaco
+    else { linhas.push(atual.trimEnd()); atual = pedaco }
   }
-  const b = ajustar(descricao, 28, util)
-  excede = excede || !b.cabe
-  const total = a.altura + 12 + b.altura
-  const y0 = Math.max(0, Math.round((ALTURA - total) / 2))
-  zpl += `^FO${x},${y0}${fonte('N', a.altura)}^FB${LARGURA},1,0,C,0^FD${tag}^FS`
-  zpl += `^FO${x},${y0 + a.altura + 12}${fonte('N', b.altura)}^FB${LARGURA},1,0,C,0^FD${descricao}^FS`
-  return { zpl, excede }
+  if (atual.trim()) linhas.push(atual.trimEnd())
+  return linhas
 }
 
-function componenteGirado(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
-  const tag = limpar(e.linhas[0] ?? '')
-  const descricao = limpar(e.linhas.slice(1).join(' '))
-  const util = ALTURA - 2 * MARGEM
-  const a = ajustar(tag, 60, util)
-  const b = ajustar(descricao, 28, util)
-  const excede = !a.cabe || (descricao !== '' && !b.cabe)
-  let zpl = `^FO${x + 70},${MARGEM}${fonte('R', a.altura)}^FB${util},1,0,C,0^FD${tag}^FS`
-  if (descricao) zpl += `^FO${x + 70 + a.altura + 12},${MARGEM}${fonte('R', b.altura)}^FB${util},1,0,C,0^FD${descricao}^FS`
-  return { zpl, excede }
+export type LinhasComponente = { tag: string[]; alturaTag: number; descricao: string[]; alturaDescricao: number; excede: boolean }
+
+/** Maior fonte em que a tag (até 4 linhas) e a descrição cabem nos 20 × 30 mm; nunca abaixo de 2 mm. */
+export function dividirComponente(tagBruta: string, descricaoBruta: string): LinhasComponente {
+  const tag = limpar(tagBruta)
+  const descricao = limpar(descricaoBruta)
+  const util = LARGURA_COMP - 2 * MARGEM
+  const alto = ALTURA_COMP - 2 * MARGEM
+  const tamanhosDescricao = descricao ? [28, 26, 24] : [0]
+  const tentar = (htMinimo: number, maxLinhas: number): LinhasComponente | null => {
+    for (let ht = 84; ht >= htMinimo; ht--) {
+      const lt = quebrar(tag, ht, util)
+      if (!lt || lt.length > maxLinhas) continue
+      for (const hd of tamanhosDescricao) {
+        const ld = descricao ? quebrar(descricao, hd, util) : []
+        if (!ld) continue
+        const total = lt.length * ht * ENTRELINHA + (descricao ? VAO_ENTRE_TEXTOS + ld.length * hd * ENTRELINHA : 0)
+        if (total <= alto) return { tag: lt, alturaTag: ht, descricao: ld, alturaDescricao: descricao ? hd : 0, excede: false }
+      }
+    }
+    return null
+  }
+  // Prefere a tag em poucas linhas, desde que a letra fique com pelo menos 3 mm; senão quebra mais e usa a maior letra que couber.
+  for (let linhas = 1; linhas <= 4; linhas++) {
+    const achado = tentar(3 * PONTOS_POR_MM, linhas)
+    if (achado) return achado
+  }
+  const achado = tentar(FONTE_MINIMA, 4)
+  if (achado) return achado
+  return { tag: quebrar(tag, FONTE_MINIMA, util) ?? [tag], alturaTag: FONTE_MINIMA, descricao: descricao ? quebrar(descricao, FONTE_MINIMA, util) ?? [descricao] : [], alturaDescricao: descricao ? FONTE_MINIMA : 0, excede: true }
+}
+
+function componente(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
+  const d = dividirComponente(e.linhas[0] ?? '', e.linhas.slice(1).join(' '))
+  const passo = (h: number) => Math.round(h * ENTRELINHA)
+  const total = d.tag.length * passo(d.alturaTag) + (d.descricao.length ? VAO_ENTRE_TEXTOS + d.descricao.length * passo(d.alturaDescricao) : 0)
+  let y = Math.max(0, Math.round((ALTURA_COMP - total) / 2))
+  let zpl = ''
+  for (const linha of d.tag) {
+    zpl += `^FO${x},${y}${fonte('N', d.alturaTag)}^FB${LARGURA_COMP},1,0,C,0^FD${linha}^FS`
+    y += passo(d.alturaTag)
+  }
+  if (d.descricao.length) y += VAO_ENTRE_TEXTOS
+  for (const linha of d.descricao) {
+    zpl += `^FO${x},${y}${fonte('N', d.alturaDescricao)}^FB${LARGURA_COMP},1,0,C,0^FD${linha}^FS`
+    y += passo(d.alturaDescricao)
+  }
+  return { zpl, excede: d.excede }
 }
 
 /** Borne e componente de uma bandeira; o texto editado (linhas) vale mais que a ponta original. */
@@ -81,33 +118,48 @@ function bandeira(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
   return { zpl, excede: !b.cabe || !c.cabe }
 }
 
-/** Conteúdo de uma etiqueta de 25 × 15 mm deslocada `x` pontos. A do quadro usa `etiquetaQuadroZpl`. */
+/** Conteúdo de uma etiqueta deslocada `x` pontos: componente em 20 × 30 mm, fio em 25 × 15 mm. A do quadro usa `etiquetaQuadroZpl`. */
 export function etiquetaZpl(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
-  if (e.familia === 'quadro') throw new Error('A etiqueta do quadro não cabe em 25 × 15 mm: use etiquetaQuadroZpl.')
+  if (e.familia === 'quadro') throw new Error('A etiqueta do quadro tem tamanho próprio: use etiquetaQuadroZpl.')
   if (e.familia === 'fio') return bandeira(e, x)
-  return ORIENTACAO_COMPONENTE === 'R' ? componenteGirado(e, x) : componente(e, x)
+  return componente(e, x)
 }
 
-export function linhaZpl(quatro: (Etiqueta | null)[]): string {
+/** Uma linha do rolo: 5 componentes de 20 × 30 mm ou 4 fios de 25 × 15 mm (decide pela primeira etiqueta). */
+export function linhaZpl(grupo: (Etiqueta | null)[]): string {
+  const comp = grupo.find(e => e)?.familia === 'componente'
+  const colunas = comp ? COLUNAS_COMP : COLUNAS
+  const passo = comp ? LARGURA_COMP + VAO_COMP : LARGURA + VAO
   let corpo = ''
-  quatro.slice(0, COLUNAS).forEach((e, coluna) => {
-    if (e) corpo += etiquetaZpl(e, coluna * (LARGURA + VAO)).zpl
+  grupo.slice(0, colunas).forEach((e, coluna) => {
+    if (e) corpo += etiquetaZpl(e, coluna * passo).zpl
   })
-  return `^XA^MTT^CI28^PW${LARGURA_LINHA}^LL${ALTURA}^LH0,0${corpo}^PQ1,0,1,Y^XZ`
+  return `^XA^MTT^CI28^PW${LARGURA_LINHA}^LL${comp ? ALTURA_COMP : ALTURA}^LH0,0${corpo}^PQ1,0,1,Y^XZ`
 }
 
 const dasLinhas = (todas: Etiqueta[]) => todas.filter(e => e.familia !== 'quadro')
+const ehComponente = (e: Etiqueta) => e.familia === 'componente'
 
-function agrupar(todas: Etiqueta[]): Etiqueta[][] {
-  const lista = dasLinhas(todas)
+function emGrupos(lista: Etiqueta[], colunas: number): Etiqueta[][] {
   const grupos: Etiqueta[][] = []
-  for (let i = 0; i < lista.length; i += COLUNAS) grupos.push(lista.slice(i, i + COLUNAS))
+  for (let i = 0; i < lista.length; i += colunas) grupos.push(lista.slice(i, i + colunas))
   return grupos
 }
 
-export function linhasZpl(todas: Etiqueta[]): string {
-  return agrupar(todas).map(grupo => linhaZpl([...grupo, ...Array(COLUNAS - grupo.length).fill(null)])).join('\n')
+/** Componentes e fios usam rolos diferentes: cada família tem o seu trabalho de impressão. */
+function agrupar(todas: Etiqueta[]): { comp: Etiqueta[][]; fios: Etiqueta[][] } {
+  const lista = dasLinhas(todas)
+  return { comp: emGrupos(lista.filter(ehComponente), COLUNAS_COMP), fios: emGrupos(lista.filter(e => !ehComponente(e)), COLUNAS) }
 }
+
+const zplDosGrupos = (grupos: Etiqueta[][], colunas: number) =>
+  grupos.map(grupo => linhaZpl([...grupo, ...Array(colunas - grupo.length).fill(null)])).join('\n')
+
+/** ZPL dos componentes, 5 por linha em rolo de 20 × 30 mm. */
+export const componentesZpl = (todas: Etiqueta[]) => zplDosGrupos(agrupar(todas).comp, COLUNAS_COMP)
+/** ZPL dos fios, 4 por linha em rolo de 25 × 15 mm. */
+export const fiosZpl = (todas: Etiqueta[]) => zplDosGrupos(agrupar(todas).fios, COLUNAS)
+export const linhasZpl = (todas: Etiqueta[]) => [componentesZpl(todas), fiosZpl(todas)].filter(Boolean).join('\n')
 
 export const MINIMO_QUADRO_MM = 40
 
@@ -154,12 +206,10 @@ function celula(e: Etiqueta): string {
     const c = ajustar(limpar(nome), 48, LARGURA - 2 * FAIXA_BORNE - 2 * MARGEM)
     return `<div class="et f"><span class="borne ${classeFonte(b.altura)}">${esc(borne)}</span><span class="meio ${classeFonte(c.altura)}">${esc(nome)}</span><span class="borne d ${classeFonte(b.altura)}">${esc(borne)}</span></div>`
   }
-  const [tag = '', ...resto] = e.linhas
-  const descricao = resto.join(' ')
-  const util = LARGURA - 2 * MARGEM
-  const a = ajustar(limpar(tag), descricao ? 60 : 84, util)
-  const d = ajustar(limpar(descricao), 28, util)
-  return `<div class="et c"><b class="${classeFonte(a.altura)}">${esc(tag)}</b>${descricao ? `<small class="${classeFonte(d.altura)}">${esc(descricao)}</small>` : ''}</div>`
+  const d = dividirComponente(e.linhas[0] ?? '', e.linhas.slice(1).join(' '))
+  const tag = d.tag.map(l => `<b class="${classeFonte(d.alturaTag)}">${esc(l)}</b>`).join('')
+  const descricao = d.descricao.map(l => `<small class="${classeFonte(d.alturaDescricao)}">${esc(l)}</small>`).join('')
+  return `<div class="et c">${tag}${descricao}</div>`
 }
 
 const tamanhosFonte = Array.from({ length: 26 }, (_, i) => 20 + i * 2)
@@ -167,7 +217,11 @@ export const CSS_ETIQUETAS = `@page { size: 103mm 15mm }
 body { margin: 0; font-family: Arial, sans-serif; }
 .pagina { width: 103mm; height: 15mm; display: flex; gap: 1mm; page-break-after: always; overflow: hidden; }
 .et { width: 25mm; height: 15mm; box-sizing: border-box; display: grid; place-items: center; text-align: center; overflow: hidden; font-weight: 700; }
-.c b, .c small { display: block; line-height: 1.05; white-space: nowrap; }
+@page comp { size: 103mm 30mm }
+.pagina.comp { height: 30mm; gap: .75mm; page: comp; }
+.et.c { width: 20mm; height: 30mm; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.c b, .c small { display: block; line-height: 1.15; white-space: nowrap; }
+.c small { margin-top: .5mm; }
 .f { grid-template-columns: 5mm minmax(0, 1fr) 5mm; }
 .borne { writing-mode: vertical-rl; transform: rotate(180deg); }
 .borne.d { transform: none; }
@@ -175,9 +229,11 @@ body { margin: 0; font-family: Arial, sans-serif; }
 ${tamanhosFonte.map(n => `.fs${n} { font-size: ${n / 10}mm; }`).join('\n')}
 `
 
-/** Plano B: página do navegador, uma por linha de 4 etiquetas de 25 × 15 mm (103 mm de largura). */
+/** Plano B: página do navegador. Componentes em linhas de 5 etiquetas de 20 × 30 mm; fios em linhas de 4 de 25 × 15 mm (103 mm de largura nos dois). */
 export function paginasHtml(todas: Etiqueta[]): string {
-  const paginas = agrupar(todas).map(grupo => `<section class="pagina">${grupo.map(celula).join('')}</section>`).join('\n')
+  const { comp, fios } = agrupar(todas)
+  const pagina = (classe: string) => (grupo: Etiqueta[]) => `<section class="${classe}">${grupo.map(celula).join('')}</section>`
+  const paginas = [...comp.map(pagina('pagina comp')), ...fios.map(pagina('pagina'))].join('\n')
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiquetas</title><link rel="stylesheet" href="/etiquetas-impressao.css"></head><body>
 ${paginas}
 </body></html>`
