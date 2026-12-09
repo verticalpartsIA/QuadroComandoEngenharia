@@ -65,3 +65,11 @@
 }
 .quadros-resultado { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0; }
 .quadros-resultado dd { margin: 0; text-align: right; }
+/* Isola a área do estilo global da Bancada */
+.quadros h1 { font-size: 1.6rem; letter-spacing: -.02em; margin-bottom: 12px; }
+.quadros h2 { font-size: 1.1rem; margin-bottom: 10px; }
+.quadros .quadros-marca { display: flex; flex-direction: row; align-items: center; gap: 10px; font-weight: 400; }
+.quadros .quadros-marca input { width: 20px; height: 20px; margin: 0; flex: none; }
+.quadros .quadros-folha-a4 h1 { font-size: 1.3rem; }
+.quadros .quadros-folha-a4 h2 { font-size: 1rem; margin: 16px 0 4px; }
+.quadros .quadros-lateral h2 { font-size: .75rem; letter-spacing: .1em; margin: 0 0 8px; }

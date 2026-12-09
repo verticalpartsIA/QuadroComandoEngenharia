@@ -3,8 +3,9 @@ import { useQuadro } from '../app.tsx'
 import { dadosFolha } from '../folha.ts'
 import type { Pedido } from '../tipos.ts'
 
-export function Folha({ pedido }: { pedido: Pedido }) {
-  const { catalogo } = useQuadro()
+export function Folha({ pedido: aberto }: { pedido: Pedido }) {
+  const { catalogo, store } = useQuadro()
+  const pedido = store.listar().find(p => p.id === aberto.id) ?? aberto // o checklist grava no store; a folha mostra o que foi gravado
   const folha = dadosFolha(pedido, catalogo)
   const [montadoPor, setMontadoPor] = useState('')
   const [conferidoPor, setConferidoPor] = useState('')
