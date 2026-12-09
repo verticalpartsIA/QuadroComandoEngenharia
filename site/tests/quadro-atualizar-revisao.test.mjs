@@ -5,7 +5,7 @@ import { validarCatalogo } from '../src/quadro/catalogo.ts'
 import { atualizarRevisao, criarPedido, marcarItem, revisaoMaisNova } from '../src/quadro/pedido.ts'
 
 const ler = nome => JSON.parse(readFileSync(new URL(`../catalogo/${nome}`, import.meta.url), 'utf8')).revisoes
-const completo = () => validarCatalogo({ revisoes: [...ler('mrl-220v-7.5kw.r1.json'), ...ler('mrl-220v-7.5kw.r2.json'), ...ler('mrl-220v-7.5kw.r3.json')] })
+const completo = () => validarCatalogo({ revisoes: [...ler('mrl-220v-7.5kw.r1.json'), ...ler('mrl-220v-7.5kw.r2.json'), ...ler('mrl-220v-7.5kw.r3.json'), ...ler('mrl-220v-7.5kw.r4.json')] })
 const soR1 = () => validarCatalogo({ revisoes: ler('mrl-220v-7.5kw.r1.json') })
 const variante = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
 const dados = { numero: 'P-1', cliente: 'C', obra: 'O', destino: 'D', variante }
@@ -17,20 +17,20 @@ function pedidoNaR1() {
 }
 
 test('revisaoMaisNova avisa quando o catálogo tem revisão maior e fica quieta quando não tem', () => {
-  assert.equal(revisaoMaisNova(pedidoNaR1(), completo()), 3)
+  assert.equal(revisaoMaisNova(pedidoNaR1(), completo()), 4)
   assert.equal(revisaoMaisNova(pedidoNaR1(), soR1()), null)
   assert.equal(revisaoMaisNova(criarPedido(completo(), dados, []), completo()), null)
 })
 
-test('atualizarRevisao leva para a r3, guarda o que foi feito nos itens que continuam e não mexe no original', () => {
+test('atualizarRevisao leva para a r4, guarda o que foi feito nos itens que continuam e não mexe no original', () => {
   const catalogo = completo()
   let pedido = pedidoNaR1()
   const comum = ler('mrl-220v-7.5kw.r3.json')[0].itens.find(i => i.id === pedido.itens[0].itemId)
-  assert.ok(comum, 'o primeiro item da r1 também existe na r3')
+  assert.ok(comum, 'o primeiro item da r1 também existe na r4')
   pedido = marcarItem(pedido, comum.id, true)
   const copia = structuredClone(pedido)
   const r = atualizarRevisao(pedido, catalogo)
-  assert.equal(r.pedido.revisao, 3)
+  assert.equal(r.pedido.revisao, 4)
   assert.equal(r.pedido.itens.length, 275)
   assert.equal(r.pedido.itens.find(i => i.itemId === comum.id).feito, true)
   assert.equal(r.mantidos + r.entram, 275)
@@ -43,7 +43,7 @@ test('atualizarRevisao leva para a r3, guarda o que foi feito nos itens que cont
 test('atualizarRevisao avisa o que se perde nos itens que saem e recusa pedido já na revisão mais nova', () => {
   const catalogo = completo()
   const pedido = pedidoNaR1()
-  const r3 = new Set(ler('mrl-220v-7.5kw.r3.json')[0].itens.map(i => i.id))
+  const r3 = new Set(ler('mrl-220v-7.5kw.r4.json')[0].itens.map(i => i.id))
   const sai = pedido.itens.find(i => !r3.has(i.itemId))
   assert.ok(sai)
   const r = atualizarRevisao(marcarItem(pedido, sai.itemId, true), catalogo)

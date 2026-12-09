@@ -1,11 +1,11 @@
-# Relatório de conferência do catálogo mrl-220v-7.5kw r3
+# Relatório de conferência do catálogo mrl-220v-7.5kw r4
 
 Gerado por `npm run catalogo`. A Engenharia confere item a item antes de o catálogo valer.
 
 ## Resumo
 - Itens no catálogo: 275
-- Itens sem código de peça: 186
-- Pendências: 73
+- Itens sem código de peça: 182
+- Pendências: 69
 
 ## Como resolver
 Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o código tem de existir na lista de materiais) e rode `npm run catalogo` de novo.
@@ -21,10 +21,6 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - endereço sem mapa: DRT-A
 - código sem mapa: LIHS1
 - endereço sem mapa: LIHS1
-- código sem mapa: MCTC-KCB-B4A-F1
-- código sem mapa: MCTC-KCB-B4A-F2
-- código sem mapa: MCTC-KCB-B4A-F3
-- código sem mapa: MCTC-KCB-B4A-OVP
 - código sem mapa: MCTC-PG-E
 - código sem mapa: QFB4
 - endereço sem mapa: QFB4
