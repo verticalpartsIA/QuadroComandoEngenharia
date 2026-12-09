@@ -5,7 +5,7 @@ import { isDemoOrder } from './demo'
 import { useWorkspaceRequest } from './workspace-api'
 
 export function Brand() {
-  return <div className="brand"><span className="mark" aria-hidden="true">VP</span><div><strong>Bancada Digital</strong><small>VerticalParts</small></div></div>
+  return <div className="brand"><img className="brand-logo" src="/vp-logo-white.png" alt="VerticalParts" /><small>Bancada Digital</small></div>
 }
 
 export function ErrorMessage({ message }: { message: string }) {
