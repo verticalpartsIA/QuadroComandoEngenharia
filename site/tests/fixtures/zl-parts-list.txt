@@ -1,0 +1,71 @@
+          1                          2               3                        4                                       5                              6                               7                          8
+         Mark                Location      Meaning                            Schematic / position  ECL                  Car                         Capsules emergency lighting        /40.3:E
+                             External                                         (1)                   EDP1
+         DBR-B               External      Braking resistor box               /9.7:A                EDP2                 Car                         Light curtain of door 1            /30.1:E                          A
+         DBR-B-DBR           External      Braking resistor                   /9.7:A                FL1
+         DRT-AN              External      Monitoring Room intercom           /36.4:A               FL2                  Car                         Light curtain of door 2            /31.1:E
+         L1                  External      L1                                 /7.2:A                GE
+         L2                  External      L2                                 /7.2:A                LIGHT                Car                         Up Door-area signal                /25.6:E
+         L3                  External      L3                                 /7.3:A                LW
+         N                   External      N                                  /7.3:A                LW1                  Car                         Down Door-area signal              /25.7:E
+         PE                  External      PE                                 /7.2:A                M1
+         CZ                  Power box     Female receptacle                  /7.8:D                M2                   Car                         Green indicator                    /36.8:D
+         LIHS1               Power box     History lighting switch 1          /7.7:D                MCTC-CI-B1
+         QF                  Power box     Main switch                        /7.2:C                MCTC-IC-A            Car                         Car lighting control               /40.3:E
+         QFB3                Power box     RCD for car top                    /7.4:C                MCTC-IC-G
+         QFB4                Power box     RCD for history lighting           /7.7:C                MT1                  Car                         Weighing switch(Digital)           /33.2:E
+         BK1                 Machine room  Brake 1 coil                       /13.4:F               MT2
+         BK1-FB              Machine room  Brake 1 action feedback            /13.3:F               SE2                  Car                         Weighing switch(Analog)            /33.5:E
+         BK2                 Machine room  Brake 2 coil                       /13.6:F               SOS
+         BK2-FB              Machine room  Brake 2 action feedback            /13.6:F               SR1                                                                                                                  B
+         Encoder             Machine room  Encoder                            /9.4:E                SR1A
+         M1                  Machine room  Traction machine                   /9.2:F                SR1B                 Car                         Front door-machine                 /26.2:F;/28.2:E
+         MES-1               Machine room  Motor emg. stop button             /18.2:E               SR2
+         PT1                 Machine room  Motor overheating detection        /9.7:F                SR2A                 Car                         Rear door-machine                  /27.2:E;/29.2:E
+         RRD                 Machine room  Speed limiter remote release coil  /22.3:E               SR2B
+         RTD                 Machine room  Speed limiter remote action coil   /22.2:E               SUP1                 Car                         Capsules intercom                  /36.7:C
+         VDR1                Machine room  Thermistors 1                      /22.2:E               TB1
+         VDR2                Machine room  Thermistors 2                      /22.3:E               TB2                  Car                         IC controller                      /40.1:B
+         AD2SO22M1-SUV1      Car           Front door-machine driver          /28.2:C               TCI
+                                                                                                                         Control cabinat Brake contactor                                /17.3:D
+Version  A00        Fiction  S19333     Description                                                                                   Drawings name                  Parts list : -                      Page       3
+                                                                                                                                                                                                                                                  A
+                 Mark                  Location         Meaning                                 Schematic / position  MBT-PIB-XX-MCTC-PTB-A1  Hoistway                 Pit inspection board           /42.5:D
+                 CIU                   Control cabinat  Emergency electric operation up button  /14.4:B               MBT-PIB-XX-PL1          Hoistway                 Pit Light                      /46.4:E                                     B
+                 CTRL                  Control cabinat  Control cabinet lighting                /8.5:E                MBT-PIB-XX-PUR1         Hoistway                 Pit socket                     /46.4:F
+                 CZ                    Control cabinat  Female receptacle                       /8.8:E                PES1                    Hoistway                 Handle stop button             /42.2:B
+                 DRT-A                 Control cabinat  Cabinet intercom                        /36.2:A               RSW                     Hoistway                 Reset button outside shaft     /42.8:B
+                 FX                    Control cabinat  U.V.W short contactor                   /17.4:D               ULS1                    Hoistway                 Up deceleration 1              /44.2:C
+                 LIHS1                 Control cabinat  History lighting switch 1               /8.7:E                ULS2                    Hoistway                 Up deceleration 2              /44.3:D
+                 MCTC-ERB-A            Control cabinat  Electric brake release device           /23.3:D
+                 MCTC-KCB-B4A          Control cabinat  Control cabinet interface board         /9.6:C                                                                                                                         C
+                 MCTC-KCB-B4A-F1       Control cabinat  Door/light curtain fuse                 /10.2:C
+                 MCTC-KCB-B4A-F2       Control cabinat  Car fan/light curtain fuse              /11.2:C                                                                                                                        D
+                 MCTC-KCB-B4A-F3       Control cabinat  Safety circuit fuse                     /10.6:B
+                 MCTC-KCB-B4A-OVP      Control cabinat  Overvoltage Protection Circuit          /10.2:B                                                                                                                        E
+                 MCTC-PCB-D1           Control cabinat  Brake power board of can                /10.1:D
+                 MCTC-PG-E             Control cabinat  PG card                                 /9.4:C
+                 MES                   Control cabinat  Emergency stop switch                   /14.5:C
+                 NICE-L-C-40XX         Control cabinat  Inverter                                /9.1:B
+                 QF                    Control cabinat  Main switch                             /8.2:C
+                 QFB1                  Control cabinat  Safety circuit breaker                  /10.6:D
+                 QFB2                  Control cabinat  Air breaker for control power           /10.2:A
+                 QFB3                  Control cabinat  RCD for car top                         /8.4:C
+                 QFB4                  Control cabinat  RCD for history lighting                /8.7:C
+                 S1                    Control cabinat  Speed limiter remote action switch      /22.2:C
+                 SW                    Control cabinat  Run contactor                           /17.2:D
+                 TIS                   Control cabinat  Speed limiter remote action switch      /22.2:B
+                 TRF                   Control cabinat  Transformer                             /10.4:D
+                 DLS1                  Hoistway         Down deceleration 1                     /44.4:F
+                 DLS2                  Hoistway         Down deceleration 2                     /44.5:E
+                 EMC                   Hoistway         EMC filter cabinet                      /7.2:D
+                 FLSD                  Hoistway         Down ultimate switch                    /41.6:C
+                 LIH1                  Hoistway         Hoistway light 1                        /46.5:A
+                 LIH2                  Hoistway         Hoistway light 2                        /46.5:B
+                 LIH3                  Hoistway         Hoistway light 3                        /46.5:B
+                 LIHn                  Hoistway         Hoistway light n                        /46.5:C
+                 MBT-PIB-A12-LIHS2     Hoistway         Hoistway lighting switch 2              /46.3:D
+                 MBT-PIB-A-PES2        Hoistway         Pit emergency stop button 1             /41.3:F
+                 MBT-PIB-XX            Hoistway         Pit box                                 /36.5:E
+                 MBT-PIB-XX-DRB-B2-02  Hoistway         Pit intercom                            /36.5:E
+                                                                                                                                                                                                                               F
