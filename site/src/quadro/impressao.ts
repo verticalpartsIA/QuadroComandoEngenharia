@@ -56,6 +56,8 @@ export async function lerDaImpressora(impressora: Impressora, f: Busca = fetch):
 
 /** Pede o status (~HS) e devolve o texto cru da resposta. */
 export async function pedirStatus(impressora: Impressora, f: Busca = fetch, esperaMs = 600): Promise<string> {
+  // O Browser Print guarda respostas de pedidos anteriores: descarta o que sobrou para só ler a resposta deste pedido.
+  await lerDaImpressora(impressora, f).catch(() => '')
   await enviarZpl('~HS', impressora, f)
   await new Promise(resolve => setTimeout(resolve, esperaMs))
   return lerDaImpressora(impressora, f)

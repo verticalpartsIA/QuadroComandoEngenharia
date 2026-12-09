@@ -47,9 +47,9 @@ test('pedirStatus manda ~HS e depois lê a resposta pelo /read', async () => {
   const impressora = { nome: 'ZT230', uid: 'u1' }
   const texto = await pedirStatus(impressora, f, 0)
   assert.equal(texto, OK)
-  assert.equal(chamadas[0][0], '/write')
-  assert.match(chamadas[0][1], /~HS/)
-  assert.equal(chamadas[1][0], '/read')
+  // primeiro descarta respostas antigas (/read), depois pede (/write ~HS) e lê (/read)
+  assert.deepEqual(chamadas.map(c => c[0]), ['/read', '/write', '/read'])
+  assert.match(chamadas[1][1], /~HS/)
   assert.equal(await lerDaImpressora(impressora, f), OK)
 })
 

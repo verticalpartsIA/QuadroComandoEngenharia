@@ -144,7 +144,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       const bruto = await pedirStatus(escolha.destino)
       const lido = lerStatusHS(bruto)
       setStatus(lido
-        ? { linhas: [...explicarStatus(lido), medidaEtiqueta(lido)], bruto }
+        ? { linhas: [...(explicarStatus(lido).length ? explicarStatus(lido) : ['A impressora não acusa problema: sem erro, sem pausa e sem trabalho parado.']), medidaEtiqueta(lido)], bruto }
         : { linhas: ['A impressora não respondeu ao status. Confira o cabo e o Browser Print.'], bruto })
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
