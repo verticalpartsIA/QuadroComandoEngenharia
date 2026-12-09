@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { useQuadro } from '../app.tsx'
 import { avisos, exportarRevisao, promoverRevisao } from '../aprendizado.ts'
 import { acharRevisao } from '../catalogo.ts'
+import { pedidoGravado } from '../store.ts'
 import { marcarItem, observar, progresso } from '../pedido.ts'
 import type { Pedido } from '../tipos.ts'
 
 export function Checklist({ pedido: inicial }: { pedido: Pedido }) {
   const { catalogo, store } = useQuadro()
-  const [pedido, setPedido] = useState(inicial)
+  const [pedido, setPedido] = useState(() => pedidoGravado(store, inicial))
   const [erro, setErro] = useState('')
   const [proposta, setProposta] = useState('')
   const [, atualizar] = useState(0)

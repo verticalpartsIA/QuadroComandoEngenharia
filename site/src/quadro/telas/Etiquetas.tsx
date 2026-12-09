@@ -1,0 +1,148 @@
+import { useMemo, useState } from 'react'
+import { useQuadro } from '../app.tsx'
+import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar } from '../etiquetas.ts'
+import { enviarZpl, imprimirPlanoB, listarImpressoras } from '../impressao.ts'
+import type { Impressora } from '../impressao.ts'
+import type { Etiqueta, Pedido } from '../tipos.ts'
+import { MINIMO_QUADRO_MM, etiquetaQuadroZpl, etiquetaZpl, linhasZpl, paginasHtml } from '../zpl.ts'
+
+const TAMANHOS = { '150': { larguraMm: 150, alturaMm: 150 }, '100': { larguraMm: 100, alturaMm: 100 } } as const
+type Tamanho = keyof typeof TAMANHOS | 'outro'
+
+export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
+  const { catalogo, store } = useQuadro()
+  const [pedido, setPedido] = useState<Pedido>(() => store.listar().find(p => p.id === aberto.id) ?? aberto)
+  const todas = useMemo(() => montarEtiquetas(pedido, catalogo), [pedido, catalogo])
+  const daLinha = useMemo(() => todas.filter(e => e.familia !== 'quadro'), [todas])
+  const [desmarcadas, setDesmarcadas] = useState<Set<string>>(new Set())
+  const [comQuadro, setComQuadro] = useState(true)
+  const [tamanho, setTamanho] = useState<Tamanho>('100')
+  const [outro, setOutro] = useState({ larguraMm: 100, alturaMm: 100 })
+  const [impressoras, setImpressoras] = useState<Impressora[]>([])
+  const [impressora, setImpressora] = useState('')
+  const [erro, setErro] = useState<string | null>(null)
+  const [aviso, setAviso] = useState<string | null>(null)
+  const [editando, setEditando] = useState<{ itemId: string; texto: string; nota: string } | null>(null)
+
+  const marcadas = daLinha.filter(e => !desmarcadas.has(e.id))
+  const medida = tamanho === 'outro' ? outro : TAMANHOS[tamanho]
+  const excedem = marcadas.filter(e => etiquetaZpl(e, 0).excede)
+  const pendentes = marcadas.filter(e => e.pendente)
+  const blocos = blocosDe(daLinha)
+
+  const alternar = (ids: string[], ligar: boolean) => setDesmarcadas(atual => {
+    const novo = new Set(atual)
+    for (const id of ids) ligar ? novo.delete(id) : novo.add(id)
+    return novo
+  })
+  const gravar = (novo: Pedido, itemId: string, nota: string, o: string) => {
+    store.salvar(novo)
+    if (nota.trim()) store.registrar({ id: `obs-${crypto.randomUUID()}`, pedidoId: novo.id, itemId, texto: `${o}: ${nota.trim()}`, em: new Date().toISOString() })
+    setPedido(novo)
+  }
+  const salvarEdicao = () => {
+    if (!editando) return
+    const linhas = editando.texto.split('\n').map(l => l.trim()).filter(Boolean)
+    if (!linhas.length) { setErro('A etiqueta precisa de pelo menos uma linha de texto.'); return }
+    setErro(null)
+    gravar(editarEtiqueta(pedido, editando.itemId, linhas), editando.itemId, editando.nota, 'Etiqueta editada')
+    setEditando(null)
+  }
+  const remover = (e: Etiqueta) => gravar(removerEtiqueta(pedido, e.itemId), e.itemId, 'etiqueta removida da impressão', 'Removida')
+
+  const quadro = todas.find(e => e.familia === 'quadro')
+  const zplQuadro = () => etiquetaQuadroZpl({ numero: pedido.numero, destino: pedido.destino, tensao: pedido.variante.tensao, potenciaKw: pedido.variante.potenciaKw }, medida)
+  const zplCompleto = () => [marcadas.length ? linhasZpl(marcadas) : '', comQuadro && quadro ? zplQuadro() : ''].filter(Boolean).join('\n')
+
+  async function detectar() {
+    setErro(null)
+    try {
+      const lista = await listarImpressoras()
+      setImpressoras(lista)
+      setImpressora(lista[0]?.uid ?? '')
+      if (!lista.length) setErro('O Browser Print respondeu, mas não achou nenhuma impressora. Use o plano B (diálogo do navegador). Sua seleção foi mantida.')
+    } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
+  }
+  async function imprimir() {
+    setErro(null); setAviso(null)
+    const alvo = impressoras.find(i => i.uid === impressora)
+    try {
+      const lista = alvo ? [alvo] : await listarImpressoras()
+      if (!alvo) { setImpressoras(lista); setImpressora(lista[0]?.uid ?? '') }
+      const destino = lista[0]
+      if (!destino) { setErro('Nenhuma impressora encontrada. Use o plano B (diálogo do navegador). Sua seleção foi mantida.'); return }
+      await enviarZpl(zplCompleto(), destino)
+      setAviso(`Enviado para ${destino.nome}.`)
+    } catch (e) { setErro(e instanceof Error ? e.message : String(e)) } // a seleção continua marcada
+  }
+  const planoB = () => {
+    try { imprimirPlanoB(paginasHtml(marcadas)); setErro(null) } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
+  }
+
+  const nada = !marcadas.length && !(comQuadro && quadro)
+  return <div className="quadros-etiquetas">
+    <section className="quadros-cartao">
+      <span className="quadros-eyebrow">Seleção</span><h2>O que imprimir</h2>
+      <label className="quadros-marca"><input type="checkbox" checked={marcadas.length === daLinha.length} onChange={e => alternar(daLinha.map(x => x.id), e.target.checked)} /> Tudo ({daLinha.length})</label>
+      {blocos.map(b => {
+        const ids = daLinha.filter(e => e.bloco === b.bloco).map(e => e.id)
+        const ligadas = ids.filter(id => !desmarcadas.has(id)).length
+        return <label key={b.bloco} className="quadros-marca"><input type="checkbox" checked={ligadas === ids.length} onChange={e => alternar(ids, e.target.checked)} /> {b.bloco} ({ligadas}/{b.total})</label>
+      })}
+      {quadro && <label className="quadros-marca"><input type="checkbox" checked={comQuadro} onChange={e => setComQuadro(e.target.checked)} /> Etiqueta do quadro (pedido, cliente, destino)</label>}
+      <label>Tamanho da etiqueta do quadro
+        <select value={tamanho} onChange={e => setTamanho(e.target.value as Tamanho)}>
+          <option value="100">100 × 100 mm</option><option value="150">150 × 150 mm</option><option value="outro">Personalizado</option>
+        </select></label>
+      {tamanho === 'outro' && <div className="quadros-assinaturas">
+        <label>Largura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.larguraMm} onChange={e => setOutro({ ...outro, larguraMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, larguraMm: Math.max(MINIMO_QUADRO_MM, o.larguraMm) }))} /></label>
+        <label>Altura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.alturaMm} onChange={e => setOutro({ ...outro, alturaMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, alturaMm: Math.max(MINIMO_QUADRO_MM, o.alturaMm) }))} /></label>
+      </div>}
+    </section>
+
+    <section className="quadros-cartao">
+      <span className="quadros-eyebrow">Etiquetas</span><h2>{marcadas.length} de {daLinha.length} marcadas</h2>
+      <ul className="quadros-lista-etiquetas">
+        {daLinha.map(e => {
+          const ex = etiquetaZpl(e, 0).excede
+          return <li key={e.id}>
+            <label><input type="checkbox" checked={!desmarcadas.has(e.id)} onChange={ev => alternar([e.id], ev.target.checked)} />
+              <b>{e.linhas[0]}</b> <span className="muted">{e.linhas.slice(1).join(' · ')}</span></label>
+            {e.pendente && <span className="quadros-selo-pendente">PENDENTE</span>}
+            {ex && <span className="quadros-selo-pendente">EXCEDE</span>}
+            {e.editada && <span className="muted">editada</span>}
+            <button className="quadros-link" onClick={() => setEditando({ itemId: e.itemId, texto: e.linhas.join('\n'), nota: '' })}>Editar</button>
+            <button className="quadros-link" onClick={() => remover(e)}>Remover</button>
+          </li>
+        })}
+      </ul>
+      {editando && <div className="quadros-cartao" role="group" aria-label="Editar etiqueta">
+        <label>Texto (uma linha por linha da etiqueta)<textarea rows={4} value={editando.texto} onChange={e => setEditando({ ...editando, texto: e.target.value })} /></label>
+        <label>Por que mudou? (vira observação para a Engenharia)<input value={editando.nota} onChange={e => setEditando({ ...editando, nota: e.target.value })} /></label>
+        <button className="quadros-primario" onClick={salvarEdicao}>Salvar etiqueta</button>{' '}
+        <button className="quadros-link" onClick={() => setEditando(null)}>Cancelar</button>
+      </div>}
+    </section>
+
+    <section className="quadros-cartao">
+      <span className="quadros-eyebrow">Pré-visualização</span><h2>Como sai no rolo (25 × 15 mm, 4 por linha)</h2>
+      <iframe title="Pré-visualização das etiquetas" className="quadros-previa" srcDoc={paginasHtml(marcadas)} />
+    </section>
+
+    <section className="quadros-cartao quadros-nao-imprimir">
+      <span className="quadros-eyebrow">Impressão</span><h2>Zebra</h2>
+      {pendentes.length > 0 && <p className="quadros-aviso" role="alert">{pendentes.length} etiqueta(s) PENDENTE(S): falta o código da peça. Confira com a Engenharia antes de colar.</p>}
+      {excedem.length > 0 && <p className="quadros-aviso" role="alert">{excedem.length} etiqueta(s) com texto grande demais: mesmo na fonte mínima de 2 mm não cabe em 25 × 15 mm. Edite o texto antes de imprimir.</p>}
+      <div className="quadros-assinaturas">
+        <button className="quadros-secundario" onClick={detectar}>Procurar impressoras</button>
+        <label>Impressora<select value={impressora} onChange={e => setImpressora(e.target.value)}>
+          {impressoras.length === 0 && <option value="">(nenhuma detectada)</option>}
+          {impressoras.map(i => <option key={i.uid} value={i.uid}>{i.nome}</option>)}
+        </select></label>
+        <button className="quadros-primario" disabled={nada} onClick={imprimir}>Imprimir na Zebra</button>
+      </div>
+      {erro && <div className="quadros-aviso" role="alert"><p>{erro}</p><button className="quadros-secundario" onClick={planoB} disabled={!marcadas.length}>Plano B: imprimir pelo navegador</button></div>}
+      {aviso && <p role="status">{aviso}</p>}
+    </section>
+  </div>
+}

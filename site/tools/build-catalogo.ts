@@ -104,6 +104,12 @@ ${lista(orfas)}
 `
 }
 
+export function conferirArquivoDaRevisao(existente: string | null, novo: string, nome: string): void {
+  if (existente !== null && existente !== novo) {
+    throw new Error(`${nome} já existe com outro conteúdo. Pedidos em andamento dependem dele: crie uma nova revisão em vez de reescrevê-lo.`)
+  }
+}
+
 function principal() {
   const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..')
   const opcao = (nome: string, padrao: string) => {

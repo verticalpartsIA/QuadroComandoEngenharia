@@ -8,7 +8,7 @@ Options -Indexes
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "no-referrer"
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self' https://udztutvvmnnvfqklucya.supabase.co; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self' https://udztutvvmnnvfqklucya.supabase.co https://localhost:9101 http://localhost:9100; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
   <FilesMatch "^(index\.html|sw\.js)$">
     Header set Cache-Control "no-store"
   </FilesMatch>

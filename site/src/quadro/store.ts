@@ -83,3 +83,8 @@ export function criarStore(armazem: Armazem | null = armazemPadrao()): QuadroSto
     }
   }
 }
+
+/** O pedido como está gravado agora; `aberto` só serve de reserva. Evita reabrir uma versão velha ao trocar de aba. */
+export function pedidoGravado(store: QuadroStore, aberto: Pedido): Pedido {
+  return store.listar().find(p => p.id === aberto.id) ?? aberto
+}
