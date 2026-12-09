@@ -139,3 +139,5 @@
   .quadros-coluna { overflow: visible; }
   .quadros-selecao-fixa { max-height: 50vh; overflow-y: auto; }
 }
+.quadros-atualizar { display: grid; gap: 8px; margin-bottom: 12px; }
+.quadros-atualizar p { margin: 0; }
