@@ -121,6 +121,7 @@ test('blocos WEG saem em 15 × 25 mm só com o texto no meio, junto dos fios e f
   assert.ok(zpl.includes('^FDMES1^FS') && zpl.includes('^FDNF^FS'))
   assert.ok(!zpl.includes('^GB') && !/\^A0R/.test(zpl), 'sem faixas de borne nem texto girado')
   assert.ok(zpl.includes('^FB288,1,0,C,0'), 'texto centrado na largura útil')
+  assert.ok(zpl.includes('^A0N,24,19^FB288,1,0,C,0^FDNF^FS'), 'NF/NA com letra de 2,0 mm (24 pontos)')
   assert.equal(etiquetaZpl(weg, 0).excede, false)
   const html = paginasHtml([weg])
   assert.ok(html.includes('class="pagina"') && html.includes('class="et t"') && !html.includes('class="pagina comp"'))
