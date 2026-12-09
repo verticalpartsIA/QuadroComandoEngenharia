@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { validarCatalogo } from '../src/quadro/catalogo.ts'
+import { lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
+
+const csv = [
+  'QUADRO DE COMANDO NICE3000 MRL 15KW/380V BST VERTICAL PARTS;;;;;;',
+  'Total de quadros a serem fabricados:;;;1;;;',
+  ' TIPO ; ITEM ;CÓDIGO;DESCRIÇÃO DO ITEM;QTD;QTD TOTAL;',
+  'FIXO;1;VPMP-111;ITEM SÓ DO 15KW;1;1;',
+  'QUADRO DE COMANDO NICE3000 MRL 7,5KW/220V BST VERTICAL PARTS;;;;;;',
+  'Total de quadros a serem fabricados:;;;10;;;',
+  ' TIPO ; ITEM ;CÓDIGO;DESCRIÇÃO DO ITEM;QTD;QTD TOTAL;',
+  'FIXO;17;VPMP-504;BARRAMENTO TERRA 6 POLOS;1;1;',
+  'VARIÁVEL;36;VPMP-884;CABO FLEXÍVEL 750V - 6,0MM - VERDE/AMARELO;1,5;1,5;',
+  'FIXO;10;VPMP-870;DISJUNTOR DE SEGURANÇA;1;1;',
+  ';;VPMP-242;ABRACADEIRA DE NYLON - 160 X 2,5MM (NATURAL);30;30;',
+  ''
+].join('\r\n')
+
+const variante = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
+const partes = [
+  { tag: 'QFB1', local: 'Control cabinat', significado: 'Safety circuit breaker', posicao: '/10.6:D' },
+  { tag: 'PES1', local: 'Hoistway', significado: 'Handle stop button', posicao: '/42.2:B' }
+]
+const materiais = () => lerListaMateriais(csv, '7,5KW/220V')
+
+test('lerListaMateriais lê só a seção da variante pedida e converte quantidade com vírgula', () => {
+  const lista = materiais()
+  assert.equal(lista.length, 4)
+  assert.ok(!lista.some(m => m.codigo === 'VPMP-111'))
+  assert.deepEqual(lista.find(m => m.codigo === 'VPMP-884'),
+    { codigo: 'VPMP-884', descricao: 'CABO FLEXÍVEL 750V - 6,0MM - VERDE/AMARELO', quantidade: 1.5, tipo: 'variavel' })
+  assert.equal(lista.find(m => m.codigo === 'VPMP-504').tipo, 'fixo')
+})
+
+test('linha do CSV sem tipo entra como fixa e fica registrada nas pendências', () => {
+  const { pendencias } = montarRevisao({ variante, materiais: materiais(), partes: [], mapa: {}, revisao: 1 })
+  assert.ok(pendencias.includes('tipo em branco: VPMP-242'))
+})
+
+test('item do CSV sem mapa vira item com a tag igual ao código e uma pendência', () => {
+  const { revisao, pendencias } = montarRevisao({ variante, materiais: materiais(), partes: [], mapa: {}, revisao: 1 })
+  const barramento = revisao.itens.find(i => i.codigoPeca === 'VPMP-504')
+  assert.equal(barramento.tag, 'VPMP-504')
+  assert.equal(barramento.fonte, 'csv')
+  assert.ok(pendencias.includes('tag sem mapa: VPMP-504'))
+})
+
+test('item da Parts list sem mapa fica sem código de peça e só entra o que é do quadro', () => {
+  const { revisao, pendencias } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, revisao: 1 })
+  const disjuntor = revisao.itens.find(i => i.tag === 'QFB1')
+  assert.equal(disjuntor.codigoPeca, null)
+  assert.equal(disjuntor.fonte, 'zl')
+  assert.ok(pendencias.includes('código sem mapa: QFB1'))
+  assert.ok(!revisao.itens.some(i => i.tag === 'PES1'))
+})
+
+test('com o mapa preenchido o item sai completo e o código não é repetido', () => {
+  const { revisao, pendencias } = montarRevisao({ variante, materiais: materiais(), partes, mapa: { QFB1: 'VPMP-870' }, revisao: 1 })
+  const disjuntor = revisao.itens.find(i => i.tag === 'QFB1')
+  assert.equal(disjuntor.codigoPeca, 'VPMP-870')
+  assert.equal(disjuntor.descricao, 'DISJUNTOR DE SEGURANÇA')
+  assert.equal(revisao.itens.filter(i => i.codigoPeca === 'VPMP-870').length, 1)
+  assert.ok(!pendencias.some(p => p.includes('QFB1') || p.includes('VPMP-870')))
+})
+
+test('mapa que aponta para código ausente da lista de materiais vira pendência', () => {
+  const { pendencias } = montarRevisao({ variante, materiais: materiais(), partes, mapa: { QFB1: 'VPMP-999' }, revisao: 1 })
+  assert.ok(pendencias.includes('mapa aponta para código fora da lista de materiais: QFB1 → VPMP-999'))
+})
+
+test('a revisão montada passa em validarCatalogo e traz o item da etiqueta do quadro', () => {
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, revisao: 1 })
+  assert.equal(revisao.chave, 'mrl-220v-7.5kw')
+  assert.equal(revisao.diagrama, 'ZL')
+  assert.ok(revisao.itens.some(i => i.etiqueta.familia === 'quadro'))
+  assert.equal(validarCatalogo({ revisoes: [revisao] }).revisoes.length, 1)
+})
+
+test('material com quantidade zero na lista fica fora do catálogo e vira pendência', () => {
+  const lista = [...materiais(), { codigo: 'VPMP-793', descricao: 'CONECTOR MINIFIT', quantidade: 0, tipo: 'fixo' }]
+  const { revisao, pendencias } = montarRevisao({ variante, materiais: lista, partes: [], mapa: {}, revisao: 1 })
+  assert.ok(!revisao.itens.some(i => i.codigoPeca === 'VPMP-793'))
+  assert.ok(pendencias.includes('quantidade zero na lista de materiais, fora do catálogo: VPMP-793'))
+  assert.equal(validarCatalogo({ revisoes: [revisao] }).revisoes.length, 1)
+})

@@ -1,0 +1,132 @@
+// Monta o catálogo de uma variante a partir da lista de materiais (CSV, códigos VPMP) e da Parts list do esquema ZL.
+// Roda com `npm run catalogo`. O que não se encaixa vira pendência no relatório, nunca é inventado.
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { chaveVariante, validarCatalogo } from '../src/quadro/catalogo.ts'
+import type { ItemCatalogo, Revisao, Variante } from '../src/quadro/tipos.ts'
+import { lerPartsList, linhasSemMarca, marcasSemDescricao } from './parts-list.ts'
+import type { ItemPartsList } from './parts-list.ts'
+
+export type Material = { codigo: string; descricao: string; quantidade: number; tipo: 'fixo' | 'variavel'; tipoEmBranco?: true }
+
+const sem = (texto: string) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim()
+const numero = (texto: string) => Number.parseFloat(texto.trim().replace(',', '.'))
+
+export function lerListaMateriais(csv: string, variante: string): Material[] {
+  const linhas = csv.split(/\r?\n/)
+  const inicio = linhas.findIndex(l => l.startsWith('QUADRO DE COMANDO') && l.includes(variante))
+  if (inicio < 0) throw new Error(`Variante ${variante} não encontrada na lista de materiais.`)
+  const materiais: Material[] = []
+  for (const linha of linhas.slice(inicio + 1)) {
+    if (linha.startsWith('QUADRO DE COMANDO')) break
+    const [tipo = '', , codigo = '', descricao = '', quantidade = ''] = linha.split(';')
+    const t = sem(tipo)
+    if (!codigo.trim() || !['', 'FIXO', 'VARIAVEL'].includes(t)) continue
+    const material: Material = { codigo: codigo.trim(), descricao: descricao.trim(), quantidade: numero(quantidade), tipo: t === 'VARIAVEL' ? 'variavel' : 'fixo' }
+    if (t === '') material.tipoEmBranco = true
+    materiais.push(material)
+  }
+  return materiais
+}
+
+// Blocos dos itens do quadro. Decisão do construtor, a Engenharia confere no relatório.
+const BOTOEIRA_INSPECAO = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
+const blocoDe = (tag: string) => tag.startsWith('MCTC-KCB-B4A') ? 'kcb-b4a' : BOTOEIRA_INSPECAO.has(tag) ? 'botoeira-inspecao' : 'quadro'
+const slug = (texto: string) => texto.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+type Entrada = { variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; revisao: number; agora?: () => string }
+
+export function montarRevisao({ variante, materiais, partes, mapa, revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
+  const pendencias: string[] = []
+  const porCodigo = new Map<string, Material>()
+  for (const m of materiais) {
+    if (!(m.quantidade > 0)) {
+      pendencias.push(`quantidade zero na lista de materiais, fora do catálogo: ${m.codigo}`)
+      continue
+    }
+    const antes = porCodigo.get(m.codigo)
+    porCodigo.set(m.codigo, antes ? { ...antes, quantidade: antes.quantidade + m.quantidade } : m)
+    if (m.tipoEmBranco) pendencias.push(`tipo em branco: ${m.codigo}`)
+  }
+  const reivindicados = new Set<string>()
+  const itens: ItemCatalogo[] = [{
+    id: 'quadro', tag: 'QDC', descricao: 'Etiqueta do quadro (pedido, destino, tensão e potência)', bloco: 'quadro', local: 'Quadro',
+    codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'csv', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'quadro' }
+  }]
+  for (const parte of partes.filter(p => p.local === 'Control cabinat')) {
+    const codigo = mapa[parte.tag]
+    const material = codigo ? porCodigo.get(codigo) : undefined
+    if (!codigo) pendencias.push(`código sem mapa: ${parte.tag}`)
+    else if (!material) pendencias.push(`mapa aponta para código fora da lista de materiais: ${parte.tag} → ${codigo}`)
+    if (material) reivindicados.add(material.codigo)
+    itens.push({
+      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag), local: parte.local,
+      codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao,
+      fonte: 'zl', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [parte.tag] }
+    })
+  }
+  for (const material of porCodigo.values()) {
+    if (reivindicados.has(material.codigo)) continue
+    pendencias.push(`tag sem mapa: ${material.codigo}`)
+    itens.push({
+      id: slug(material.codigo), tag: material.codigo, descricao: material.descricao, bloco: 'quadro', local: 'Quadro',
+      codigoPeca: material.codigo, quantidade: material.quantidade, tipo: material.tipo, folhaEsquema: null,
+      fonte: 'csv', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [material.codigo] }
+    })
+  }
+  return { revisao: { chave: chaveVariante(variante), variante, revisao, diagrama: 'ZL', publicadaEm: agora(), itens }, pendencias }
+}
+
+function relatorio(r: Revisao, pendencias: string[], semMarca: ReturnType<typeof linhasSemMarca>, orfas: string[]): string {
+  const lista = (linhas: string[]) => (linhas.length ? linhas.map(l => `- ${l}`).join('\n') : '- nenhuma')
+  return `# Relatório de conferência do catálogo ${r.chave} r${r.revisao}
+
+Gerado por \`npm run catalogo\`. A Engenharia confere item a item antes de o catálogo valer.
+
+## Resumo
+- Itens no catálogo: ${r.itens.length}
+- Itens sem código de peça: ${r.itens.filter(i => i.codigoPeca === null && i.etiqueta.familia !== 'quadro').length}
+- Pendências: ${pendencias.length}
+
+## Como resolver
+Preencha \`site/catalogo/mapa-tag-codigo.json\` com \`"TAG": "CÓDIGO-VPMP"\` (o código tem de existir na lista de materiais) e rode \`npm run catalogo\` de novo.
+
+## Pendências
+${lista(pendencias)}
+
+## Linhas do esquema ZL sem marca (o PDF não diz a tag)
+${lista(semMarca.map(l => `${l.local} · ${l.significado} · ${l.posicao}`))}
+
+## Marcas do esquema ZL sem descrição na mesma linha
+${lista(orfas)}
+`
+}
+
+function principal() {
+  const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+  const opcao = (nome: string, padrao: string) => {
+    const i = process.argv.indexOf(`--${nome}`)
+    return i >= 0 ? process.argv[i + 1] : padrao
+  }
+  const csv = opcao('csv', 'C:/dev/SitesProjetos/OpenECraft/CSV/Lista de materiais QDC e fiação(ESTRUTURA).csv')
+  const pdf = opcao('pdf', 'C:/dev/SitesProjetos/OpenECraft/fontes_fabricantes/inovance/diagramas-eletricos/inovance_nice3000-b-w-b4a-gbt_diagrama-eletrico-completo_19061867-ZL_A00_51folhas.pdf')
+  const saida = resolve(raiz, 'catalogo')
+  const variante: Variante = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
+  const texto = execFileSync('pdftotext', ['-layout', '-f', '4', '-l', '5', pdf, '-'], { encoding: 'utf8', maxBuffer: 20_000_000 })
+  const arquivoMapa = resolve(saida, 'mapa-tag-codigo.json')
+  const mapa = existsSync(arquivoMapa) ? JSON.parse(readFileSync(arquivoMapa, 'utf8')) as Record<string, string> : {}
+  const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes: lerPartsList(texto), mapa, revisao: 1 })
+  validarCatalogo({ revisoes: [revisao] })
+  mkdirSync(resolve(saida, 'fontes'), { recursive: true })
+  const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
+  escrever(`${revisao.chave}.r${revisao.revisao}.json`, JSON.stringify({ revisoes: [revisao] }, null, 2) + '\n')
+  escrever('fontes/zl-parts-list.json', JSON.stringify({ itens: lerPartsList(texto), linhasSemMarca: linhasSemMarca(texto), marcasSemDescricao: marcasSemDescricao(texto) }, null, 2) + '\n')
+  escrever('relatorio-pendencias.md', relatorio(revisao, pendencias, linhasSemMarca(texto), marcasSemDescricao(texto)))
+  if (!existsSync(arquivoMapa)) escrever('mapa-tag-codigo.json', '{}\n')
+  console.log(`Catálogo ${revisao.chave} r${revisao.revisao}: ${revisao.itens.length} itens, ${pendencias.length} pendências.`)
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) principal()
