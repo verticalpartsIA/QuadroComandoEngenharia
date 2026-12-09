@@ -42,7 +42,7 @@ export function explicarStatus(s: StatusZebra): string[] {
   const m: string[] = []
   if (s.cabecaAberta) m.push('A tampa (cabeça de impressão) está aberta. Feche até travar.')
   if (s.semRibbon) m.push('Sem ribbon: acabou, está solto ou mal enrolado. Confira o rolo do ribbon e o lado da tinta, depois aperte PAUSE.')
-  if (s.semEtiqueta) m.push('Sem etiqueta: acabou o rolo ou o sensor não acha o espaço entre as etiquetas. Confira o rolo e rode a calibração (PAUSE + CANCEL por 2 segundos).')
+  if (s.semEtiqueta) m.push('Sem etiqueta: acabou o rolo ou o sensor não acha o espaço entre as etiquetas. Confira o rolo e rode a calibração (PAUSE + CANCEL por 2 segundos). Com etiquetas lado a lado, o sensor móvel precisa ficar sobre o espaço entre elas, e não sobre uma coluna vazia.')
   if (s.subtemperatura) m.push('Cabeça fria demais. Espere a impressora aquecer.')
   if (s.sobretemperatura) m.push('Cabeça quente demais. Deixe esfriar.')
   if (s.bufferCheio) m.push('O buffer da impressora está cheio. Espere imprimir ou aperte CANCEL para descartar.')
@@ -51,4 +51,10 @@ export function explicarStatus(s: StatusZebra): string[] {
   if (s.formatosNoBuffer > 0) m.push(`${s.formatosNoBuffer} trabalho(s) esperando no buffer.`)
   if (!s.transferenciaTermica) m.push('Atenção: a impressora está em térmica direta, mas o site manda transferência térmica (ribbon). Use "Preparar impressora para este rolo".')
   return m
+}
+
+/** Comprimento da etiqueta que a impressora mediu na calibração (12 pontos por mm). */
+export function medidaEtiqueta(s: StatusZebra): string {
+  const mm = (s.comprimentoEtiquetaPontos / 12).toFixed(1).replace('.', ',')
+  return `A impressora mede a etiqueta com ${mm} mm de comprimento (${s.comprimentoEtiquetaPontos} pontos).`
 }

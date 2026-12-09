@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { explicarStatus, lerStatusHS } from '../src/quadro/status-zebra.ts'
+import { explicarStatus, lerStatusHS, medidaEtiqueta } from '../src/quadro/status-zebra.ts'
 import { lerDaImpressora, pedirStatus } from '../src/quadro/impressao.ts'
 
 const STX = String.fromCharCode(2), ETX = String.fromCharCode(3)
@@ -51,4 +51,13 @@ test('pedirStatus manda ~HS e depois lê a resposta pelo /read', async () => {
   assert.match(chamadas[0][1], /~HS/)
   assert.equal(chamadas[1][0], '/read')
   assert.equal(await lerDaImpressora(impressora, f), OK)
+})
+
+test('status real de uma ZT230 sem etiqueta: aponta etiqueta, pausa, 38 trabalhos e não acusa ribbon', () => {
+  const s = lerStatusHS(hs('030,1,1,0178,038,0,0,0,000,0,0,0', '001,0,0,0,1,2,6,0,00000001,1,000'))
+  assert.equal(s.semEtiqueta, true); assert.equal(s.pausada, true); assert.equal(s.semRibbon, false); assert.equal(s.cabecaAberta, false)
+  assert.equal(s.formatosNoBuffer, 38)
+  const frases = explicarStatus(s).join(' | ')
+  assert.match(frases, /Sem etiqueta/); assert.match(frases, /38 trabalho/); assert.doesNotMatch(frases, /Sem ribbon/)
+  assert.equal(medidaEtiqueta(s), 'A impressora mede a etiqueta com 14,8 mm de comprimento (178 pontos).')
 })
