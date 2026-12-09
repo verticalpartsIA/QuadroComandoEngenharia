@@ -30,7 +30,7 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
       for (let n = 1; n <= item.quantidade; n++) todas.push(base(item, `${item.id}#${n}`, editado, modelo.linhas))
     } else if (modelo.familia === 'fio') {
       todas.push(base(item, `${item.id}#A`, editado, bandeira(modelo.pontaA), { pontaA: modelo.pontaA, pontaB: modelo.pontaB }))
-      todas.push(base(item, `${item.id}#B`, editado, bandeira(modelo.pontaB), { pontaA: modelo.pontaB, pontaB: modelo.pontaA }))
+      if (!modelo.umaPonta) todas.push(base(item, `${item.id}#B`, editado, bandeira(modelo.pontaB), { pontaA: modelo.pontaB, pontaB: modelo.pontaA }))
     } else {
       const { numero, cliente, destino, variante } = pedido
       todas.push(base(item, `${item.id}#1`, editado, [numero, cliente, destino, `${variante.tensao} V · ${variante.potenciaKw} kW`]))

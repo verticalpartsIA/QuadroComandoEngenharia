@@ -9,7 +9,7 @@
       },
       "revisao": 1,
       "diagrama": "ZL",
-      "publicadaEm": "2026-12-09T17:00:59.678Z",
+      "publicadaEm": "2026-12-09T17:10:31.156Z",
       "itens": [
         {
           "id": "quadro",
@@ -1346,6 +1346,895 @@
               "borne": "4",
               "componente": "RRB1"
             }
+          }
+        },
+        {
+          "id": "destino-mes1-1",
+          "tag": "MES1:1 → KY4:9",
+          "descricao": "Bandeira de destino do terminal MES1:1: vai para KY4:9",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "9",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "9",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-mes1-2",
+          "tag": "MES1:2 → KY4:12",
+          "descricao": "Bandeira de destino do terminal MES1:2: vai para KY4:12",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "12",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "12",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis1-1",
+          "tag": "CIS1:1 → KY4:1 + CIS3:3",
+          "descricao": "Bandeira de destino do terminal CIS1:1: vai para KY4:1 e CIS3:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: KY4:1 e CIS3:3. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1/3",
+              "componente": "KY/CIS"
+            },
+            "pontaB": {
+              "borne": "1/3",
+              "componente": "KY/CIS"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis1-2",
+          "tag": "CIS1:2 → KY4:4",
+          "descricao": "Bandeira de destino do terminal CIS1:2: vai para KY4:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis2-1",
+          "tag": "CIS2:1 → KY4:11",
+          "descricao": "Bandeira de destino do terminal CIS2:1: vai para KY4:11",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "11",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "11",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis2-2",
+          "tag": "CIS2:2 → KY4:10",
+          "descricao": "Bandeira de destino do terminal CIS2:2: vai para KY4:10",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "10",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "10",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis3-3",
+          "tag": "CIS3:3 → CIS1:1",
+          "descricao": "Bandeira de destino do terminal CIS3:3: vai para CIS1:1",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "CIS1"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "CIS1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis3-4",
+          "tag": "CIS3:4 → CIU1:3",
+          "descricao": "Bandeira de destino do terminal CIS3:4: vai para CIU1:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis4-3",
+          "tag": "CIS4:3 → CIU2:4",
+          "descricao": "Bandeira de destino do terminal CIS4:3: vai para CIU2:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis4-4",
+          "tag": "CIS4:4 → KY4:8",
+          "descricao": "Bandeira de destino do terminal CIS4:4: vai para KY4:8",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "8",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "8",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu1-3",
+          "tag": "CIU1:3 → CIS3:4 + CID1:3",
+          "descricao": "Bandeira de destino do terminal CIU1:3: vai para CIS3:4 e CID1:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: CIS3:4 e CID1:3. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4/3",
+              "componente": "CIS/CID"
+            },
+            "pontaB": {
+              "borne": "4/3",
+              "componente": "CIS/CID"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu1-4",
+          "tag": "CIU1:4 → KY4:3",
+          "descricao": "Bandeira de destino do terminal CIU1:4: vai para KY4:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu2-3",
+          "tag": "CIU2:3 → KY4:7 + CID2:3",
+          "descricao": "Bandeira de destino do terminal CIU2:3: vai para KY4:7 e CID2:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: KY4:7 e CID2:3. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "7/3",
+              "componente": "KY/CID"
+            },
+            "pontaB": {
+              "borne": "7/3",
+              "componente": "KY/CID"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu2-4",
+          "tag": "CIU2:4 → CIS4:3 + CID2:4",
+          "descricao": "Bandeira de destino do terminal CIU2:4: vai para CIS4:3 e CID2:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: CIS4:3 e CID2:4. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3/4",
+              "componente": "CIS/CID"
+            },
+            "pontaB": {
+              "borne": "3/4",
+              "componente": "CIS/CID"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid1-3",
+          "tag": "CID1:3 → CIU1:3",
+          "descricao": "Bandeira de destino do terminal CID1:3: vai para CIU1:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid1-4",
+          "tag": "CID1:4 → KY4:2",
+          "descricao": "Bandeira de destino do terminal CID1:4: vai para KY4:2",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid2-3",
+          "tag": "CID2:3 → CIU2:3",
+          "descricao": "Bandeira de destino do terminal CID2:3: vai para CIU2:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid2-4",
+          "tag": "CID2:4 → CIU2:4",
+          "descricao": "Bandeira de destino do terminal CID2:4: vai para CIU2:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs1-1",
+          "tag": "SZS1:1 → DQFB1:2",
+          "descricao": "Bandeira de destino do terminal SZS1:1: vai para DQFB1:2",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "DQFB1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs1-2",
+          "tag": "SZS1:2 → KY5:7",
+          "descricao": "Bandeira de destino do terminal SZS1:2: vai para KY5:7",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "7",
+              "componente": "KY5"
+            },
+            "pontaB": {
+              "borne": "7",
+              "componente": "KY5"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs2-3",
+          "tag": "SZS2:3 → KY10:9",
+          "descricao": "Bandeira de destino do terminal SZS2:3: vai para KY10:9",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "9",
+              "componente": "KY10"
+            },
+            "pontaB": {
+              "borne": "9",
+              "componente": "KY10"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs2-4",
+          "tag": "SZS2:4 → KY10:10",
+          "descricao": "Bandeira de destino do terminal SZS2:4: vai para KY10:10",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "10",
+              "componente": "KY10"
+            },
+            "pontaB": {
+              "borne": "10",
+              "componente": "KY10"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs3-3",
+          "tag": "SZS3:3 → KY11:5",
+          "descricao": "Bandeira de destino do terminal SZS3:3: vai para KY11:5",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "5",
+              "componente": "KY11"
+            },
+            "pontaB": {
+              "borne": "5",
+              "componente": "KY11"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs3-4",
+          "tag": "SZS3:4 → ERB:MS+",
+          "descricao": "Bandeira de destino do terminal SZS3:4: vai para ERB:MS+",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "MS+",
+              "componente": "ERB"
+            },
+            "pontaB": {
+              "borne": "MS+",
+              "componente": "ERB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs4-3",
+          "tag": "SZS4:3 → KY11:6",
+          "descricao": "Bandeira de destino do terminal SZS4:3: vai para KY11:6",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "6",
+              "componente": "KY11"
+            },
+            "pontaB": {
+              "borne": "6",
+              "componente": "KY11"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs4-4",
+          "tag": "SZS4:4 → ERB:MS-",
+          "descricao": "Bandeira de destino do terminal SZS4:4: vai para ERB:MS-",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "MS-",
+              "componente": "ERB"
+            },
+            "pontaB": {
+              "borne": "MS-",
+              "componente": "ERB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs5-3",
+          "tag": "SZS5:3 → SW:53",
+          "descricao": "Bandeira de destino do terminal SZS5:3: vai para SW:53",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "53",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "53",
+              "componente": "SW"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs5-4",
+          "tag": "SZS5:4 → ERB:ZQ1+",
+          "descricao": "Bandeira de destino do terminal SZS5:4: vai para ERB:ZQ1+",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "ZQ1+",
+              "componente": "ERB"
+            },
+            "pontaB": {
+              "borne": "ZQ1+",
+              "componente": "ERB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-tis1-3",
+          "tag": "TIS1:3 → DQFB2:2",
+          "descricao": "Bandeira de destino do terminal TIS1:3: vai para DQFB2:2",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB2"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "DQFB2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-tis1-4",
+          "tag": "TIS1:4 → RTB1:4",
+          "descricao": "Bandeira de destino do terminal TIS1:4: vai para RTB1:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rtb1-3",
+          "tag": "RTB1:3 → RÉGUA:203",
+          "descricao": "Bandeira de destino do terminal RTB1:3: vai para RÉGUA:203",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "203",
+              "componente": "RÉGUA"
+            },
+            "pontaB": {
+              "borne": "203",
+              "componente": "RÉGUA"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rtb1-4",
+          "tag": "RTB1:4 → TIS1:4 + RRB1:4",
+          "descricao": "Bandeira de destino do terminal RTB1:4: vai para TIS1:4 e RRB1:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: TIS1:4 e RRB1:4. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4/4",
+              "componente": "TIS/RRB"
+            },
+            "pontaB": {
+              "borne": "4/4",
+              "componente": "TIS/RRB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rrb1-3",
+          "tag": "RRB1:3 → RÉGUA:205",
+          "descricao": "Bandeira de destino do terminal RRB1:3: vai para RÉGUA:205",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "205",
+              "componente": "RÉGUA"
+            },
+            "pontaB": {
+              "borne": "205",
+              "componente": "RÉGUA"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rrb1-4",
+          "tag": "RRB1:4 → RTB1:4",
+          "descricao": "Bandeira de destino do terminal RRB1:4: vai para RTB1:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "umaPonta": true
           }
         },
         {

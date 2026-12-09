@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { validarCatalogo } from '../src/quadro/catalogo.ts'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { lerBlocosBotoeira, lerFios, lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
+import { lerBlocosBotoeira, lerDestinosBotoeira, lerFios, lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
 
 const csv = [
   'QUADRO DE COMANDO NICE3000 MRL 15KW/380V BST VERTICAL PARTS;;;;;;',
@@ -155,5 +155,28 @@ test('botoeira de inspeção sai com 17 etiquetas de componente e 34 bandeiras d
   const na = band.find(i => i.tag === 'CIU1:3-4')
   assert.equal(na.etiqueta.pontaA.borne, '3')
   assert.equal(na.etiqueta.pontaB.borne, '4')
+  assert.doesNotThrow(() => validarCatalogo({ revisoes: [revisao] }))
+})
+
+const textoDestinos = readFileSync(new URL('../catalogo/fontes/botoeira-inspecao-destinos.txt', import.meta.url), 'utf8')
+
+test('botoeira de inspeção: um destino para cada um dos 34 terminais, e recusa terminal que não existe', () => {
+  const blocos = lerBlocosBotoeira(textoBlocos)
+  const destinos = lerDestinosBotoeira(textoDestinos, blocos)
+  assert.equal(destinos.length, 34)
+  assert.deepEqual(destinos.find(d => d.terminal === 'SZS1:1').destinos, [{ componente: 'DQFB1', borne: '2' }])
+  assert.equal(destinos.filter(d => d.destinos.length === 2).length, 5)
+  assert.throws(() => lerDestinosBotoeira('MES1:3|KY4:9', blocos), /inválido/)
+  assert.throws(() => lerDestinosBotoeira('MES1:1|KY4:9', blocos), /Faltam/)
+})
+
+test('as bandeiras de destino saem uma por terminal (34), sem a segunda ponta', () => {
+  const blocosBotoeira = lerBlocosBotoeira(textoBlocos)
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, blocosBotoeira, destinosBotoeira: lerDestinosBotoeira(textoDestinos, blocosBotoeira), revisao: 1 })
+  const destino = revisao.itens.filter(i => i.bloco === 'destinos-botoeira-inspecao')
+  assert.equal(destino.length, 34)
+  assert.ok(destino.every(i => i.etiqueta.umaPonta === true))
+  assert.deepEqual(destino.find(i => i.id === 'destino-szs1-1').etiqueta.pontaA, { borne: '2', componente: 'DQFB1' })
+  assert.ok(destino.find(i => i.id === 'destino-cis1-1').aviso)
   assert.doesNotThrow(() => validarCatalogo({ revisoes: [revisao] }))
 })

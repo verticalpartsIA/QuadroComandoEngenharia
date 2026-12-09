@@ -16,6 +16,7 @@ const TITULO_BLOCO: Record<string, string> = {
   'comp-c-liberacao-freio': 'Componentes · N2-C liberação de freio (ERB)',
   'comp-d-botoeira-inspecao': 'Botoeira de inspeção · 17 blocos WEG (componentes)',
   'bandeiras-botoeira-inspecao': 'Botoeira de inspeção · bandeiras dos terminais (34)',
+  'destinos-botoeira-inspecao': 'Botoeira de inspeção · bandeiras de destino (34)',
   'comp-e-h-disjuntores': 'Componentes · N2-E/H disjuntores e chave geral',
   'comp-f-contatores': 'Componentes · N2-F contatores (BY, FX, SW)',
   'comp-g-transformador': 'Componentes · N2-G transformador',

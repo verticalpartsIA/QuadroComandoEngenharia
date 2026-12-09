@@ -3,8 +3,8 @@
 Gerado por `npm run catalogo`. A Engenharia confere item a item antes de o catálogo valer.
 
 ## Resumo
-- Itens no catálogo: 253
-- Itens sem código de peça: 168
+- Itens no catálogo: 287
+- Itens sem código de peça: 202
 - Pendências: 101
 
 ## Como resolver
