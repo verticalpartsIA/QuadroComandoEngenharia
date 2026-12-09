@@ -55,6 +55,6 @@ export function progresso(pedido: Pedido): { feitos: number; total: number } {
 export function pendencias(pedido: Pedido, catalogo: Catalogo): string[] {
   const revisao = acharRevisao(catalogo, pedido.variante, pedido.revisao)
   return revisao.itens
-    .filter(item => item.codigoPeca === null && item.etiqueta.familia !== 'quadro')
+    .filter(item => item.codigoPeca === null && item.etiqueta.familia === 'componente')
     .map(item => `${item.tag}: código de peça pendente`)
 }

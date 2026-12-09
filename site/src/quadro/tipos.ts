@@ -16,12 +16,16 @@ export type ItemCatalogo = {
   tag: string
   descricao: string
   bloco: string
+  // Endereço da peça no painel (foto N2 da Engenharia, por exemplo N2-F3). Ausente quando a peça não aparece na foto.
+  endereco?: string
+  // Motivo para conferir antes de colar a etiqueta (borne que não existe na peça montada, jumper só de bancada...).
+  aviso?: string
   local: string
   codigoPeca: string | null
   quantidade: number
   tipo: 'fixo' | 'variavel'
   folhaEsquema: string | null
-  fonte: 'zl' | 'jh' | 'csv'
+  fonte: 'zl' | 'jh' | 'csv' | 'conexoes'
   conferidoPor: string | null
   conferidoEm: string | null
   etiqueta: EtiquetaCatalogo
@@ -66,6 +70,8 @@ export type Etiqueta = {
   itemId: string
   familia: FamiliaEtiqueta
   bloco: string
+  endereco?: string
+  aviso?: string
   linhas: string[]
   pontaA?: PontaFio
   pontaB?: PontaFio

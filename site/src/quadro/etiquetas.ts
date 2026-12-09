@@ -7,6 +7,8 @@ function base(item: ItemCatalogo, id: string, editado: ItemPedido['etiquetaEdita
   const novas = editado?.linhas ?? null
   return {
     id, itemId: item.id, familia: item.etiqueta.familia, bloco: item.bloco,
+    ...(item.endereco ? { endereco: item.endereco } : {}),
+    ...(item.aviso ? { aviso: item.aviso } : {}),
     linhas: novas ?? linhas,
     pendente: item.etiqueta.familia === 'componente' && item.codigoPeca === null,
     excede: false, // calculado na geração do ZPL (zpl.ts), que conhece o tamanho real da etiqueta

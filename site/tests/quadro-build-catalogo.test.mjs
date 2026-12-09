@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { validarCatalogo } from '../src/quadro/catalogo.ts'
-import { lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { lerFios, lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
 
 const csv = [
   'QUADRO DE COMANDO NICE3000 MRL 15KW/380V BST VERTICAL PARTS;;;;;;',
@@ -84,4 +86,50 @@ test('material com quantidade zero na lista fica fora do catálogo e vira pendê
   assert.ok(!revisao.itens.some(i => i.codigoPeca === 'VPMP-793'))
   assert.ok(pendencias.includes('quantidade zero na lista de materiais, fora do catálogo: VPMP-793'))
   assert.equal(validarCatalogo({ revisoes: [revisao] }).revisoes.length, 1)
+})
+
+test('endereço do painel entra no item quando há mapa e vira pendência quando falta', () => {
+  const comMapa = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, enderecos: { QFB1: 'N2-E1' }, revisao: 1 })
+  assert.equal(comMapa.revisao.itens.find(i => i.tag === 'QFB1').endereco, 'N2-E1')
+  assert.ok(!comMapa.pendencias.some(p => p.startsWith('endereço sem mapa')))
+  const semEndereco = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, enderecos: {}, revisao: 1 })
+  assert.ok(semEndereco.pendencias.includes('endereço sem mapa: QFB1'))
+  assert.equal(semEndereco.revisao.itens.find(i => i.tag === 'QFB1').endereco, undefined)
+})
+
+test('catálogo com endereço vazio é recusado', () => {
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, enderecos: { QFB1: 'N2-E1' }, revisao: 1 })
+  revisao.itens.find(i => i.tag === 'QFB1').endereco = ' '
+  assert.throws(() => validarCatalogo({ revisoes: [revisao] }), /endereço vazio/)
+})
+
+const textoFios = readFileSync(new URL('../catalogo/fontes/fios-rev30-10.txt', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
+
+test('a lista de fios é a do banco: 126 linhas e o mesmo md5 da tabela conexoes_linhas', () => {
+  const md5 = createHash('md5').update(textoFios.replace(/\n$/, '')).digest('hex')
+  assert.equal(md5, '57252d684616f583c14f0adeda1dd4d0')
+  assert.equal(lerFios(textoFios).length, 126)
+})
+
+test('cada fio vira um item com duas pontas e as etiquetas saem duas por fio', () => {
+  const fios = lerFios(textoFios)
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, fios, revisao: 1 })
+  const deFio = revisao.itens.filter(i => i.etiqueta.familia === 'fio')
+  assert.equal(deFio.length, 126)
+  const f = deFio.find(i => i.tag === '#001')
+  assert.deepEqual(f.etiqueta, { familia: 'fio', pontaA: { borne: 'U', componente: 'NICE3000' }, pontaB: { borne: '1', componente: 'SW' } })
+  assert.doesNotThrow(() => validarCatalogo({ revisoes: [revisao] }))
+})
+
+test('fio em borne que a peça montada não tem sai com aviso; jumper só de bancada também', () => {
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, fios: lerFios(textoFios), revisao: 1 })
+  const aviso = tag => revisao.itens.find(i => i.tag === tag).aviso
+  assert.match(aviso('#049'), /SW montado.*73/)
+  assert.match(aviso('#025'), /BY montado.*11/)
+  assert.match(aviso('#079'), /SOMENTE BANCADA/)
+  assert.equal(aviso('#001'), undefined)
+})
+
+test('lerFios recusa linha com número errado de campos', () => {
+  assert.throws(() => lerFios('1|1|#013|PE'), /linha 1/)
 })

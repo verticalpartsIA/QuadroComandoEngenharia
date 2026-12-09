@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chaveVariante, validarCatalogo } from '../src/quadro/catalogo.ts'
 import type { ItemCatalogo, Revisao, Variante } from '../src/quadro/tipos.ts'
-import { lerPartsList, linhasSemMarca, marcasSemDescricao } from './parts-list.ts'
+import { lerPartsList, lerPartsListRaw, linhasSemMarca, marcasSemDescricao, type ItemPartsList } from './parts-list.ts'
 import type { ItemPartsList } from './parts-list.ts'
 
 export type Material = { codigo: string; descricao: string; quantidade: number; tipo: 'fixo' | 'variavel'; tipoEmBranco?: true }
@@ -31,14 +31,77 @@ export function lerListaMateriais(csv: string, variante: string): Material[] {
   return materiais
 }
 
-// Blocos dos itens do quadro. Decisão do construtor, a Engenharia confere no relatório.
-const BOTOEIRA_INSPECAO = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
-const blocoDe = (tag: string) => tag.startsWith('MCTC-KCB-B4A') ? 'kcb-b4a' : BOTOEIRA_INSPECAO.has(tag) ? 'botoeira-inspecao' : 'quadro'
+// Lista de fios (de-para) oficial, revisão 30/10, exportada da tabela conexoes_linhas do banco do quadro.
+// Uma linha por fio, campos separados por "|": bloco, ordem, tag, rede, origem, borne, terminal, destino, borne, terminal, cor, seção, corte, observação, P (perigo), A (alerta).
+export type Fio = {
+  bloco: number; ordem: number; tag: string; rede: string
+  orig: string; borneOrig: string; termOrig: string; dest: string; borneDest: string; termDest: string
+  cor: string; mm2: string; corte: string; obs: string; perigo: boolean; alerta: boolean
+}
+
+export function lerFios(texto: string): Fio[] {
+  return texto.split(/\r?\n/).filter(l => l.trim()).map((linha, i) => {
+    const c = linha.split('|')
+    if (c.length !== 16) throw new Error(`Lista de fios: linha ${i + 1} com ${c.length} campos em vez de 16.`)
+    return {
+      bloco: Number(c[0]), ordem: Number(c[1]), tag: c[2], rede: c[3], orig: c[4], borneOrig: c[5], termOrig: c[6],
+      dest: c[7], borneDest: c[8], termDest: c[9], cor: c[10], mm2: c[11], corte: c[12], obs: c[13], perigo: c[14] === 'P', alerta: c[15] === 'A'
+    }
+  })
+}
+
+const BLOCOS_FIOS: Record<number, string> = {
+  1: 'fios-1-pe', 2: 'fios-2-potencia', 3: 'fios-3-220vca', 4: 'fios-4-110vca-freio', 5: 'fios-5-24vcc', 6: 'fios-6-botoeira', 7: 'fios-7-can-jumpers'
+}
+
+// Bornes que a lista cita e a peça montada não tem (fotos da Engenharia, 30/11): a etiqueta sai marcada para conferir.
+function avisoFisico(componente: string, borne: string): string | null {
+  if (componente === 'SW' && ['73', '74', '11', '12'].includes(borne)) return `O SW montado (CWB40 + BFB-22) não tem o borne ${borne}.`
+  if (componente === 'BY' && borne === '11') return 'O BY montado (CWC012.01E) não tem o borne 11.'
+  return null
+}
+
+// Nome do componente na bandeira (25 mm de largura): o prefixo MCTC- e o nome comprido não cabem na etiqueta.
+const NOME_NA_BANDEIRA: Record<string, string> = {
+  'MCTC-KCB-B4A': 'KCB-B4A', 'MCTC-ERB-A1': 'ERB-A1', 'MCTC-PCB-D1': 'PCB-D1', 'MCTC-MCB-C3': 'MCB-C3', 'CHAPA BOTOEIRA': 'BOTOEIRA'
+}
+const nomeNaBandeira = (componente: string) => NOME_NA_BANDEIRA[componente] ?? componente
+
+function itemDoFio(f: Fio): ItemCatalogo {
+  const avisos = [
+    avisoFisico(f.orig, f.borneOrig), avisoFisico(f.dest, f.borneDest),
+    f.perigo ? f.obs : null, f.alerta ? f.obs : null
+  ].filter((a, i, todos): a is string => !!a && todos.indexOf(a) === i)
+  return {
+    id: `fio-${f.tag.replace('#', '')}`, tag: f.tag,
+    descricao: `${f.orig} ${f.borneOrig} → ${f.dest} ${f.borneDest} · ${f.cor} ${f.mm2} mm² · ${f.corte} cm`,
+    bloco: BLOCOS_FIOS[f.bloco] ?? `fios-${f.bloco}`, local: 'Quadro', codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null,
+    fonte: 'conexoes', conferidoPor: null, conferidoEm: null, ...(avisos.length ? { aviso: avisos.join(' ') } : {}),
+    etiqueta: { familia: 'fio', pontaA: { borne: f.borneOrig, componente: nomeNaBandeira(f.orig) }, pontaB: { borne: f.borneDest, componente: nomeNaBandeira(f.dest) } }
+  }
+}
+
+// Blocos dos componentes, na ordem do painel N2 (mesmas letras do mapa de endereços). O que não tem endereço entra pela tag.
+const BLOCOS_COMPONENTES: { bloco: string; letras: string; tags: string[] }[] = [
+  { bloco: 'comp-a-inversor', letras: 'A', tags: [] },
+  { bloco: 'comp-b-placas', letras: "B", tags: ['MCTC-KCB-B4A', 'MCTC-PCB-D1'] },
+  { bloco: 'comp-c-liberacao-freio', letras: 'C', tags: [] },
+  { bloco: 'comp-d-botoeira-inspecao', letras: 'D', tags: ['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'] },
+  { bloco: 'comp-e-h-disjuntores', letras: 'EH', tags: ['QF', 'QFB1', 'QFB2', 'QFB3', 'QFB4', 'DQFB1', 'DQFB2', 'DQFB3'] },
+  { bloco: 'comp-f-contatores', letras: 'F', tags: ['BY', 'FX', 'SW'] },
+  { bloco: 'comp-g-transformador', letras: 'G', tags: [] },
+  { bloco: 'comp-j-tomada-e-luz', letras: 'J', tags: ['CZ', 'CTRL', 'DRT-A', 'LIHS1'] }
+]
+const blocoDe = (tag: string, endereco?: string) => {
+  const letra = endereco?.match(/^N2-([A-Z])/)?.[1]
+  const achado = BLOCOS_COMPONENTES.find(b => (letra && b.letras.includes(letra)) || b.tags.some(t => tag === t || tag.startsWith(t + '-')))
+  return achado?.bloco ?? 'comp-outros'
+}
 const slug = (texto: string) => texto.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-type Entrada = { variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; revisao: number; agora?: () => string }
+type Entrada = { variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; revisao: number; agora?: () => string }
 
-export function montarRevisao({ variante, materiais, partes, mapa, revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
+export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fios = [], revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
   const pendencias: string[] = []
   const porCodigo = new Map<string, Material>()
   for (const m of materiais) {
@@ -61,9 +124,11 @@ export function montarRevisao({ variante, materiais, partes, mapa, revisao, agor
     if (!codigo) pendencias.push(`código sem mapa: ${parte.tag}`)
     else if (!material) pendencias.push(`mapa aponta para código fora da lista de materiais: ${parte.tag} → ${codigo}`)
     if (material) reivindicados.add(material.codigo)
+    const endereco = enderecos?.[parte.tag]
+    if (enderecos && !endereco) pendencias.push(`endereço sem mapa: ${parte.tag}`)
     itens.push({
-      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag), local: parte.local,
-      codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao,
+      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag, endereco), ...(endereco ? { endereco } : {}), local: parte.local,
+      codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao || null,
       fonte: 'zl', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [parte.tag] }
     })
   }
@@ -71,11 +136,12 @@ export function montarRevisao({ variante, materiais, partes, mapa, revisao, agor
     if (reivindicados.has(material.codigo)) continue
     pendencias.push(`tag sem mapa: ${material.codigo}`)
     itens.push({
-      id: slug(material.codigo), tag: material.codigo, descricao: material.descricao, bloco: 'quadro', local: 'Quadro',
+      id: slug(material.codigo), tag: material.codigo, descricao: material.descricao, bloco: 'material-sem-tag', local: 'Quadro',
       codigoPeca: material.codigo, quantidade: material.quantidade, tipo: material.tipo, folhaEsquema: null,
       fonte: 'csv', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [material.codigo] }
     })
   }
+  itens.push(...fios.map(itemDoFio))
   return { revisao: { chave: chaveVariante(variante), variante, revisao, diagrama: 'ZL', publicadaEm: agora(), itens }, pendencias }
 }
 
@@ -121,15 +187,24 @@ function principal() {
   const saida = resolve(raiz, 'catalogo')
   const variante: Variante = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
   const texto = execFileSync('pdftotext', ['-layout', '-f', '4', '-l', '5', pdf, '-'], { encoding: 'utf8', maxBuffer: 20_000_000 })
+  const textoRaw = execFileSync('pdftotext', ['-raw', '-f', '4', '-l', '5', pdf, '-'], { encoding: 'utf8', maxBuffer: 20_000_000 })
+  const arquivoExtras = resolve(raiz, 'catalogo/componentes-n2-extras.json')
+  const extras = existsSync(arquivoExtras) ? JSON.parse(readFileSync(arquivoExtras, 'utf8')) as ItemPartsList[] : []
+  const lidos = lerPartsList(texto)
+  const partes = [...lidos, ...lerPartsListRaw(textoRaw, lidos), ...extras]
   const arquivoMapa = resolve(saida, 'mapa-tag-codigo.json')
   const mapa = existsSync(arquivoMapa) ? JSON.parse(readFileSync(arquivoMapa, 'utf8')) as Record<string, string> : {}
+  const arquivoEnderecos = resolve(saida, 'mapa-endereco.json')
+  const enderecos = existsSync(arquivoEnderecos) ? JSON.parse(readFileSync(arquivoEnderecos, 'utf8')) as Record<string, string> : undefined
+  const arquivoFios = resolve(saida, 'fontes/fios-rev30-10.txt')
+  const fios = existsSync(arquivoFios) ? lerFios(readFileSync(arquivoFios, 'utf8')) : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes: lerPartsList(texto), mapa, revisao: 1 })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, revisao: 1 })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
   escrever(`${revisao.chave}.r${revisao.revisao}.json`, JSON.stringify({ revisoes: [revisao] }, null, 2) + '\n')
-  escrever('fontes/zl-parts-list.json', JSON.stringify({ itens: lerPartsList(texto), linhasSemMarca: linhasSemMarca(texto), marcasSemDescricao: marcasSemDescricao(texto) }, null, 2) + '\n')
+  escrever('fontes/zl-parts-list.json', JSON.stringify({ itens: partes, linhasSemMarca: linhasSemMarca(texto), marcasSemDescricao: marcasSemDescricao(texto) }, null, 2) + '\n')
   escrever('relatorio-pendencias.md', relatorio(revisao, pendencias, linhasSemMarca(texto), marcasSemDescricao(texto)))
   if (!existsSync(arquivoMapa)) escrever('mapa-tag-codigo.json', '{}\n')
   console.log(`Catálogo ${revisao.chave} r${revisao.revisao}: ${revisao.itens.length} itens, ${pendencias.length} pendências.`)

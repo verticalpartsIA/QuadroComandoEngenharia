@@ -56,3 +56,17 @@ export function linhasSemMarca(texto: string): Omit<ItemPartsList, 'tag'>[] {
 export function marcasSemDescricao(texto: string): string[] {
   return linhas(texto).flatMap(l => l.orfas)
 }
+
+// O modo layout do pdftotext perde linhas em que o PDF cola marca e local (BY, CID). O modo -raw as entrega
+// inteiras numa linha só: "BY Control cabinat Brake contactor /17.3:D". Devolve só o que o modo layout não achou.
+export function lerPartsListRaw(textoRaw: string, jaLidos: ItemPartsList[]): ItemPartsList[] {
+  const achados: ItemPartsList[] = []
+  for (const linha of textoRaw.split(/\r?\n/)) {
+    const m = linha.trim().match(/^(\S+) (External|Power box|Machine room|Car|Control cabinat|Hoistway) (.+?) (\/[\d.a-z]+:[A-Z])$/)
+    if (!m || !MARCA.test(m[1]) || CABECALHO.has(m[1])) continue
+    const [, tag, local, significado, posicao] = m
+    if ([...jaLidos, ...achados].some(i => i.tag === tag && i.local === local)) continue
+    achados.push({ tag, local, significado, posicao })
+  }
+  return achados
+}

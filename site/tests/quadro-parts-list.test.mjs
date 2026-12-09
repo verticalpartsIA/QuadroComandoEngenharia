@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { lerPartsList, linhasSemMarca, marcasSemDescricao } from '../tools/parts-list.ts'
+import { lerPartsList, lerPartsListRaw, linhasSemMarca, marcasSemDescricao } from '../tools/parts-list.ts'
 
 const texto = readFileSync(new URL('./fixtures/zl-parts-list.txt', import.meta.url), 'utf8')
 const itens = lerPartsList(texto)
@@ -39,4 +39,11 @@ test('linha sem marca no PDF não é inventada: aparece só na lista de linhas s
 test('marcas sem descrição na mesma linha vão para conferência da Engenharia', () => {
   assert.ok(marcasSemDescricao(texto).includes('EDP1'))
   assert.ok(!marcasSemDescricao(texto).includes('QFB1'))
+})
+
+test('o modo raw recupera BY e CID que o modo layout perde, sem repetir o que já foi lido', () => {
+  const raw = 'BY Control cabinat Brake contactor /17.3:D'+String.fromCharCode(10)+'CID Control cabinat Emergency electric operation down button /14.5:B'+String.fromCharCode(10)+'QFB1 Control cabinat Safety circuit breaker /10.6:D'
+  const extra = lerPartsListRaw(raw, itens)
+  assert.deepEqual(extra.map(i => i.tag), ['BY', 'CID'])
+  assert.equal(extra[0].posicao, '/17.3:D')
 })

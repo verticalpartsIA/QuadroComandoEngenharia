@@ -23,9 +23,9 @@ export function Folha({ pedido: aberto }: { pedido: Pedido }) {
       <p>{pedido.cliente} · {pedido.obra} · {pedido.destino}</p>
       <p>{pedido.variante.casaMaquinas ? 'MR' : 'MRL'} · {pedido.variante.tensao} V · {pedido.variante.potenciaKw} kW · revisão {pedido.revisao}</p>
       <table>
-        <thead><tr><th>Feito</th><th>Tag</th><th>Descrição</th><th>Código</th><th>Observação</th></tr></thead>
+        <thead><tr><th>Feito</th><th>Tag</th><th>Descrição</th><th>Endereço</th><th>Código</th><th>Observação</th></tr></thead>
         <tbody>{folha.linhas.map(l => <tr key={l.tag}>
-          <td>{l.feito ? '☑' : '☐'}</td><td>{l.tag}</td><td>{l.descricao}</td><td>{l.codigoPeca}</td><td>{l.observacao}</td></tr>)}</tbody>
+          <td>{l.feito ? '☑' : '☐'}</td><td>{l.tag}</td><td>{l.descricao}</td><td>{l.endereco}</td><td>{l.codigoPeca}</td><td>{l.observacao}</td></tr>)}</tbody>
       </table>
       {pedido.observacaoGeral && <p><strong>Observação geral:</strong> {pedido.observacaoGeral}</p>}
       <h2>Autotuning em obra</h2><p>{folha.autotuning}</p>
