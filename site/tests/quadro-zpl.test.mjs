@@ -108,3 +108,20 @@ test('paginasHtml escapa HTML do texto da etiqueta', () => {
   const html = paginasHtml([comp('1', ['<b>QF</b>', 'A&B'])])
   assert.ok(!html.includes('<b>QF</b>') && html.includes('&lt;b&gt;') && html.includes('A&amp;B'))
 })
+
+test('blocos WEG saem em 15 × 25 mm só com o texto no meio, junto dos fios e fora do rolo de componentes', async () => {
+  const { ehBlocoWeg, vaiNoRoloDeComponentes } = await import('../src/quadro/zpl.ts')
+  const weg = { ...comp('MES1'), id: 'bloco-mes1#1', bloco: 'comp-d-botoeira-inspecao', linhas: ['MES1', 'NF'] }
+  const outro = comp('QFB1')
+  assert.equal(ehBlocoWeg(weg), true); assert.equal(vaiNoRoloDeComponentes(weg), false)
+  assert.equal(vaiNoRoloDeComponentes(outro), true)
+  assert.equal(componentesZpl([weg, outro]).includes('MES1'), false, 'bloco WEG não vai no rolo 30 × 50')
+  const zpl = fiosZpl([weg])
+  assert.ok(zpl.includes('^LL180') && zpl.includes('^PW1236'))
+  assert.ok(zpl.includes('^FDMES1^FS') && zpl.includes('^FDNF^FS'))
+  assert.ok(!zpl.includes('^GB') && !/\^A0R/.test(zpl), 'sem faixas de borne nem texto girado')
+  assert.ok(zpl.includes('^FB288,1,0,C,0'), 'texto centrado na largura útil')
+  assert.equal(etiquetaZpl(weg, 0).excede, false)
+  const html = paginasHtml([weg])
+  assert.ok(html.includes('class="pagina"') && html.includes('class="et t"') && !html.includes('class="pagina comp"'))
+})
