@@ -5,6 +5,8 @@ import type { QuadroStore } from './store.ts'
 import type { Catalogo, Pedido } from './tipos.ts'
 import { Entrevista } from './telas/Entrevista.tsx'
 import { Pedidos } from './telas/Pedidos.tsx'
+import { Checklist } from './telas/Checklist.tsx'
+import { Folha } from './telas/Folha.tsx'
 import './tema.css'
 
 type Contexto = { catalogo: Catalogo; store: QuadroStore }
@@ -29,6 +31,7 @@ export function QuadrosApp({ onVoltar }: { onVoltar?: () => void } = {}) {
   const [aba, setAba] = useState<Aba>('pedidos')
   const [modo, setModo] = useState<'lista' | 'novo' | 'aberto'>('lista')
   const [aberto, setAberto] = useState<Pedido | null>(null)
+  const [vista, setVista] = useState<'checklist' | 'folha'>('checklist')
   return <QuadroContexto.Provider value={contexto}>
     <div className="quadros">
       <aside className="quadros-lateral">
@@ -57,7 +60,11 @@ export function QuadrosApp({ onVoltar }: { onVoltar?: () => void } = {}) {
           {modo === 'aberto' && aberto && <div className="quadros-cartao">
             <button className="quadros-link" onClick={() => setModo('lista')}>← Voltar aos pedidos</button>
             <h1>Pedido {aberto.numero}</h1>
-            <p className="muted">O checklist deste pedido entra na próxima etapa.</p>
+            <div className="quadros-abas" role="tablist">
+              <button aria-current={vista === 'checklist' ? 'page' : undefined} onClick={() => setVista('checklist')}>Checklist</button>
+              <button aria-current={vista === 'folha' ? 'page' : undefined} onClick={() => setVista('folha')}>Folha final</button>
+            </div>
+            {vista === 'checklist' ? <Checklist key={aberto.id} pedido={aberto} /> : <Folha pedido={aberto} />}
           </div>}
         </section>}
         {aba !== 'pedidos' && <section className="quadros-cartao">

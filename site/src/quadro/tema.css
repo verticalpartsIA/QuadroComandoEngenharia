@@ -46,3 +46,20 @@
 .quadros-pedidos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .quadros-pedidos button { width: 100%; display: flex; gap: 14px; align-items: center; text-align: left; cursor: pointer; }
 .quadros-pedidos small { display: block; color: var(--suave); }
+.quadros-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.quadros-itens li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+.quadros-marca { display: flex; gap: 10px; align-items: center; }
+.quadros-obs, .quadros-checklist textarea, .quadros-assinaturas input { border: 1px solid var(--linha); border-radius: 8px; padding: 8px 10px; width: 100%; }
+.quadros-checklist { display: grid; gap: 16px; margin-top: 12px; }
+.quadros-folha-a4 { background: #fff; border: 1px solid var(--linha); padding: 18mm; margin-top: 16px; }
+.quadros-folha-a4 table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.quadros-folha-a4 th, .quadros-folha-a4 td { border: 1px solid #999; padding: 4px 6px; text-align: left; }
+.quadros-assinaturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.quadros-assinaturas label { display: grid; gap: 4px; font-size: .85rem; }
+@page { size: A4; margin: 10mm; }
+@media print {
+  body * { visibility: hidden; }
+  .quadros-folha-a4, .quadros-folha-a4 * { visibility: visible; }
+  .quadros-folha-a4 { position: absolute; inset: 0; border: 0; padding: 0; margin: 0; }
+  .quadros-nao-imprimir { display: none; }
+}
