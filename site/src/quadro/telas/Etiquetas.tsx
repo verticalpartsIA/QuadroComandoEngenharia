@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuadro } from '../app.tsx'
 import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar } from '../etiquetas.ts'
-import { enviarZpl, imprimirPlanoB, listarImpressoras, pedirStatus } from '../impressao.ts'
-import { explicarStatus, lerStatusHS } from '../status-zebra.ts'
+import { enviarZpl, escolherParaStatus, imprimirPlanoB, listarImpressoras, pedirStatus } from '../impressao.ts'
+import { explicarStatus, lerStatusHS, medidaEtiqueta } from '../status-zebra.ts'
 import type { Impressora } from '../impressao.ts'
 import { ROLOS, ROLO_PADRAO, acharRolo, zplConfigurarRolo } from '../rolos.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
@@ -135,11 +135,17 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   async function verStatus() {
     setErro(null); setAviso(null); setStatus(null)
     try {
-      const destino = await acharDestino()
-      if (!destino) return
-      const bruto = await pedirStatus(destino)
+      // Só a conexão direta (USB) devolve o status; a fila do driver do Windows não responde ao ~HS.
+      const lista = await listarImpressoras()
+      setImpressoras(lista)
+      if (!lista.some(i => i.uid === impressora)) setImpressora(lista[0]?.uid ?? '')
+      const escolha = escolherParaStatus(lista, impressora)
+      if ('motivo' in escolha) { setErro(escolha.motivo); return }
+      const bruto = await pedirStatus(escolha.destino)
       const lido = lerStatusHS(bruto)
-      setStatus(lido ? { linhas: explicarStatus(lido), bruto } : { linhas: ['A impressora não respondeu ao status. Confira o cabo e o Browser Print.'], bruto })
+      setStatus(lido
+        ? { linhas: [...explicarStatus(lido), medidaEtiqueta(lido)], bruto }
+        : { linhas: ['A impressora não respondeu ao status. Confira o cabo e o Browser Print.'], bruto })
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
   const escolherRolo = (id: string) => {

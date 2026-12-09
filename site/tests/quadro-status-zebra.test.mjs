@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { explicarStatus, lerStatusHS } from '../src/quadro/status-zebra.ts'
+import { explicarStatus, lerStatusHS, medidaEtiqueta } from '../src/quadro/status-zebra.ts'
 import { lerDaImpressora, pedirStatus } from '../src/quadro/impressao.ts'
 
 const STX = String.fromCharCode(2), ETX = String.fromCharCode(3)
@@ -51,4 +51,38 @@ test('pedirStatus manda ~HS e depois lê a resposta pelo /read', async () => {
   assert.match(chamadas[0][1], /~HS/)
   assert.equal(chamadas[1][0], '/read')
   assert.equal(await lerDaImpressora(impressora, f), OK)
+})
+
+test('status real de uma ZT230 sem etiqueta: aponta etiqueta, pausa, 38 trabalhos e não acusa ribbon', () => {
+  const s = lerStatusHS(hs('030,1,1,0178,038,0,0,0,000,0,0,0', '001,0,0,0,1,2,6,0,00000001,1,000'))
+  assert.equal(s.semEtiqueta, true); assert.equal(s.pausada, true); assert.equal(s.semRibbon, false); assert.equal(s.cabecaAberta, false)
+  assert.equal(s.formatosNoBuffer, 38)
+  const frases = explicarStatus(s).join(' | ')
+  assert.match(frases, /Sem etiqueta/); assert.match(frases, /38 trabalho/); assert.doesNotMatch(frases, /Sem ribbon/)
+  assert.equal(medidaEtiqueta(s), 'A impressora mede a etiqueta com 14,8 mm de comprimento (178 pontos).')
+})
+
+import { escolherParaStatus } from '../src/quadro/impressao.ts'
+
+const usb = (uid) => ({ nome: uid, uid, bruto: { connection: 'usb' } })
+const fila = (uid) => ({ nome: uid, uid, bruto: { connection: 'driver' } })
+
+test('status: respeita a impressora direta que o operador selecionou, mesmo havendo outra antes', () => {
+  assert.equal(escolherParaStatus([usb('A'), usb('B')], 'B').destino.uid, 'B')
+})
+
+test('status: selecionada é fila do driver e há uma só USB → usa a USB', () => {
+  assert.equal(escolherParaStatus([fila('ZT230-driver'), usb('52j')], 'ZT230-driver').destino.uid, '52j')
+  assert.equal(escolherParaStatus([fila('ZT230-driver'), usb('52j')], '').destino.uid, '52j')
+})
+
+test('status: várias USB e seleção em fila do driver → pede para escolher, sem adivinhar', () => {
+  const r = escolherParaStatus([fila('d'), usb('A'), usb('B')], 'd')
+  assert.equal(r.destino, undefined)
+  assert.match(r.motivo, /mais de uma impressora/)
+})
+
+test('status: só filas do driver → explica que falta a conexão USB', () => {
+  assert.match(escolherParaStatus([fila('d1'), fila('d2')], 'd1').motivo, /USB/)
+  assert.match(escolherParaStatus([], '').motivo, /USB/)
 })
