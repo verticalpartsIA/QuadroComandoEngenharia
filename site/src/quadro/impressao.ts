@@ -30,6 +30,20 @@ export async function enviarZpl(zpl: string, impressora: Impressora, f: Busca = 
   await chamar('/write', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ device, data: zpl }) }, f)
 }
 
+/** Lê o que a impressora respondeu ao último comando (por exemplo ~HS). */
+export async function lerDaImpressora(impressora: Impressora, f: Busca = fetch): Promise<string> {
+  const device = impressora.bruto ?? { name: impressora.nome, uid: impressora.uid }
+  const resposta = await chamar('/read', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ device }) }, f)
+  return resposta.text()
+}
+
+/** Pede o status (~HS) e devolve o texto cru da resposta. */
+export async function pedirStatus(impressora: Impressora, f: Busca = fetch, esperaMs = 600): Promise<string> {
+  await enviarZpl('~HS', impressora, f)
+  await new Promise(resolve => setTimeout(resolve, esperaMs))
+  return lerDaImpressora(impressora, f)
+}
+
 type JanelaImpressao = Pick<Window, 'focus' | 'print'> & { document: Pick<Document, 'write' | 'close'> & Partial<Pick<Document, 'querySelector'>> }
 
 export function imprimirPlanoB(html: string, janela: JanelaImpressao | null = window.open('', '_blank')): void {

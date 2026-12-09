@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuadro } from '../app.tsx'
 import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar } from '../etiquetas.ts'
-import { enviarZpl, imprimirPlanoB, listarImpressoras } from '../impressao.ts'
+import { enviarZpl, imprimirPlanoB, listarImpressoras, pedirStatus } from '../impressao.ts'
+import { explicarStatus, lerStatusHS } from '../status-zebra.ts'
 import type { Impressora } from '../impressao.ts'
 import { ROLOS, ROLO_PADRAO, acharRolo, zplConfigurarRolo } from '../rolos.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
@@ -54,6 +55,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [comQuadro, setComQuadro] = useState(false)
   const [tamanho, setTamanho] = useState<Tamanho>('100')
   const [rolo, setRolo] = useState(lerRolo)
+  const [status, setStatus] = useState<{ linhas: string[]; bruto: string } | null>(null)
   const [outro, setOutro] = useState({ larguraMm: 100, alturaMm: 100 })
   const [impressoras, setImpressoras] = useState<Impressora[]>([])
   const [impressora, setImpressora] = useState('')
@@ -128,6 +130,16 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       if (!destino) return
       await enviarZpl(zplConfigurarRolo(escolhido), destino)
       setAviso(`Ajuste do rolo ${escolhido.nome} enviado para ${destino.nome}. A impressora calibra o sensor: espere ela parar e imprima.`)
+    } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
+  }
+  async function verStatus() {
+    setErro(null); setAviso(null); setStatus(null)
+    try {
+      const destino = await acharDestino()
+      if (!destino) return
+      const bruto = await pedirStatus(destino)
+      const lido = lerStatusHS(bruto)
+      setStatus(lido ? { linhas: explicarStatus(lido), bruto } : { linhas: ['A impressora não respondeu ao status. Confira o cabo e o Browser Print.'], bruto })
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
   const escolherRolo = (id: string) => {
@@ -214,7 +226,12 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
             {ROLOS.map(x => <option key={x.id} value={x.id}>{x.nome} · {x.uso}</option>)}
           </select></label>
         <button className="quadros-secundario" onClick={prepararRolo}>Preparar impressora para este rolo</button>
+        <button className="quadros-secundario" onClick={verStatus}>Ver status da impressora</button>
       </div>
+      {status && <div className="quadros-aviso" role="status">
+        {status.linhas.length ? <ul>{status.linhas.map(l => <li key={l}>{l}</li>)}</ul> : <p>A impressora não acusa problema: sem erro, sem pausa e sem trabalho parado.</p>}
+        <details><summary>Resposta da impressora</summary><pre>{status.bruto}</pre></details>
+      </div>}
       <p className="muted">Envia largura, comprimento, sensor de espaço entre etiquetas e ribbon, e calibra o sensor. Faça isso ao trocar de rolo.</p>
       <p className="muted">Componentes, fios e etiqueta do quadro usam rolos diferentes: imprima um grupo, troque o rolo e imprima o próximo.</p>
       <div className="quadros-assinaturas">
