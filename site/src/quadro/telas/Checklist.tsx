@@ -54,7 +54,7 @@ export function Checklist({ pedido: inicial }: { pedido: Pedido }) {
           return <li key={item.id}>
             <label className="quadros-marca"><input type="checkbox" checked={doPedido?.feito ?? false}
               onChange={e => aplicar(marcarItem(pedido, item.id, e.target.checked))} />
-              <span><strong>{item.tag}</strong> {item.descricao}</span></label>
+              <span><strong>{item.tag}</strong> {item.descricao}{item.endereco && <span className="muted"> · {item.endereco}</span>}</span></label>
             <input className="quadros-obs" aria-label={`Observação de ${item.tag}`} placeholder="Observação"
               defaultValue={doPedido?.observacao ?? ''} onBlur={e => anotar(item.id, e.target.value)} />
           </li>

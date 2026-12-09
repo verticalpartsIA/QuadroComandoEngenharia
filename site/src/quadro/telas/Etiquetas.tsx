@@ -107,7 +107,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
           const ex = etiquetaZpl(e, 0).excede
           return <li key={e.id}>
             <label><input type="checkbox" checked={!desmarcadas.has(e.id)} onChange={ev => alternar([e.id], ev.target.checked)} />
-              <b>{e.linhas[0]}</b> <span className="muted">{e.linhas.slice(1).join(' · ')}</span></label>
+              <b>{e.linhas[0]}</b> <span className="muted">{e.linhas.slice(1).join(' · ')}</span>{e.endereco && <span className="muted"> · {e.endereco}</span>}</label>
             {e.pendente && <span className="quadros-selo-pendente">PENDENTE</span>}
             {ex && <span className="quadros-selo-pendente">EXCEDE</span>}
             {e.editada && <span className="muted">editada</span>}

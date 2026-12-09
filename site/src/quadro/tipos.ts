@@ -68,6 +68,7 @@ export type Etiqueta = {
   itemId: string
   familia: FamiliaEtiqueta
   bloco: string
+  endereco?: string
   linhas: string[]
   pontaA?: PontaFio
   pontaB?: PontaFio
