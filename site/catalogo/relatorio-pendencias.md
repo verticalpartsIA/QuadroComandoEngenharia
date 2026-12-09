@@ -1,11 +1,11 @@
-# Relatório de conferência do catálogo mrl-220v-7.5kw r1
+# Relatório de conferência do catálogo mrl-220v-7.5kw r2
 
 Gerado por `npm run catalogo`. A Engenharia confere item a item antes de o catálogo valer.
 
 ## Resumo
-- Itens no catálogo: 226
-- Itens sem código de peça: 156
-- Pendências: 107
+- Itens no catálogo: 287
+- Itens sem código de peça: 202
+- Pendências: 101
 
 ## Como resolver
 Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o código tem de existir na lista de materiais) e rode `npm run catalogo` de novo.
@@ -15,7 +15,6 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - quantidade zero na lista de materiais, fora do catálogo: VPMP-212
 - tipo em branco: VPMP-265
 - tipo em branco: VPMP-242
-- código sem mapa: CIU
 - código sem mapa: CTRL
 - endereço sem mapa: CTRL
 - código sem mapa: CZ
@@ -32,7 +31,6 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - código sem mapa: MCTC-KCB-B4A-OVP
 - código sem mapa: MCTC-PCB-D1
 - código sem mapa: MCTC-PG-E
-- código sem mapa: MES
 - código sem mapa: NICE-L-C-40XX
 - código sem mapa: QF
 - código sem mapa: QFB1
@@ -40,15 +38,13 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - código sem mapa: QFB3
 - código sem mapa: QFB4
 - endereço sem mapa: QFB4
-- código sem mapa: S1
 - código sem mapa: SW
-- código sem mapa: TIS
 - código sem mapa: TRF
 - código sem mapa: BY
-- código sem mapa: CID
 - código sem mapa: DQFB1
 - código sem mapa: DQFB2
 - código sem mapa: DQFB3
+- lista de materiais tem 11 bloco(s) NA (VPMP-861) e a botoeira pede 13
 - tag sem mapa: VPMP-852
 - tag sem mapa: VPMP-885
 - tag sem mapa: VPMP-504
@@ -101,8 +97,6 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - tag sem mapa: VPMP-084
 - tag sem mapa: VPMP-898
 - tag sem mapa: VPMP-112
-- tag sem mapa: VPMP-861
-- tag sem mapa: VPMP-862
 - tag sem mapa: VPMP-054
 - tag sem mapa: VPMP-886
 - tag sem mapa: VPMP-263

@@ -8,7 +8,8 @@ export type PontaFio = { borne: string; componente: string }
 
 export type EtiquetaCatalogo =
   | { familia: 'componente'; linhas: string[] }
-  | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio }
+  // umaPonta: só a pontaA vira etiqueta (bandeira de destino, uma por terminal).
+  | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio; umaPonta?: boolean }
   | { familia: 'quadro' }
 
 export type ItemCatalogo = {
@@ -25,7 +26,7 @@ export type ItemCatalogo = {
   quantidade: number
   tipo: 'fixo' | 'variavel'
   folhaEsquema: string | null
-  fonte: 'zl' | 'jh' | 'csv' | 'conexoes'
+  fonte: 'zl' | 'jh' | 'csv' | 'conexoes' | 'botoeira'
   conferidoPor: string | null
   conferidoEm: string | null
   etiqueta: EtiquetaCatalogo

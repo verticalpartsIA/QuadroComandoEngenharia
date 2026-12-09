@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { validarCatalogo } from '../src/quadro/catalogo.ts'
+import { acharRevisao, validarCatalogo } from '../src/quadro/catalogo.ts'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { lerFios, lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
+import { lerBlocosBotoeira, lerDestinosBotoeira, lerFios, lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
 
 const csv = [
   'QUADRO DE COMANDO NICE3000 MRL 15KW/380V BST VERTICAL PARTS;;;;;;',
@@ -132,4 +132,62 @@ test('fio em borne que a peça montada não tem sai com aviso; jumper só de ban
 
 test('lerFios recusa linha com número errado de campos', () => {
   assert.throws(() => lerFios('1|1|#013|PE'), /linha 1/)
+})
+
+const textoBlocos = readFileSync(new URL('../catalogo/fontes/botoeira-inspecao-blocos.txt', import.meta.url), 'utf8')
+
+test('botoeira de inspeção: 17 blocos WEG, 4 NF e 13 NA', () => {
+  const blocos = lerBlocosBotoeira(textoBlocos)
+  assert.equal(blocos.length, 17)
+  assert.equal(blocos.filter(b => b.tipo === 'NF').length, 4)
+  assert.equal(blocos.filter(b => b.tipo === 'NA').length, 13)
+  assert.throws(() => lerBlocosBotoeira('MES1|NF|MES|x'), /17 blocos/)
+})
+
+test('botoeira de inspeção sai com 17 etiquetas de componente e 34 bandeiras de terminal', () => {
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, blocosBotoeira: lerBlocosBotoeira(textoBlocos), revisao: 1 })
+  const comp = revisao.itens.filter(i => i.bloco === 'comp-d-botoeira-inspecao')
+  const band = revisao.itens.filter(i => i.bloco === 'bandeiras-botoeira-inspecao')
+  assert.equal(comp.length, 17)
+  assert.equal(band.length * 2, 34)
+  const nf = band.find(i => i.tag === 'CIS2:1-2')
+  assert.deepEqual(nf.etiqueta, { familia: 'fio', pontaA: { borne: '1', componente: 'CIS2' }, pontaB: { borne: '2', componente: 'CIS2' } })
+  const na = band.find(i => i.tag === 'CIU1:3-4')
+  assert.equal(na.etiqueta.pontaA.borne, '3')
+  assert.equal(na.etiqueta.pontaB.borne, '4')
+  assert.doesNotThrow(() => validarCatalogo({ revisoes: [revisao] }))
+})
+
+const textoDestinos = readFileSync(new URL('../catalogo/fontes/botoeira-inspecao-destinos.txt', import.meta.url), 'utf8')
+
+test('botoeira de inspeção: um destino para cada um dos 34 terminais, e recusa terminal que não existe', () => {
+  const blocos = lerBlocosBotoeira(textoBlocos)
+  const destinos = lerDestinosBotoeira(textoDestinos, blocos)
+  assert.equal(destinos.length, 34)
+  assert.deepEqual(destinos.find(d => d.terminal === 'SZS1:1').destinos, [{ componente: 'DQFB1', borne: '2' }])
+  assert.equal(destinos.filter(d => d.destinos.length === 2).length, 5)
+  assert.throws(() => lerDestinosBotoeira('MES1:3|KY4:9', blocos), /inválido/)
+  assert.throws(() => lerDestinosBotoeira('MES1:1|KY4:9', blocos), /Faltam/)
+})
+
+test('as bandeiras de destino saem uma por terminal (34), sem a segunda ponta', () => {
+  const blocosBotoeira = lerBlocosBotoeira(textoBlocos)
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, blocosBotoeira, destinosBotoeira: lerDestinosBotoeira(textoDestinos, blocosBotoeira), revisao: 1 })
+  const destino = revisao.itens.filter(i => i.bloco === 'destinos-botoeira-inspecao')
+  assert.equal(destino.length, 34)
+  assert.ok(destino.every(i => i.etiqueta.umaPonta === true))
+  assert.deepEqual(destino.find(i => i.id === 'destino-szs1-1').etiqueta.pontaA, { borne: '2', componente: 'DQFB1' })
+  assert.ok(destino.find(i => i.id === 'destino-cis1-1').aviso)
+  assert.doesNotThrow(() => validarCatalogo({ revisoes: [revisao] }))
+})
+
+test('as revisões r1 (de antes) e r2 (botoeira) convivem; pedido antigo continua na r1', () => {
+  const ler = nome => JSON.parse(readFileSync(new URL(`../catalogo/${nome}`, import.meta.url), 'utf8')).revisoes
+  const catalogo = validarCatalogo({ revisoes: [...ler('mrl-220v-7.5kw.r1.json'), ...ler('mrl-220v-7.5kw.r2.json')] })
+  const v = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
+  assert.equal(acharRevisao(catalogo, v).revisao, 2)
+  const r1 = acharRevisao(catalogo, v, 1)
+  assert.ok(r1.itens.some(i => i.id === 'ciu'))
+  assert.ok(!r1.itens.some(i => i.bloco === 'destinos-botoeira-inspecao'))
+  assert.equal(acharRevisao(catalogo, v, 2).itens.filter(i => i.bloco === 'destinos-botoeira-inspecao').length, 34)
 })

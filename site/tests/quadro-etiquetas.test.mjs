@@ -89,3 +89,12 @@ test('editar ou remover item inexistente é recusado', () => {
   assert.throws(() => editarEtiqueta(novoPedido(c), 'nao-existe', ['x']), /item não encontrado/i)
   assert.throws(() => removerEtiqueta(novoPedido(c), 'nao-existe'), /item não encontrado/i)
 })
+
+test('item de bandeira com umaPonta gera uma etiqueta só, com o borne duas vezes', () => {
+  const c = catalogo()
+  const item = c.revisoes[0].itens.find(i => i.etiqueta.familia === 'fio')
+  item.etiqueta = { ...item.etiqueta, umaPonta: true }
+  const doItem = montarEtiquetas(novoPedido(c), c).filter(e => e.itemId === item.id)
+  assert.equal(doItem.length, 1)
+  assert.deepEqual(doItem[0].linhas, [item.etiqueta.pontaA.borne, item.etiqueta.pontaA.componente, item.etiqueta.pontaA.borne])
+})

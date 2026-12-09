@@ -1,0 +1,17 @@
+MES1|NF|MES|Parada de emergência do quadro (101A → 110)
+CIS1|NF|CIS|Seletora Normal/Inspeção: sinal X9 (301 → X9)
+CIS2|NF|CIS|Seletora: abre a cadeia 122B → 123 em inspeção
+CIS3|NA|CIS|Seletora: habilita 301 para SUBIR e DESCER
+CIS4|NA|CIS|Seletora: habilita a ponte de segurança 118 → 125
+CIU1|NA|CIU|SUBIR: sinal X10
+CIU2|NA|CIU|SUBIR: fecha a segurança 118 → 125
+CID1|NA|CID|DESCER: sinal X11
+CID2|NA|CID|DESCER: fecha a segurança 118 → 125
+SZS1|NF|SZ|Resgate: corta a segurança 101 ao entrar em resgate
+SZS2|NA|SZ|Resgate: +12 V de emergência (DC12 ↔ T02)
+SZS3|NA|SZ|Resgate: trinco 133 ↔ ERB MS+
+SZS4|NA|SZ|Resgate: trinco 131 ↔ ERB MS-
+SZS5|NA|SZ|Resgate: ZQ+ da ERB ↔ ZQ1+ do freio
+TIS1|NA|TIS|Habilita o teste remoto do limitador
+RTB1|NA|S1|Atuação remota do limitador
+RRB1|NA|S1|Rearme remoto do limitador
