@@ -183,11 +183,24 @@ test('as bandeiras de destino saem uma por terminal (34), sem a segunda ponta', 
 
 test('as revisões r1 (de antes) e r2 (botoeira) convivem; pedido antigo continua na r1', () => {
   const ler = nome => JSON.parse(readFileSync(new URL(`../catalogo/${nome}`, import.meta.url), 'utf8')).revisoes
-  const catalogo = validarCatalogo({ revisoes: [...ler('mrl-220v-7.5kw.r1.json'), ...ler('mrl-220v-7.5kw.r2.json')] })
+  const catalogo = validarCatalogo({ revisoes: [...ler('mrl-220v-7.5kw.r1.json'), ...ler('mrl-220v-7.5kw.r2.json'), ...ler('mrl-220v-7.5kw.r3.json')] })
   const v = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
-  assert.equal(acharRevisao(catalogo, v).revisao, 2)
+  assert.equal(acharRevisao(catalogo, v).revisao, 3)
   const r1 = acharRevisao(catalogo, v, 1)
   assert.ok(r1.itens.some(i => i.id === 'ciu'))
   assert.ok(!r1.itens.some(i => i.bloco === 'destinos-botoeira-inspecao'))
   assert.equal(acharRevisao(catalogo, v, 2).itens.filter(i => i.bloco === 'destinos-botoeira-inspecao').length, 34)
+})
+
+test('r3 dá código de peça a 16 componentes e deixa 9 pendentes; r2 continua como foi publicada', () => {
+  const ler = nome => JSON.parse(readFileSync(new URL(`../catalogo/${nome}`, import.meta.url), 'utf8')).revisoes[0]
+  const r3 = ler('mrl-220v-7.5kw.r3.json')
+  const cod = tag => r3.itens.find(i => i.tag === tag).codigoPeca
+  assert.equal(cod('QFB1'), 'VPMP-333')
+  assert.equal(cod('DQFB2'), 'VPMP-761')
+  assert.equal(cod('TRF'), 'VPMP-898')
+  assert.equal(cod('NICE-L-C-40XX'), 'VPB-196')
+  const pendentes = r3.itens.filter(i => i.etiqueta.familia === 'componente' && i.codigoPeca === null).map(i => i.tag).sort()
+  assert.deepEqual(pendentes, ['CTRL', 'DRT-A', 'LIHS1', 'MCTC-KCB-B4A-F1', 'MCTC-KCB-B4A-F2', 'MCTC-KCB-B4A-F3', 'MCTC-KCB-B4A-OVP', 'MCTC-PG-E', 'QFB4'])
+  assert.equal(ler('mrl-220v-7.5kw.r2.json').itens.find(i => i.tag === 'TRF').codigoPeca, null)
 })
