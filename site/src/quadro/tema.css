@@ -131,7 +131,8 @@
 .quadros-selecao-fixa { position: sticky; top: 0; z-index: 5; padding: 12px 16px; }
 .quadros-selecao-fixa h2 { margin: 2px 0 6px; font-size: 1rem; }
 .quadros-grade-blocos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 16px; margin: 6px 0; }
-.quadros-grade-blocos .quadros-marca { margin: 2px 0; font-size: .85rem; }
+.quadros-grade-blocos .quadros-marca, .quadros-selecao-fixa > .quadros-marca { margin: 1px 0; font-size: .78rem; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.35; color: #475569; }
+.quadros-grade-blocos .quadros-marca input { width: 15px; height: 15px; }
 .quadros-titulo-bloco { margin: 14px 0 4px; font-size: .9rem; }
 .quadros-lista-etiquetas { max-height: none; }
 @media (max-width: 760px) {

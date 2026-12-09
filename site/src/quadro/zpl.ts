@@ -16,6 +16,10 @@ export const COLUNAS_COMP = 2
 export const VAO_COMP = 1 * PONTOS_POR_MM // 12
 export const LARGURA_LINHA_COMP = COLUNAS_COMP * LARGURA_COMP + (COLUNAS_COMP - 1) * VAO_COMP // 1212 (101 mm)
 const ENTRELINHA = 1.15
+/** Blocos de contato WEG da botoeira de inspeção: etiqueta de 15 × 25 mm só com o texto no meio (sem faixas de borne). */
+export const ehBlocoWeg = (e: Etiqueta) => e.familia === 'componente' && e.bloco === 'comp-d-botoeira-inspecao'
+/** Etiqueta que vai no rolo de 30 × 50 mm: componente que não é bloco WEG. */
+export const vaiNoRoloDeComponentes = (e: Etiqueta) => e.familia === 'componente' && !ehBlocoWeg(e)
 const VAO_ENTRE_TEXTOS = 12
 const MARGEM = 6
 const FAIXA_BORNE = 5 * PONTOS_POR_MM // 60
@@ -119,16 +123,37 @@ function bandeira(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
   return { zpl, excede: !b.cabe || !c.cabe }
 }
 
+/** Bloco WEG em 15 × 25 mm: só o texto (tag grande e, se houver, o tipo menor), centrado na horizontal e na vertical. */
+function textoCentral(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
+  const [tag = '', ...resto] = e.linhas.map(limpar).filter(Boolean)
+  const extra = resto.join(' ')
+  const util = LARGURA - 2 * MARGEM
+  const alto = ALTURA - 2 * MARGEM
+  const t = ajustar(tag, 72, util)
+  const d = extra ? ajustar(extra, 36, util) : { altura: 0, cabe: true }
+  const total = () => Math.round(t.altura * ENTRELINHA) + (extra ? 6 + Math.round(d.altura * ENTRELINHA) : 0)
+  while (total() > alto && t.altura > FONTE_MINIMA) t.altura--
+  let y = Math.max(0, Math.round((ALTURA - total()) / 2))
+  let zpl = `^FO${x + MARGEM},${y}${fonte('N', t.altura)}^FB${util},1,0,C,0^FD${tag}^FS`
+  if (extra) {
+    y += Math.round(t.altura * ENTRELINHA) + 6
+    zpl += `^FO${x + MARGEM},${y}${fonte('N', d.altura)}^FB${util},1,0,C,0^FD${extra}^FS`
+  }
+  return { zpl, excede: !t.cabe || !d.cabe || total() > alto }
+}
+
 /** Conteúdo de uma etiqueta deslocada `x` pontos: componente em 30 × 50 mm (altura × largura), fio em 15 × 25 mm. A do quadro usa `etiquetaQuadroZpl`. */
 export function etiquetaZpl(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
   if (e.familia === 'quadro') throw new Error('A etiqueta do quadro tem tamanho próprio: use etiquetaQuadroZpl.')
   if (e.familia === 'fio') return bandeira(e, x)
+  if (ehBlocoWeg(e)) return textoCentral(e, x)
   return componente(e, x)
 }
 
 /** Uma linha do rolo: 2 componentes de 30 × 50 mm ou 4 fios de 15 × 25 mm (decide pela primeira etiqueta). */
 export function linhaZpl(grupo: (Etiqueta | null)[]): string {
-  const comp = grupo.find(e => e)?.familia === 'componente'
+  const primeira = grupo.find(e => e)
+  const comp = primeira ? vaiNoRoloDeComponentes(primeira) : false
   const colunas = comp ? COLUNAS_COMP : COLUNAS
   const passo = comp ? LARGURA_COMP + VAO_COMP : LARGURA + VAO
   let corpo = ''
@@ -139,7 +164,7 @@ export function linhaZpl(grupo: (Etiqueta | null)[]): string {
 }
 
 const dasLinhas = (todas: Etiqueta[]) => todas.filter(e => e.familia !== 'quadro')
-const ehComponente = (e: Etiqueta) => e.familia === 'componente'
+const ehComponente = vaiNoRoloDeComponentes
 
 function emGrupos(lista: Etiqueta[], colunas: number): Etiqueta[][] {
   const grupos: Etiqueta[][] = []
@@ -207,6 +232,13 @@ function celula(e: Etiqueta): string {
     const c = ajustar(limpar(nome), 48, LARGURA - 2 * FAIXA_BORNE - 2 * MARGEM)
     return `<div class="et f"><span class="borne ${classeFonte(b.altura)}">${esc(borne)}</span><span class="meio ${classeFonte(c.altura)}">${esc(nome)}</span><span class="borne d ${classeFonte(b.altura)}">${esc(borne)}</span></div>`
   }
+  if (ehBlocoWeg(e)) {
+    const [tag = '', ...resto] = e.linhas.map(limpar).filter(Boolean)
+    const extra = resto.join(' ')
+    const t = ajustar(tag, 72, LARGURA - 2 * MARGEM)
+    const d = extra ? ajustar(extra, 36, LARGURA - 2 * MARGEM) : null
+    return `<div class="et t"><b class="${classeFonte(t.altura)}">${esc(tag)}</b>${d ? `<small class="${classeFonte(d.altura)}">${esc(extra)}</small>` : ''}</div>`
+  }
   const d = dividirComponente(e.linhas[0] ?? '', e.linhas.slice(1).join(' '))
   const tag = d.tag.map(l => `<b class="${classeFonte(d.alturaTag)}">${esc(l)}</b>`).join('')
   const descricao = d.descricao.map(l => `<small class="${classeFonte(d.alturaDescricao)}">${esc(l)}</small>`).join('')
@@ -223,6 +255,8 @@ body { margin: 0; font-family: Arial, sans-serif; }
 .et.c { width: 50mm; height: 30mm; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .c b, .c small { display: block; line-height: 1.15; white-space: nowrap; }
 .c small { margin-top: .5mm; }
+.et.t { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.t b, .t small { display: block; line-height: 1.15; white-space: nowrap; }
 .f { grid-template-columns: 5mm minmax(0, 1fr) 5mm; }
 .borne { writing-mode: vertical-rl; transform: rotate(180deg); }
 .borne.d { transform: none; }

@@ -7,6 +7,8 @@ body { margin: 0; font-family: Arial, sans-serif; }
 .et.c { width: 50mm; height: 30mm; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .c b, .c small { display: block; line-height: 1.15; white-space: nowrap; }
 .c small { margin-top: .5mm; }
+.et.t { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.t b, .t small { display: block; line-height: 1.15; white-space: nowrap; }
 .f { grid-template-columns: 5mm minmax(0, 1fr) 5mm; }
 .borne { writing-mode: vertical-rl; transform: rotate(180deg); }
 .borne.d { transform: none; }

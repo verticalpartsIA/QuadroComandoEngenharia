@@ -6,7 +6,7 @@ import { explicarStatus, lerStatusHS, medidaEtiqueta } from '../status-zebra.ts'
 import type { Impressora } from '../impressao.ts'
 import { ROLOS, ROLO_PADRAO, acharRolo, zplConfigurarRolo } from '../rolos.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
-import { MINIMO_QUADRO_MM, componentesZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, paginasHtml } from '../zpl.ts'
+import { MINIMO_QUADRO_MM, componentesZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, paginasHtml, vaiNoRoloDeComponentes } from '../zpl.ts'
 
 const TAMANHOS = { '150': acharRolo('quadro-150'), '100': acharRolo('quadro-100') } as const
 const CHAVE_ROLO = 'vp-zebra-rolo'
@@ -21,7 +21,7 @@ const TITULO_BLOCO: Record<string, string> = {
   'comp-a-inversor': 'Componentes · N2-A inversor e PG',
   'comp-b-placas': 'Componentes · N2-B placas KCB-B4A e PCB-D1',
   'comp-c-liberacao-freio': 'Componentes · N2-C liberação de freio (ERB)',
-  'comp-d-botoeira-inspecao': 'Botoeira de inspeção · 17 blocos WEG (componentes)',
+  'comp-d-botoeira-inspecao': 'Botoeira de inspeção · 17 blocos WEG (15 × 25)',
   'bandeiras-botoeira-inspecao': 'Botoeira de inspeção · bandeiras dos terminais (34)',
   'destinos-botoeira-inspecao': 'Botoeira de inspeção · bandeiras de destino (34)',
   'comp-e-h-disjuntores': 'Componentes · N2-E/H disjuntores e chave geral',
@@ -64,8 +64,8 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [editando, setEditando] = useState<{ itemId: string; texto: string; nota: string } | null>(null)
 
   const marcadas = daLinha.filter(e => !desmarcadas.has(e.id))
-  const marcadasComp = marcadas.filter(e => e.familia === 'componente')
-  const marcadasFios = marcadas.filter(e => e.familia !== 'componente')
+  const marcadasComp = marcadas.filter(vaiNoRoloDeComponentes)
+  const marcadasFios = marcadas.filter(e => !vaiNoRoloDeComponentes(e))
   const medida = tamanho === 'outro' ? outro : TAMANHOS[tamanho]
   const excedem = marcadas.filter(e => etiquetaZpl(e, 0).excede)
   const pendentes = marcadas.filter(e => e.pendente)
