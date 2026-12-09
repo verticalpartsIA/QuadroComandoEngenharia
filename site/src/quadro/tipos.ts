@@ -25,7 +25,7 @@ export type ItemCatalogo = {
   quantidade: number
   tipo: 'fixo' | 'variavel'
   folhaEsquema: string | null
-  fonte: 'zl' | 'jh' | 'csv' | 'conexoes'
+  fonte: 'zl' | 'jh' | 'csv' | 'conexoes' | 'botoeira'
   conferidoPor: string | null
   conferidoEm: string | null
   etiqueta: EtiquetaCatalogo

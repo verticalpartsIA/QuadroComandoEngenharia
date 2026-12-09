@@ -9,7 +9,7 @@
       },
       "revisao": 1,
       "diagrama": "ZL",
-      "publicadaEm": "2026-12-09T16:25:13.714Z",
+      "publicadaEm": "2026-12-09T17:00:59.678Z",
       "itens": [
         {
           "id": "quadro",
@@ -26,27 +26,6 @@
           "conferidoEm": null,
           "etiqueta": {
             "familia": "quadro"
-          }
-        },
-        {
-          "id": "ciu",
-          "tag": "CIU",
-          "descricao": "Emergency electric operation up button",
-          "bloco": "comp-d-botoeira-inspecao",
-          "endereco": "N2-D",
-          "local": "Control cabinat",
-          "codigoPeca": null,
-          "quantidade": 1,
-          "tipo": "fixo",
-          "folhaEsquema": "/14.4:B",
-          "fonte": "zl",
-          "conferidoPor": null,
-          "conferidoEm": null,
-          "etiqueta": {
-            "familia": "componente",
-            "linhas": [
-              "CIU"
-            ]
           }
         },
         {
@@ -320,27 +299,6 @@
           }
         },
         {
-          "id": "mes",
-          "tag": "MES",
-          "descricao": "Emergency stop switch",
-          "bloco": "comp-d-botoeira-inspecao",
-          "endereco": "N2-D",
-          "local": "Control cabinat",
-          "codigoPeca": null,
-          "quantidade": 1,
-          "tipo": "fixo",
-          "folhaEsquema": "/14.5:C",
-          "fonte": "zl",
-          "conferidoPor": null,
-          "conferidoEm": null,
-          "etiqueta": {
-            "familia": "componente",
-            "linhas": [
-              "MES"
-            ]
-          }
-        },
-        {
           "id": "nice-l-c-40xx",
           "tag": "NICE-L-C-40XX",
           "descricao": "Inverter",
@@ -466,27 +424,6 @@
           }
         },
         {
-          "id": "s1",
-          "tag": "S1",
-          "descricao": "Speed limiter remote action switch",
-          "bloco": "comp-d-botoeira-inspecao",
-          "endereco": "N2-D",
-          "local": "Control cabinat",
-          "codigoPeca": null,
-          "quantidade": 1,
-          "tipo": "fixo",
-          "folhaEsquema": "/22.2:C",
-          "fonte": "zl",
-          "conferidoPor": null,
-          "conferidoEm": null,
-          "etiqueta": {
-            "familia": "componente",
-            "linhas": [
-              "S1"
-            ]
-          }
-        },
-        {
           "id": "sw",
           "tag": "SW",
           "descricao": "Run contactor",
@@ -504,27 +441,6 @@
             "familia": "componente",
             "linhas": [
               "SW"
-            ]
-          }
-        },
-        {
-          "id": "tis",
-          "tag": "TIS",
-          "descricao": "Speed limiter remote action switch",
-          "bloco": "comp-d-botoeira-inspecao",
-          "endereco": "N2-D",
-          "local": "Control cabinat",
-          "codigoPeca": null,
-          "quantidade": 1,
-          "tipo": "fixo",
-          "folhaEsquema": "/22.2:B",
-          "fonte": "zl",
-          "conferidoPor": null,
-          "conferidoEm": null,
-          "etiqueta": {
-            "familia": "componente",
-            "linhas": [
-              "TIS"
             ]
           }
         },
@@ -567,27 +483,6 @@
             "familia": "componente",
             "linhas": [
               "BY"
-            ]
-          }
-        },
-        {
-          "id": "cid",
-          "tag": "CID",
-          "descricao": "Emergency electric operation down button",
-          "bloco": "comp-d-botoeira-inspecao",
-          "endereco": "N2-D",
-          "local": "Control cabinat",
-          "codigoPeca": null,
-          "quantidade": 1,
-          "tipo": "fixo",
-          "folhaEsquema": "/14.5:B",
-          "fonte": "zl",
-          "conferidoPor": null,
-          "conferidoEm": null,
-          "etiqueta": {
-            "familia": "componente",
-            "linhas": [
-              "CID"
             ]
           }
         },
@@ -652,6 +547,805 @@
             "linhas": [
               "DQFB3"
             ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-mes1",
+          "tag": "MES1",
+          "descricao": "Bloco NF · Parada de emergência do quadro (101A → 110)",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MES1",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-mes1",
+          "tag": "MES1:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco MES1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "MES1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "MES1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis1",
+          "tag": "CIS1",
+          "descricao": "Bloco NF · Seletora Normal/Inspeção: sinal X9 (301 → X9)",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS1",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis1",
+          "tag": "CIS1:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco CIS1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "CIS1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "CIS1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis2",
+          "tag": "CIS2",
+          "descricao": "Bloco NF · Seletora: abre a cadeia 122B → 123 em inspeção",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS2",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis2",
+          "tag": "CIS2:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco CIS2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "CIS2"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "CIS2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis3",
+          "tag": "CIS3",
+          "descricao": "Bloco NA · Seletora: habilita 301 para SUBIR e DESCER",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS3",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis3",
+          "tag": "CIS3:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIS3",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIS3"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIS3"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis4",
+          "tag": "CIS4",
+          "descricao": "Bloco NA · Seletora: habilita a ponte de segurança 118 → 125",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS4",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis4",
+          "tag": "CIS4:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIS4",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIS4"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIS4"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-ciu1",
+          "tag": "CIU1",
+          "descricao": "Bloco NA · SUBIR: sinal X10",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIU1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-ciu1",
+          "tag": "CIU1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIU1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-ciu2",
+          "tag": "CIU2",
+          "descricao": "Bloco NA · SUBIR: fecha a segurança 118 → 125",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIU2",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-ciu2",
+          "tag": "CIU2:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIU2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cid1",
+          "tag": "CID1",
+          "descricao": "Bloco NA · DESCER: sinal X11",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CID1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cid1",
+          "tag": "CID1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CID1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CID1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CID1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cid2",
+          "tag": "CID2",
+          "descricao": "Bloco NA · DESCER: fecha a segurança 118 → 125",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CID2",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cid2",
+          "tag": "CID2:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CID2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CID2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CID2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs1",
+          "tag": "SZS1",
+          "descricao": "Bloco NF · Resgate: corta a segurança 101 ao entrar em resgate",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS1",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs1",
+          "tag": "SZS1:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco SZS1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "SZS1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "SZS1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs2",
+          "tag": "SZS2",
+          "descricao": "Bloco NA · Resgate: +12 V de emergência (DC12 ↔ T02)",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS2",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs2",
+          "tag": "SZS2:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs3",
+          "tag": "SZS3",
+          "descricao": "Bloco NA · Resgate: trinco 133 ↔ ERB MS+",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS3",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs3",
+          "tag": "SZS3:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS3",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS3"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS3"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs4",
+          "tag": "SZS4",
+          "descricao": "Bloco NA · Resgate: trinco 131 ↔ ERB MS-",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS4",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs4",
+          "tag": "SZS4:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS4",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS4"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS4"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs5",
+          "tag": "SZS5",
+          "descricao": "Bloco NA · Resgate: ZQ+ da ERB ↔ ZQ1+ do freio",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS5",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs5",
+          "tag": "SZS5:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS5",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS5"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS5"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-tis1",
+          "tag": "TIS1",
+          "descricao": "Bloco NA · Habilita o teste remoto do limitador",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "TIS1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-tis1",
+          "tag": "TIS1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco TIS1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "TIS1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "TIS1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-rtb1",
+          "tag": "RTB1",
+          "descricao": "Bloco NA · Atuação remota do limitador",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "RTB1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-rtb1",
+          "tag": "RTB1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco RTB1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "RTB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RTB1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-rrb1",
+          "tag": "RRB1",
+          "descricao": "Bloco NA · Rearme remoto do limitador",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "RRB1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-rrb1",
+          "tag": "RRB1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco RRB1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "RRB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RRB1"
+            }
           }
         },
         {
@@ -1691,46 +2385,6 @@
             "familia": "componente",
             "linhas": [
               "VPMP-112"
-            ]
-          }
-        },
-        {
-          "id": "vpmp-861",
-          "tag": "VPMP-861",
-          "descricao": "BLOCO DE CONTATO NA - BC10F-CSW",
-          "bloco": "material-sem-tag",
-          "local": "Quadro",
-          "codigoPeca": "VPMP-861",
-          "quantidade": 11,
-          "tipo": "variavel",
-          "folhaEsquema": null,
-          "fonte": "csv",
-          "conferidoPor": null,
-          "conferidoEm": null,
-          "etiqueta": {
-            "familia": "componente",
-            "linhas": [
-              "VPMP-861"
-            ]
-          }
-        },
-        {
-          "id": "vpmp-862",
-          "tag": "VPMP-862",
-          "descricao": "BLOCO DE CONTATO NF - BC01F-CSW",
-          "bloco": "material-sem-tag",
-          "local": "Quadro",
-          "codigoPeca": "VPMP-862",
-          "quantidade": 4,
-          "tipo": "variavel",
-          "folhaEsquema": null,
-          "fonte": "csv",
-          "conferidoPor": null,
-          "conferidoEm": null,
-          "etiqueta": {
-            "familia": "componente",
-            "linhas": [
-              "VPMP-862"
             ]
           }
         },

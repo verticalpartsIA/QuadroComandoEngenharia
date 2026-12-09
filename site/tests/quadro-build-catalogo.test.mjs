@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { validarCatalogo } from '../src/quadro/catalogo.ts'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { lerFios, lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
+import { lerBlocosBotoeira, lerFios, lerListaMateriais, montarRevisao } from '../tools/build-catalogo.ts'
 
 const csv = [
   'QUADRO DE COMANDO NICE3000 MRL 15KW/380V BST VERTICAL PARTS;;;;;;',
@@ -132,4 +132,28 @@ test('fio em borne que a peça montada não tem sai com aviso; jumper só de ban
 
 test('lerFios recusa linha com número errado de campos', () => {
   assert.throws(() => lerFios('1|1|#013|PE'), /linha 1/)
+})
+
+const textoBlocos = readFileSync(new URL('../catalogo/fontes/botoeira-inspecao-blocos.txt', import.meta.url), 'utf8')
+
+test('botoeira de inspeção: 17 blocos WEG, 4 NF e 13 NA', () => {
+  const blocos = lerBlocosBotoeira(textoBlocos)
+  assert.equal(blocos.length, 17)
+  assert.equal(blocos.filter(b => b.tipo === 'NF').length, 4)
+  assert.equal(blocos.filter(b => b.tipo === 'NA').length, 13)
+  assert.throws(() => lerBlocosBotoeira('MES1|NF|MES|x'), /17 blocos/)
+})
+
+test('botoeira de inspeção sai com 17 etiquetas de componente e 34 bandeiras de terminal', () => {
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, blocosBotoeira: lerBlocosBotoeira(textoBlocos), revisao: 1 })
+  const comp = revisao.itens.filter(i => i.bloco === 'comp-d-botoeira-inspecao')
+  const band = revisao.itens.filter(i => i.bloco === 'bandeiras-botoeira-inspecao')
+  assert.equal(comp.length, 17)
+  assert.equal(band.length * 2, 34)
+  const nf = band.find(i => i.tag === 'CIS2:1-2')
+  assert.deepEqual(nf.etiqueta, { familia: 'fio', pontaA: { borne: '1', componente: 'CIS2' }, pontaB: { borne: '2', componente: 'CIS2' } })
+  const na = band.find(i => i.tag === 'CIU1:3-4')
+  assert.equal(na.etiqueta.pontaA.borne, '3')
+  assert.equal(na.etiqueta.pontaB.borne, '4')
+  assert.doesNotThrow(() => validarCatalogo({ revisoes: [revisao] }))
 })
