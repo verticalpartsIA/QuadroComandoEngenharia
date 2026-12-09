@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuadro } from '../app.tsx'
 import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar } from '../etiquetas.ts'
-import { enviarZpl, imprimirPlanoB, listarImpressoras, pedirStatus } from '../impressao.ts'
+import { enviarZpl, escolherParaStatus, imprimirPlanoB, listarImpressoras, pedirStatus } from '../impressao.ts'
 import { explicarStatus, lerStatusHS, medidaEtiqueta } from '../status-zebra.ts'
 import type { Impressora } from '../impressao.ts'
 import { ROLOS, ROLO_PADRAO, acharRolo, zplConfigurarRolo } from '../rolos.ts'
@@ -138,9 +138,10 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       // Só a conexão direta (USB) devolve o status; a fila do driver do Windows não responde ao ~HS.
       const lista = await listarImpressoras()
       setImpressoras(lista)
-      const direta = lista.find(i => i.bruto?.connection !== 'driver')
-      if (!direta) { setErro('O status só vem da impressora ligada direto por USB, e o Browser Print só achou filas do driver. Confira o cabo USB e clique em Procurar impressoras.'); return }
-      const bruto = await pedirStatus(direta)
+      if (!lista.some(i => i.uid === impressora)) setImpressora(lista[0]?.uid ?? '')
+      const escolha = escolherParaStatus(lista, impressora)
+      if ('motivo' in escolha) { setErro(escolha.motivo); return }
+      const bruto = await pedirStatus(escolha.destino)
       const lido = lerStatusHS(bruto)
       setStatus(lido
         ? { linhas: [...explicarStatus(lido), medidaEtiqueta(lido)], bruto }
