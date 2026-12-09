@@ -7,6 +7,7 @@ import { Entrevista } from './telas/Entrevista.tsx'
 import { Pedidos } from './telas/Pedidos.tsx'
 import { Checklist } from './telas/Checklist.tsx'
 import { Folha } from './telas/Folha.tsx'
+import { Calculadora } from './telas/Calculadora.tsx'
 import './tema.css'
 
 type Contexto = { catalogo: Catalogo; store: QuadroStore }
@@ -67,7 +68,8 @@ export function QuadrosApp({ onVoltar }: { onVoltar?: () => void } = {}) {
             {vista === 'checklist' ? <Checklist key={aberto.id} pedido={aberto} /> : <Folha pedido={aberto} />}
           </div>}
         </section>}
-        {aba !== 'pedidos' && <section className="quadros-cartao">
+        {aba === 'cabos' && <Calculadora />}
+        {aba === 'observacoes' && <section className="quadros-cartao">
           <h1>{ABAS.find(item => item.id === aba)?.titulo}</h1>
           <p className="muted">Em construção.</p>
         </section>}
