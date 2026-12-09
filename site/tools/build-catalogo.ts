@@ -126,6 +126,10 @@ export function lerDestinosBotoeira(texto: string, blocos: BlocoBotoeira[]): Des
   if (new Set(lidos.map(l => l.terminal)).size !== validos.size || lidos.length !== validos.size) throw new Error(`Faltam ou sobram destinos: a botoeira tem ${validos.size} terminais e a fonte ${lidos.length} linhas.`)
   return lidos
 }
+// Peças que não se compram à parte: vêm montadas na placa. Levam o código da placa e a descrição própria.
+const VEM_COM_A_PLACA: Record<string, string> = {
+  'MCTC-KCB-B4A-F1': 'MCTC-KCB-B4A', 'MCTC-KCB-B4A-F2': 'MCTC-KCB-B4A', 'MCTC-KCB-B4A-F3': 'MCTC-KCB-B4A', 'MCTC-KCB-B4A-OVP': 'MCTC-KCB-B4A'
+}
 const ATUADORES_SUBSTITUIDOS = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
 const CODIGO_BLOCO = { NF: 'VPMP-862', NA: 'VPMP-861' } as const
 
@@ -149,17 +153,19 @@ export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fi
     codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'csv', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'quadro' }
   }]
   for (const parte of partes.filter(p => p.local === 'Control cabinat' && !(blocosBotoeira.length && ATUADORES_SUBSTITUIDOS.has(p.tag)))) {
-    const codigo = mapa[parte.tag]
+    const placa = VEM_COM_A_PLACA[parte.tag]
+    const codigo = placa ? mapa[placa] : mapa[parte.tag]
     const material = codigo ? porCodigo.get(codigo) : undefined
     if (!codigo) pendencias.push(`código sem mapa: ${parte.tag}`)
     else if (!material) pendencias.push(`mapa aponta para código fora da lista de materiais: ${parte.tag} → ${codigo}`)
     if (material) reivindicados.add(material.codigo)
-    const endereco = enderecos?.[parte.tag]
+    const endereco = enderecos?.[parte.tag] ?? (placa ? enderecos?.[placa] : undefined)
     if (enderecos && !endereco) pendencias.push(`endereço sem mapa: ${parte.tag}`)
     itens.push({
-      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag, endereco), ...(endereco ? { endereco } : {}), local: parte.local,
+      id: slug(parte.tag), tag: parte.tag, descricao: placa ? parte.significado : material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag, endereco), ...(endereco ? { endereco } : {}), local: parte.local,
       codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao || null,
-      fonte: 'zl', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [parte.tag] }
+      fonte: 'zl', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [parte.tag] },
+      ...(placa ? { aviso: `Vem montado na ${placa} (${codigo}); não é peça separada.` } : {})
     })
   }
   for (const b of blocosBotoeira) {
@@ -264,7 +270,7 @@ function principal() {
   const arquivoDestinos = resolve(saida, 'fontes/botoeira-inspecao-destinos.txt')
   const destinosBotoeira = existsSync(arquivoDestinos) ? lerDestinosBotoeira(readFileSync(arquivoDestinos, 'utf8'), blocosBotoeira) : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, revisao: Number(opcao('revisao', '3')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, revisao: Number(opcao('revisao', '4')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')

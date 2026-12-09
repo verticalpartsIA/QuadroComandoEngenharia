@@ -183,9 +183,9 @@ test('as bandeiras de destino saem uma por terminal (34), sem a segunda ponta', 
 
 test('as revisões r1 (de antes) e r2 (botoeira) convivem; pedido antigo continua na r1', () => {
   const ler = nome => JSON.parse(readFileSync(new URL(`../catalogo/${nome}`, import.meta.url), 'utf8')).revisoes
-  const catalogo = validarCatalogo({ revisoes: [...ler('mrl-220v-7.5kw.r1.json'), ...ler('mrl-220v-7.5kw.r2.json'), ...ler('mrl-220v-7.5kw.r3.json')] })
+  const catalogo = validarCatalogo({ revisoes: [...ler('mrl-220v-7.5kw.r1.json'), ...ler('mrl-220v-7.5kw.r2.json'), ...ler('mrl-220v-7.5kw.r3.json'), ...ler('mrl-220v-7.5kw.r4.json')] })
   const v = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
-  assert.equal(acharRevisao(catalogo, v).revisao, 3)
+  assert.equal(acharRevisao(catalogo, v).revisao, 4)
   const r1 = acharRevisao(catalogo, v, 1)
   assert.ok(r1.itens.some(i => i.id === 'ciu'))
   assert.ok(!r1.itens.some(i => i.bloco === 'destinos-botoeira-inspecao'))
@@ -203,4 +203,19 @@ test('r3 dá código de peça a 16 componentes e deixa 9 pendentes; r2 continua 
   const pendentes = r3.itens.filter(i => i.etiqueta.familia === 'componente' && i.codigoPeca === null).map(i => i.tag).sort()
   assert.deepEqual(pendentes, ['CTRL', 'DRT-A', 'LIHS1', 'MCTC-KCB-B4A-F1', 'MCTC-KCB-B4A-F2', 'MCTC-KCB-B4A-F3', 'MCTC-KCB-B4A-OVP', 'MCTC-PG-E', 'QFB4'])
   assert.equal(ler('mrl-220v-7.5kw.r2.json').itens.find(i => i.tag === 'TRF').codigoPeca, null)
+})
+
+test('r4: os 4 itens da placa KCB-B4A levam o código da placa e um aviso; sobram 5 pendentes; r3 não muda', () => {
+  const ler = nome => JSON.parse(readFileSync(new URL(`../catalogo/${nome}`, import.meta.url), 'utf8')).revisoes[0]
+  const r4 = ler('mrl-220v-7.5kw.r4.json')
+  const item = tag => r4.itens.find(i => i.tag === tag)
+  for (const tag of ['MCTC-KCB-B4A-F1', 'MCTC-KCB-B4A-F2', 'MCTC-KCB-B4A-F3', 'MCTC-KCB-B4A-OVP']) {
+    assert.equal(item(tag).codigoPeca, 'VPB-156', tag)
+    assert.equal(item(tag).endereco, 'N2-B', tag)
+    assert.match(item(tag).aviso, /Vem montado na MCTC-KCB-B4A/)
+    assert.equal(item(tag).descricao, ler('mrl-220v-7.5kw.r3.json').itens.find(i => i.tag === tag).descricao)
+  }
+  const pendentes = r4.itens.filter(i => i.etiqueta.familia === 'componente' && i.codigoPeca === null).map(i => i.tag).sort()
+  assert.deepEqual(pendentes, ['CTRL', 'DRT-A', 'LIHS1', 'MCTC-PG-E', 'QFB4'])
+  assert.equal(ler('mrl-220v-7.5kw.r3.json').itens.find(i => i.tag === 'MCTC-KCB-B4A-F1').codigoPeca, null)
 })
