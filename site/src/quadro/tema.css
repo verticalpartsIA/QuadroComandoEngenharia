@@ -1,0 +1,37 @@
+/* Tema da área Quadros (direção B). Vale só dentro de .quadros; não altera style.css. */
+.quadros {
+  --petroleo: #0b3a53;
+  --petroleo-2: #16506f;
+  --verde: #1f9d73;
+  --ambar: #8a5a00;
+  --fundo: #eef3f6;
+  --tinta: #14232c;
+  --suave: #566a76;
+  --linha: #d3dee5;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  background: var(--fundo);
+  color: var(--tinta);
+}
+.quadros-lateral { background: var(--petroleo); color: #f2f8fb; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px; }
+.quadros-lateral h2 { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #a9c6d6; margin: 0 0 8px; }
+.quadros-etapas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: etapa; }
+.quadros-etapas li { counter-increment: etapa; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; color: #cfe1ea; }
+.quadros-etapas li::before { content: counter(etapa); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; border: 1px solid #5c8aa3; }
+.quadros-etapas li[aria-current='step'] { background: var(--petroleo-2); color: #fff; }
+.quadros-etapas li[aria-current='step']::before { background: var(--verde); border-color: var(--verde); }
+.quadros-voltar { margin-top: auto; background: transparent; border: 1px solid #5c8aa3; color: #e6f1f6; border-radius: 8px; padding: 9px 12px; }
+.quadros-voltar:hover { background: var(--petroleo-2); }
+.quadros-principal { padding: 28px clamp(16px, 3vw, 40px); display: grid; gap: 20px; align-content: start; }
+.quadros-abas { display: flex; gap: 6px; border-bottom: 1px solid var(--linha); }
+.quadros-abas button { background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; color: var(--suave); font-weight: 600; }
+.quadros-abas button[aria-current='page'] { color: var(--petroleo); border-bottom-color: var(--verde); }
+.quadros-cartao { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 20px; }
+.quadros-aviso { background: #fff6e0; border: 1px solid #e3c374; color: var(--ambar); border-radius: 12px; padding: 12px 16px; }
+@media (max-width: 760px) {
+  .quadros { grid-template-columns: 1fr; }
+  .quadros-lateral { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px 16px; gap: 12px; }
+  .quadros-etapas { display: flex; flex-wrap: wrap; }
+  .quadros-voltar { margin-top: 0; }
+}
