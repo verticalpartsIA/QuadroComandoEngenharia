@@ -126,3 +126,16 @@
 .quadros-lista-etiquetas li > label, .quadros-marca { display: flex; flex-direction: row; align-items: center; gap: 8px; text-transform: none; letter-spacing: normal; font-size: .9rem; }
 .quadros-lista-etiquetas input[type='checkbox'], .quadros-marca input[type='checkbox'] { width: 18px; height: 18px; flex: none; }
 .quadros-previa { height: 130px; }
+
+/* Seleção de blocos fixa no topo: dá para ligar e desligar bloco sem rolar a página. */
+.quadros-selecao-fixa { position: sticky; top: 0; z-index: 5; padding: 12px 16px; }
+.quadros-selecao-fixa h2 { margin: 2px 0 6px; font-size: 1rem; }
+.quadros-grade-blocos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 16px; margin: 6px 0; }
+.quadros-grade-blocos .quadros-marca { margin: 2px 0; font-size: .85rem; }
+.quadros-titulo-bloco { margin: 14px 0 4px; font-size: .9rem; }
+.quadros-lista-etiquetas { max-height: none; }
+@media (max-width: 760px) {
+  /* No celular o documento rola; o pai com overflow:hidden impedia o sticky de grudar. */
+  .quadros-coluna { overflow: visible; }
+  .quadros-selecao-fixa { max-height: 50vh; overflow-y: auto; }
+}

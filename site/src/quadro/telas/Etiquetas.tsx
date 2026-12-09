@@ -109,33 +109,27 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
 
   const nada = !marcadas.length && !(comQuadro && quadro)
   return <div className="quadros-etiquetas">
-    <section className="quadros-cartao">
+    <section className="quadros-cartao quadros-selecao-fixa">
       <span className="quadros-eyebrow">Seleção</span><h2>O que imprimir</h2>
       <p className="muted">Marque os blocos que quer imprimir. Selecionadas: {marcadas.length + (comQuadro && quadro ? 1 : 0)} etiqueta(s).</p>
       <div className="quadros-assinaturas">
         <button className="quadros-secundario" onClick={() => { alternar(daLinha.map(x => x.id), true); setComQuadro(true) }}>Marcar todos os blocos</button>
         <button className="quadros-secundario" onClick={() => { alternar(daLinha.map(x => x.id), false); setComQuadro(false) }}>Limpar seleção</button>
       </div>
-      {blocos.map(b => {
-        const ids = daLinha.filter(e => e.bloco === b.bloco).map(e => e.id)
-        const ligadas = ids.filter(id => !desmarcadas.has(id)).length
-        return <MarcaBloco key={b.bloco} titulo={TITULO_BLOCO[b.bloco] ?? b.bloco} ligadas={ligadas} total={b.total} onChange={ligar => alternar(ids, ligar)} />
-      })}
-      {quadro && <label className="quadros-marca"><input type="checkbox" checked={comQuadro} onChange={e => setComQuadro(e.target.checked)} /> Etiqueta do quadro (pedido, cliente, destino)</label>}
-      <label>Tamanho da etiqueta do quadro
-        <select value={tamanho} onChange={e => setTamanho(e.target.value as Tamanho)}>
-          <option value="100">100 × 100 mm</option><option value="150">150 × 150 mm</option><option value="outro">Personalizado</option>
-        </select></label>
-      {tamanho === 'outro' && <div className="quadros-assinaturas">
-        <label>Largura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.larguraMm} onChange={e => setOutro({ ...outro, larguraMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, larguraMm: Math.max(MINIMO_QUADRO_MM, o.larguraMm) }))} /></label>
-        <label>Altura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.alturaMm} onChange={e => setOutro({ ...outro, alturaMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, alturaMm: Math.max(MINIMO_QUADRO_MM, o.alturaMm) }))} /></label>
-      </div>}
+      <div className="quadros-grade-blocos">
+        {blocos.map(b => {
+          const ids = daLinha.filter(e => e.bloco === b.bloco).map(e => e.id)
+          const ligadas = ids.filter(id => !desmarcadas.has(id)).length
+          return <MarcaBloco key={b.bloco} titulo={TITULO_BLOCO[b.bloco] ?? b.bloco} ligadas={ligadas} total={b.total} onChange={ligar => alternar(ids, ligar)} />
+        })}
+        {quadro && <label className="quadros-marca"><input type="checkbox" checked={comQuadro} onChange={e => setComQuadro(e.target.checked)} /> Etiqueta do quadro (1)</label>}
+      </div>
     </section>
 
     <section className="quadros-cartao">
       <span className="quadros-eyebrow">Etiquetas</span><h2>{marcadas.length} de {daLinha.length} marcadas</h2>
-      {blocos.map(b => <details key={b.bloco} open={b.total <= 40 && daLinha.some(e => e.bloco === b.bloco && !desmarcadas.has(e.id))}>
-        <summary>{TITULO_BLOCO[b.bloco] ?? b.bloco}</summary>
+      {blocos.filter(b => daLinha.some(e => e.bloco === b.bloco && !desmarcadas.has(e.id))).map(b => <div key={b.bloco}>
+        <h3 className="quadros-titulo-bloco">{TITULO_BLOCO[b.bloco] ?? b.bloco}</h3>
       <ul className="quadros-lista-etiquetas">
         {daLinha.filter(e => e.bloco === b.bloco).map(e => {
           const ex = etiquetaZpl(e, 0).excede
@@ -150,7 +144,8 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
             <button className="quadros-link" onClick={() => remover(e)}>Remover</button>
           </li>
         })}
-      </ul></details>)}
+      </ul></div>)}
+      {!marcadas.length && <p className="muted">Marque um ou mais blocos acima para ver as etiquetas.</p>}
       {editando && <div className="quadros-cartao" role="group" aria-label="Editar etiqueta">
         <label>Texto (uma linha por linha da etiqueta)<textarea rows={4} value={editando.texto} onChange={e => setEditando({ ...editando, texto: e.target.value })} /></label>
         <label>Por que mudou? (vira observação para a Engenharia)<input value={editando.nota} onChange={e => setEditando({ ...editando, nota: e.target.value })} /></label>
@@ -168,6 +163,14 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       <span className="quadros-eyebrow">Impressão</span><h2>Zebra</h2>
       {pendentes.length > 0 && <p className="quadros-aviso" role="alert">{pendentes.length} etiqueta(s) PENDENTE(S): falta o código da peça. Confira com a Engenharia antes de colar.</p>}
       {excedem.length > 0 && <p className="quadros-aviso" role="alert">{excedem.length} etiqueta(s) com texto grande demais: mesmo na fonte mínima de 2 mm não cabe em 25 × 15 mm. Edite o texto antes de imprimir.</p>}
+      <label>Tamanho da etiqueta do quadro
+        <select value={tamanho} onChange={e => setTamanho(e.target.value as Tamanho)}>
+          <option value="100">100 × 100 mm</option><option value="150">150 × 150 mm</option><option value="outro">Personalizado</option>
+        </select></label>
+      {tamanho === 'outro' && <div className="quadros-assinaturas">
+        <label>Largura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.larguraMm} onChange={e => setOutro({ ...outro, larguraMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, larguraMm: Math.max(MINIMO_QUADRO_MM, o.larguraMm) }))} /></label>
+        <label>Altura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.alturaMm} onChange={e => setOutro({ ...outro, alturaMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, alturaMm: Math.max(MINIMO_QUADRO_MM, o.alturaMm) }))} /></label>
+      </div>}
       <div className="quadros-assinaturas">
         <button className="quadros-secundario" onClick={detectar}>Procurar impressoras</button>
         <label>Impressora<select value={impressora} onChange={e => setImpressora(e.target.value)}>
