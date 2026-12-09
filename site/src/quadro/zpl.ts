@@ -18,6 +18,8 @@ export const LARGURA_LINHA_COMP = COLUNAS_COMP * LARGURA_COMP + (COLUNAS_COMP - 
 const ENTRELINHA = 1.15
 /** Blocos de contato WEG da botoeira de inspeção: etiqueta de 15 × 25 mm só com o texto no meio (sem faixas de borne). */
 export const ehBlocoWeg = (e: Etiqueta) => e.familia === 'componente' && e.bloco === 'comp-d-botoeira-inspecao'
+/** Altura da letra do tipo (NF/NA) nos blocos WEG: 2,0 mm. A tag do contato chega a 6 mm. */
+const ALTURA_TIPO_WEG = 2 * PONTOS_POR_MM
 /** Etiqueta que vai no rolo de 30 × 50 mm: componente que não é bloco WEG. */
 export const vaiNoRoloDeComponentes = (e: Etiqueta) => e.familia === 'componente' && !ehBlocoWeg(e)
 const VAO_ENTRE_TEXTOS = 12
@@ -130,7 +132,7 @@ function textoCentral(e: Etiqueta, x: number): { zpl: string; excede: boolean } 
   const util = LARGURA - 2 * MARGEM
   const alto = ALTURA - 2 * MARGEM
   const t = ajustar(tag, 72, util)
-  const d = extra ? ajustar(extra, 36, util) : { altura: 0, cabe: true }
+  const d = extra ? ajustar(extra, ALTURA_TIPO_WEG, util) : { altura: 0, cabe: true }
   const total = () => Math.round(t.altura * ENTRELINHA) + (extra ? 6 + Math.round(d.altura * ENTRELINHA) : 0)
   while (total() > alto && t.altura > FONTE_MINIMA) t.altura--
   let y = Math.max(0, Math.round((ALTURA - total()) / 2))
@@ -236,7 +238,7 @@ function celula(e: Etiqueta): string {
     const [tag = '', ...resto] = e.linhas.map(limpar).filter(Boolean)
     const extra = resto.join(' ')
     const t = ajustar(tag, 72, LARGURA - 2 * MARGEM)
-    const d = extra ? ajustar(extra, 36, LARGURA - 2 * MARGEM) : null
+    const d = extra ? ajustar(extra, ALTURA_TIPO_WEG, LARGURA - 2 * MARGEM) : null
     return `<div class="et t"><b class="${classeFonte(t.altura)}">${esc(tag)}</b>${d ? `<small class="${classeFonte(d.altura)}">${esc(extra)}</small>` : ''}</div>`
   }
   const d = dividirComponente(e.linhas[0] ?? '', e.linhas.slice(1).join(' '))
