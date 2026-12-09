@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chaveVariante, validarCatalogo } from '../src/quadro/catalogo.ts'
 import type { ItemCatalogo, Revisao, Variante } from '../src/quadro/tipos.ts'
-import { lerPartsList, linhasSemMarca, marcasSemDescricao } from './parts-list.ts'
+import { lerPartsList, lerPartsListRaw, linhasSemMarca, marcasSemDescricao, type ItemPartsList } from './parts-list.ts'
 import type { ItemPartsList } from './parts-list.ts'
 
 export type Material = { codigo: string; descricao: string; quantidade: number; tipo: 'fixo' | 'variavel'; tipoEmBranco?: true }
@@ -87,7 +87,7 @@ const BLOCOS_COMPONENTES: { bloco: string; letras: string; tags: string[] }[] = 
   { bloco: 'comp-b-placas', letras: "B", tags: ['MCTC-KCB-B4A', 'MCTC-PCB-D1'] },
   { bloco: 'comp-c-liberacao-freio', letras: 'C', tags: [] },
   { bloco: 'comp-d-botoeira-inspecao', letras: 'D', tags: ['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'] },
-  { bloco: 'comp-e-h-disjuntores', letras: 'EH', tags: ['QF', 'QFB1', 'QFB2', 'QFB3', 'QFB4', 'DQFB1', 'DQFB2', 'DQFB3', 'BC-1'] },
+  { bloco: 'comp-e-h-disjuntores', letras: 'EH', tags: ['QF', 'QFB1', 'QFB2', 'QFB3', 'QFB4', 'DQFB1', 'DQFB2', 'DQFB3'] },
   { bloco: 'comp-f-contatores', letras: 'F', tags: ['BY', 'FX', 'SW'] },
   { bloco: 'comp-g-transformador', letras: 'G', tags: [] },
   { bloco: 'comp-j-tomada-e-luz', letras: 'J', tags: ['CZ', 'CTRL', 'DRT-A', 'LIHS1'] }
@@ -128,7 +128,7 @@ export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fi
     if (enderecos && !endereco) pendencias.push(`endereço sem mapa: ${parte.tag}`)
     itens.push({
       id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag, endereco), ...(endereco ? { endereco } : {}), local: parte.local,
-      codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao,
+      codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao || null,
       fonte: 'zl', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [parte.tag] }
     })
   }
@@ -187,6 +187,11 @@ function principal() {
   const saida = resolve(raiz, 'catalogo')
   const variante: Variante = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
   const texto = execFileSync('pdftotext', ['-layout', '-f', '4', '-l', '5', pdf, '-'], { encoding: 'utf8', maxBuffer: 20_000_000 })
+  const textoRaw = execFileSync('pdftotext', ['-raw', '-f', '4', '-l', '5', pdf, '-'], { encoding: 'utf8', maxBuffer: 20_000_000 })
+  const arquivoExtras = resolve(raiz, 'catalogo/componentes-n2-extras.json')
+  const extras = existsSync(arquivoExtras) ? JSON.parse(readFileSync(arquivoExtras, 'utf8')) as ItemPartsList[] : []
+  const lidos = lerPartsList(texto)
+  const partes = [...lidos, ...lerPartsListRaw(textoRaw, lidos), ...extras]
   const arquivoMapa = resolve(saida, 'mapa-tag-codigo.json')
   const mapa = existsSync(arquivoMapa) ? JSON.parse(readFileSync(arquivoMapa, 'utf8')) as Record<string, string> : {}
   const arquivoEnderecos = resolve(saida, 'mapa-endereco.json')
@@ -194,12 +199,12 @@ function principal() {
   const arquivoFios = resolve(saida, 'fontes/fios-rev30-10.txt')
   const fios = existsSync(arquivoFios) ? lerFios(readFileSync(arquivoFios, 'utf8')) : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes: lerPartsList(texto), mapa, enderecos, fios, revisao: 1 })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, revisao: 1 })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
   escrever(`${revisao.chave}.r${revisao.revisao}.json`, JSON.stringify({ revisoes: [revisao] }, null, 2) + '\n')
-  escrever('fontes/zl-parts-list.json', JSON.stringify({ itens: lerPartsList(texto), linhasSemMarca: linhasSemMarca(texto), marcasSemDescricao: marcasSemDescricao(texto) }, null, 2) + '\n')
+  escrever('fontes/zl-parts-list.json', JSON.stringify({ itens: partes, linhasSemMarca: linhasSemMarca(texto), marcasSemDescricao: marcasSemDescricao(texto) }, null, 2) + '\n')
   escrever('relatorio-pendencias.md', relatorio(revisao, pendencias, linhasSemMarca(texto), marcasSemDescricao(texto)))
   if (!existsSync(arquivoMapa)) escrever('mapa-tag-codigo.json', '{}\n')
   console.log(`Catálogo ${revisao.chave} r${revisao.revisao}: ${revisao.itens.length} itens, ${pendencias.length} pendências.`)

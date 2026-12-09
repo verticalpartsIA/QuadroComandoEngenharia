@@ -9,7 +9,7 @@
       },
       "revisao": 1,
       "diagrama": "ZL",
-      "publicadaEm": "2026-12-09T16:20:19.494Z",
+      "publicadaEm": "2026-12-09T16:25:13.714Z",
       "itens": [
         {
           "id": "quadro",
@@ -546,6 +546,111 @@
             "familia": "componente",
             "linhas": [
               "TRF"
+            ]
+          }
+        },
+        {
+          "id": "by",
+          "tag": "BY",
+          "descricao": "Brake contactor",
+          "bloco": "comp-f-contatores",
+          "endereco": "N2-F1",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/17.3:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "BY"
+            ]
+          }
+        },
+        {
+          "id": "cid",
+          "tag": "CID",
+          "descricao": "Emergency electric operation down button",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/14.5:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CID"
+            ]
+          }
+        },
+        {
+          "id": "dqfb1",
+          "tag": "DQFB1",
+          "descricao": "DQFB1 (aparece na foto do painel N2, não consta no diagrama ZL)",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-E2",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DQFB1"
+            ]
+          }
+        },
+        {
+          "id": "dqfb2",
+          "tag": "DQFB2",
+          "descricao": "DQFB2 (aparece na foto do painel N2, não consta no diagrama ZL)",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-E4",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DQFB2"
+            ]
+          }
+        },
+        {
+          "id": "dqfb3",
+          "tag": "DQFB3",
+          "descricao": "DQFB3 (aparece na foto do painel N2, não consta no diagrama ZL)",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-H2",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DQFB3"
             ]
           }
         },

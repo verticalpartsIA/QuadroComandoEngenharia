@@ -587,6 +587,138 @@
       "local": "Hoistway",
       "significado": "Pit intercom",
       "posicao": "/36.5:E"
+    },
+    {
+      "tag": "EDP1",
+      "local": "Car",
+      "significado": "Light curtain of door 1",
+      "posicao": "/30.1:E"
+    },
+    {
+      "tag": "FL1",
+      "local": "Car",
+      "significado": "Up Door-area signal",
+      "posicao": "/25.6:E"
+    },
+    {
+      "tag": "GE",
+      "local": "Car",
+      "significado": "Green indicator",
+      "posicao": "/36.8:D"
+    },
+    {
+      "tag": "LW",
+      "local": "Car",
+      "significado": "Weighing switch(Digital)",
+      "posicao": "/33.2:E"
+    },
+    {
+      "tag": "MCTC-CI-B1",
+      "local": "Car",
+      "significado": "Capsules intercom",
+      "posicao": "/36.7:C"
+    },
+    {
+      "tag": "MCTC-IC-G",
+      "local": "Car",
+      "significado": "IC credit card machine",
+      "posicao": "/40.1:C"
+    },
+    {
+      "tag": "SOS",
+      "local": "Car",
+      "significado": "Safety gear electric switch",
+      "posicao": "/34.2:F"
+    },
+    {
+      "tag": "SR1",
+      "local": "Car",
+      "significado": "Front door-machine Encoder",
+      "posicao": "/26.4:E"
+    },
+    {
+      "tag": "SR1A",
+      "local": "Car",
+      "significado": "Front door-machine Encoder 1",
+      "posicao": "/28.3:E"
+    },
+    {
+      "tag": "SR2",
+      "local": "Car",
+      "significado": "Rear door-machine Encoder",
+      "posicao": "/27.4:E"
+    },
+    {
+      "tag": "SR2B",
+      "local": "Car",
+      "significado": "Rear door-machine Encoder 2",
+      "posicao": "/29.4:E"
+    },
+    {
+      "tag": "TB1",
+      "local": "Car",
+      "significado": "Door 1 close limit switch",
+      "posicao": "/28.6:E"
+    },
+    {
+      "tag": "TCI",
+      "local": "Car",
+      "significado": "Car top insp. switch",
+      "posicao": "/35.2:C"
+    },
+    {
+      "tag": "TCID",
+      "local": "Car",
+      "significado": "Car top insp. down button",
+      "posicao": "/35.3:B"
+    },
+    {
+      "tag": "TEICL",
+      "local": "Car",
+      "significado": "Car top INSP./Emerengcy light",
+      "posicao": "/32.7:E"
+    },
+    {
+      "tag": "TUR1",
+      "local": "Car",
+      "significado": "Car top socket",
+      "posicao": "/32.4:F"
+    },
+    {
+      "tag": "YE",
+      "local": "Car",
+      "significado": "Yellow indicator",
+      "posicao": "/36.8:C"
+    },
+    {
+      "tag": "BY",
+      "local": "Control cabinat",
+      "significado": "Brake contactor",
+      "posicao": "/17.3:D"
+    },
+    {
+      "tag": "CID",
+      "local": "Control cabinat",
+      "significado": "Emergency electric operation down button",
+      "posicao": "/14.5:B"
+    },
+    {
+      "tag": "DQFB1",
+      "local": "Control cabinat",
+      "significado": "DQFB1 (aparece na foto do painel N2, não consta no diagrama ZL)",
+      "posicao": ""
+    },
+    {
+      "tag": "DQFB2",
+      "local": "Control cabinat",
+      "significado": "DQFB2 (aparece na foto do painel N2, não consta no diagrama ZL)",
+      "posicao": ""
+    },
+    {
+      "tag": "DQFB3",
+      "local": "Control cabinat",
+      "significado": "DQFB3 (aparece na foto do painel N2, não consta no diagrama ZL)",
+      "posicao": ""
     }
   ],
   "linhasSemMarca": [

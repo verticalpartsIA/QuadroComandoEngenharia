@@ -27,7 +27,7 @@ const TITULO_BLOCO: Record<string, string> = {
   'fios-5-24vcc': 'Fios 5 · 24 VCC',
   'fios-6-botoeira': 'Fios 6 · botoeira',
   'fios-7-can-jumpers': 'Fios 7 · CAN e jumpers',
-  'material-sem-tag': 'Material de consumo (sem tag)'
+  'material-sem-tag': 'VPMP · material por código (nem sempre se imprime)'
 }
 
 export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
