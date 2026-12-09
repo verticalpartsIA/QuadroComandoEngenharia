@@ -1,0 +1,723 @@
+{
+  "itens": [
+    {
+      "tag": "ECL",
+      "local": "Car",
+      "significado": "Capsules emergency lighting",
+      "posicao": "/40.3:E"
+    },
+    {
+      "tag": "DBR-B",
+      "local": "External",
+      "significado": "Braking resistor box",
+      "posicao": "/9.7:A"
+    },
+    {
+      "tag": "EDP2",
+      "local": "Car",
+      "significado": "Light curtain of door 1",
+      "posicao": "/30.1:E"
+    },
+    {
+      "tag": "DBR-B-DBR",
+      "local": "External",
+      "significado": "Braking resistor",
+      "posicao": "/9.7:A"
+    },
+    {
+      "tag": "DRT-AN",
+      "local": "External",
+      "significado": "Monitoring Room intercom",
+      "posicao": "/36.4:A"
+    },
+    {
+      "tag": "FL2",
+      "local": "Car",
+      "significado": "Light curtain of door 2",
+      "posicao": "/31.1:E"
+    },
+    {
+      "tag": "L1",
+      "local": "External",
+      "significado": "L1",
+      "posicao": "/7.2:A"
+    },
+    {
+      "tag": "L2",
+      "local": "External",
+      "significado": "L2",
+      "posicao": "/7.2:A"
+    },
+    {
+      "tag": "LIGHT",
+      "local": "Car",
+      "significado": "Up Door-area signal",
+      "posicao": "/25.6:E"
+    },
+    {
+      "tag": "L3",
+      "local": "External",
+      "significado": "L3",
+      "posicao": "/7.3:A"
+    },
+    {
+      "tag": "N",
+      "local": "External",
+      "significado": "N",
+      "posicao": "/7.3:A"
+    },
+    {
+      "tag": "LW1",
+      "local": "Car",
+      "significado": "Down Door-area signal",
+      "posicao": "/25.7:E"
+    },
+    {
+      "tag": "PE",
+      "local": "External",
+      "significado": "PE",
+      "posicao": "/7.2:A"
+    },
+    {
+      "tag": "CZ",
+      "local": "Power box",
+      "significado": "Female receptacle",
+      "posicao": "/7.8:D"
+    },
+    {
+      "tag": "M2",
+      "local": "Car",
+      "significado": "Green indicator",
+      "posicao": "/36.8:D"
+    },
+    {
+      "tag": "LIHS1",
+      "local": "Power box",
+      "significado": "History lighting switch 1",
+      "posicao": "/7.7:D"
+    },
+    {
+      "tag": "QF",
+      "local": "Power box",
+      "significado": "Main switch",
+      "posicao": "/7.2:C"
+    },
+    {
+      "tag": "MCTC-IC-A",
+      "local": "Car",
+      "significado": "Car lighting control",
+      "posicao": "/40.3:E"
+    },
+    {
+      "tag": "QFB3",
+      "local": "Power box",
+      "significado": "RCD for car top",
+      "posicao": "/7.4:C"
+    },
+    {
+      "tag": "QFB4",
+      "local": "Power box",
+      "significado": "RCD for history lighting",
+      "posicao": "/7.7:C"
+    },
+    {
+      "tag": "MT1",
+      "local": "Car",
+      "significado": "Weighing switch(Digital)",
+      "posicao": "/33.2:E"
+    },
+    {
+      "tag": "BK1",
+      "local": "Machine room",
+      "significado": "Brake 1 coil",
+      "posicao": "/13.4:F"
+    },
+    {
+      "tag": "BK1-FB",
+      "local": "Machine room",
+      "significado": "Brake 1 action feedback",
+      "posicao": "/13.3:F"
+    },
+    {
+      "tag": "SE2",
+      "local": "Car",
+      "significado": "Weighing switch(Analog)",
+      "posicao": "/33.5:E"
+    },
+    {
+      "tag": "BK2",
+      "local": "Machine room",
+      "significado": "Brake 2 coil",
+      "posicao": "/13.6:F"
+    },
+    {
+      "tag": "BK2-FB",
+      "local": "Machine room",
+      "significado": "Brake 2 action feedback",
+      "posicao": "/13.6:F"
+    },
+    {
+      "tag": "Encoder",
+      "local": "Machine room",
+      "significado": "Encoder",
+      "posicao": "/9.4:E"
+    },
+    {
+      "tag": "M1",
+      "local": "Machine room",
+      "significado": "Traction machine",
+      "posicao": "/9.2:F"
+    },
+    {
+      "tag": "SR1B",
+      "local": "Car",
+      "significado": "Front door-machine",
+      "posicao": "/26.2:F;/28.2:E"
+    },
+    {
+      "tag": "MES-1",
+      "local": "Machine room",
+      "significado": "Motor emg. stop button",
+      "posicao": "/18.2:E"
+    },
+    {
+      "tag": "PT1",
+      "local": "Machine room",
+      "significado": "Motor overheating detection",
+      "posicao": "/9.7:F"
+    },
+    {
+      "tag": "SR2A",
+      "local": "Car",
+      "significado": "Rear door-machine",
+      "posicao": "/27.2:E;/29.2:E"
+    },
+    {
+      "tag": "RRD",
+      "local": "Machine room",
+      "significado": "Speed limiter remote release coil",
+      "posicao": "/22.3:E"
+    },
+    {
+      "tag": "RTD",
+      "local": "Machine room",
+      "significado": "Speed limiter remote action coil",
+      "posicao": "/22.2:E"
+    },
+    {
+      "tag": "SUP1",
+      "local": "Car",
+      "significado": "Capsules intercom",
+      "posicao": "/36.7:C"
+    },
+    {
+      "tag": "VDR1",
+      "local": "Machine room",
+      "significado": "Thermistors 1",
+      "posicao": "/22.2:E"
+    },
+    {
+      "tag": "VDR2",
+      "local": "Machine room",
+      "significado": "Thermistors 2",
+      "posicao": "/22.3:E"
+    },
+    {
+      "tag": "TB2",
+      "local": "Car",
+      "significado": "IC controller",
+      "posicao": "/40.1:B"
+    },
+    {
+      "tag": "AD2SO22M1-SUV1",
+      "local": "Car",
+      "significado": "Front door-machine driver",
+      "posicao": "/28.2:C"
+    },
+    {
+      "tag": "AD2SO22M2-SUV2",
+      "local": "Car",
+      "significado": "Rear door-machine drive",
+      "posicao": "/29.2:C"
+    },
+    {
+      "tag": "TCIB",
+      "local": "Car",
+      "significado": "IC credit card machine",
+      "posicao": "/40.1:C"
+    },
+    {
+      "tag": "ALB",
+      "local": "Car",
+      "significado": "Alarm button",
+      "posicao": "/36.8:C"
+    },
+    {
+      "tag": "BAT",
+      "local": "Car",
+      "significado": "Battery",
+      "posicao": "/32.6:E"
+    },
+    {
+      "tag": "TCIU",
+      "local": "Car",
+      "significado": "Door-machine overheat sensor 1",
+      "posicao": "/26.6:F;/28.7:E"
+    },
+    {
+      "tag": "BST-SLA-A1",
+      "local": "Car",
+      "significado": "Sound optical alarm",
+      "posicao": "/33.6:E"
+    },
+    {
+      "tag": "CAR-FAN",
+      "local": "Car",
+      "significado": "Car fan",
+      "posicao": "/32.2:E"
+    },
+    {
+      "tag": "TES",
+      "local": "Car",
+      "significado": "Door-machine overheat sensor 2",
+      "posicao": "/27.6:E;/29.7:E"
+    },
+    {
+      "tag": "CL2",
+      "local": "Car",
+      "significado": "Car light 1",
+      "posicao": "/32.3:E"
+    },
+    {
+      "tag": "CL3",
+      "local": "Car",
+      "significado": "Car light 2",
+      "posicao": "/32.3:E"
+    },
+    {
+      "tag": "ULS1",
+      "local": "Car",
+      "significado": "Touch panel of door 2",
+      "posicao": "/31.7:E"
+    },
+    {
+      "tag": "DLS1",
+      "local": "Car",
+      "significado": "Down deceleration 1",
+      "posicao": "/44.7:E"
+    },
+    {
+      "tag": "DZD",
+      "local": "Car",
+      "significado": "Down-level signal",
+      "posicao": "/25.4:E"
+    },
+    {
+      "tag": "BY",
+      "local": "Car",
+      "significado": "Safety gear electric switch",
+      "posicao": "/34.2:F"
+    },
+    {
+      "tag": "DZU",
+      "local": "Car",
+      "significado": "Up-level signal",
+      "posicao": "/25.3:E"
+    },
+    {
+      "tag": "MBT-PIB-XX-MCTC-PTB-A1",
+      "local": "Hoistway",
+      "significado": "Pit inspection board",
+      "posicao": "/42.5:D"
+    },
+    {
+      "tag": "CIU",
+      "local": "Control cabinat",
+      "significado": "Emergency electric operation up button",
+      "posicao": "/14.4:B"
+    },
+    {
+      "tag": "MBT-PIB-XX-PL1",
+      "local": "Hoistway",
+      "significado": "Pit Light",
+      "posicao": "/46.4:E"
+    },
+    {
+      "tag": "CTRL",
+      "local": "Control cabinat",
+      "significado": "Control cabinet lighting",
+      "posicao": "/8.5:E"
+    },
+    {
+      "tag": "MBT-PIB-XX-PUR1",
+      "local": "Hoistway",
+      "significado": "Pit socket",
+      "posicao": "/46.4:F"
+    },
+    {
+      "tag": "CZ",
+      "local": "Control cabinat",
+      "significado": "Female receptacle",
+      "posicao": "/8.8:E"
+    },
+    {
+      "tag": "PES1",
+      "local": "Hoistway",
+      "significado": "Handle stop button",
+      "posicao": "/42.2:B"
+    },
+    {
+      "tag": "DRT-A",
+      "local": "Control cabinat",
+      "significado": "Cabinet intercom",
+      "posicao": "/36.2:A"
+    },
+    {
+      "tag": "RSW",
+      "local": "Hoistway",
+      "significado": "Reset button outside shaft",
+      "posicao": "/42.8:B"
+    },
+    {
+      "tag": "FX",
+      "local": "Control cabinat",
+      "significado": "U.V.W short contactor",
+      "posicao": "/17.4:D"
+    },
+    {
+      "tag": "ULS1",
+      "local": "Hoistway",
+      "significado": "Up deceleration 1",
+      "posicao": "/44.2:C"
+    },
+    {
+      "tag": "LIHS1",
+      "local": "Control cabinat",
+      "significado": "History lighting switch 1",
+      "posicao": "/8.7:E"
+    },
+    {
+      "tag": "ULS2",
+      "local": "Hoistway",
+      "significado": "Up deceleration 2",
+      "posicao": "/44.3:D"
+    },
+    {
+      "tag": "MCTC-ERB-A",
+      "local": "Control cabinat",
+      "significado": "Electric brake release device",
+      "posicao": "/23.3:D"
+    },
+    {
+      "tag": "MCTC-KCB-B4A",
+      "local": "Control cabinat",
+      "significado": "Control cabinet interface board",
+      "posicao": "/9.6:C"
+    },
+    {
+      "tag": "MCTC-KCB-B4A-F1",
+      "local": "Control cabinat",
+      "significado": "Door/light curtain fuse",
+      "posicao": "/10.2:C"
+    },
+    {
+      "tag": "MCTC-KCB-B4A-F2",
+      "local": "Control cabinat",
+      "significado": "Car fan/light curtain fuse",
+      "posicao": "/11.2:C"
+    },
+    {
+      "tag": "MCTC-KCB-B4A-F3",
+      "local": "Control cabinat",
+      "significado": "Safety circuit fuse",
+      "posicao": "/10.6:B"
+    },
+    {
+      "tag": "MCTC-KCB-B4A-OVP",
+      "local": "Control cabinat",
+      "significado": "Overvoltage Protection Circuit",
+      "posicao": "/10.2:B"
+    },
+    {
+      "tag": "MCTC-PCB-D1",
+      "local": "Control cabinat",
+      "significado": "Brake power board of can",
+      "posicao": "/10.1:D"
+    },
+    {
+      "tag": "MCTC-PG-E",
+      "local": "Control cabinat",
+      "significado": "PG card",
+      "posicao": "/9.4:C"
+    },
+    {
+      "tag": "MES",
+      "local": "Control cabinat",
+      "significado": "Emergency stop switch",
+      "posicao": "/14.5:C"
+    },
+    {
+      "tag": "NICE-L-C-40XX",
+      "local": "Control cabinat",
+      "significado": "Inverter",
+      "posicao": "/9.1:B"
+    },
+    {
+      "tag": "QF",
+      "local": "Control cabinat",
+      "significado": "Main switch",
+      "posicao": "/8.2:C"
+    },
+    {
+      "tag": "QFB1",
+      "local": "Control cabinat",
+      "significado": "Safety circuit breaker",
+      "posicao": "/10.6:D"
+    },
+    {
+      "tag": "QFB2",
+      "local": "Control cabinat",
+      "significado": "Air breaker for control power",
+      "posicao": "/10.2:A"
+    },
+    {
+      "tag": "QFB3",
+      "local": "Control cabinat",
+      "significado": "RCD for car top",
+      "posicao": "/8.4:C"
+    },
+    {
+      "tag": "QFB4",
+      "local": "Control cabinat",
+      "significado": "RCD for history lighting",
+      "posicao": "/8.7:C"
+    },
+    {
+      "tag": "S1",
+      "local": "Control cabinat",
+      "significado": "Speed limiter remote action switch",
+      "posicao": "/22.2:C"
+    },
+    {
+      "tag": "SW",
+      "local": "Control cabinat",
+      "significado": "Run contactor",
+      "posicao": "/17.2:D"
+    },
+    {
+      "tag": "TIS",
+      "local": "Control cabinat",
+      "significado": "Speed limiter remote action switch",
+      "posicao": "/22.2:B"
+    },
+    {
+      "tag": "TRF",
+      "local": "Control cabinat",
+      "significado": "Transformer",
+      "posicao": "/10.4:D"
+    },
+    {
+      "tag": "DLS1",
+      "local": "Hoistway",
+      "significado": "Down deceleration 1",
+      "posicao": "/44.4:F"
+    },
+    {
+      "tag": "DLS2",
+      "local": "Hoistway",
+      "significado": "Down deceleration 2",
+      "posicao": "/44.5:E"
+    },
+    {
+      "tag": "EMC",
+      "local": "Hoistway",
+      "significado": "EMC filter cabinet",
+      "posicao": "/7.2:D"
+    },
+    {
+      "tag": "FLSD",
+      "local": "Hoistway",
+      "significado": "Down ultimate switch",
+      "posicao": "/41.6:C"
+    },
+    {
+      "tag": "LIH1",
+      "local": "Hoistway",
+      "significado": "Hoistway light 1",
+      "posicao": "/46.5:A"
+    },
+    {
+      "tag": "LIH2",
+      "local": "Hoistway",
+      "significado": "Hoistway light 2",
+      "posicao": "/46.5:B"
+    },
+    {
+      "tag": "LIH3",
+      "local": "Hoistway",
+      "significado": "Hoistway light 3",
+      "posicao": "/46.5:B"
+    },
+    {
+      "tag": "LIHn",
+      "local": "Hoistway",
+      "significado": "Hoistway light n",
+      "posicao": "/46.5:C"
+    },
+    {
+      "tag": "MBT-PIB-A12-LIHS2",
+      "local": "Hoistway",
+      "significado": "Hoistway lighting switch 2",
+      "posicao": "/46.3:D"
+    },
+    {
+      "tag": "MBT-PIB-A-PES2",
+      "local": "Hoistway",
+      "significado": "Pit emergency stop button 1",
+      "posicao": "/41.3:F"
+    },
+    {
+      "tag": "MBT-PIB-XX",
+      "local": "Hoistway",
+      "significado": "Pit box",
+      "posicao": "/36.5:E"
+    },
+    {
+      "tag": "MBT-PIB-XX-DRB-B2-02",
+      "local": "Hoistway",
+      "significado": "Pit intercom",
+      "posicao": "/36.5:E"
+    }
+  ],
+  "linhasSemMarca": [
+    {
+      "local": "Car",
+      "significado": "Front door-machine Encoder",
+      "posicao": "/26.4:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Front door-machine Encoder 1",
+      "posicao": "/28.3:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Front door-machine Encoder 2",
+      "posicao": "/28.4:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Rear door-machine Encoder",
+      "posicao": "/27.4:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Rear door-machine Encoder 1",
+      "posicao": "/29.3:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Rear door-machine Encoder 2",
+      "posicao": "/29.4:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Standby switch 1",
+      "posicao": "/34.4:F"
+    },
+    {
+      "local": "Car",
+      "significado": "Door 1 close limit switch",
+      "posicao": "/28.6:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Door 2 close limit switch",
+      "posicao": "/29.6:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Car top insp. switch",
+      "posicao": "/35.2:C"
+    },
+    {
+      "local": "Car",
+      "significado": "Car top insp. common button",
+      "posicao": "/35.2:A"
+    },
+    {
+      "local": "Car",
+      "significado": "Car top insp. down button",
+      "posicao": "/35.3:B"
+    },
+    {
+      "local": "Car",
+      "significado": "Car top insp. up button",
+      "posicao": "/35.2:B"
+    },
+    {
+      "local": "Car",
+      "significado": "Car top INSP./Emerengcy light",
+      "posicao": "/32.7:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Car top emergency stop",
+      "posicao": "/35.6:C"
+    },
+    {
+      "local": "Car",
+      "significado": "Car top socket",
+      "posicao": "/32.4:F"
+    },
+    {
+      "local": "Car",
+      "significado": "Up deceleration 1",
+      "posicao": "/44.7:E"
+    },
+    {
+      "local": "Car",
+      "significado": "Yellow indicator",
+      "posicao": "/36.8:C"
+    },
+    {
+      "local": "Control cabinat",
+      "significado": "Brake contactor",
+      "posicao": "/17.3:D"
+    }
+  ],
+  "marcasSemDescricao": [
+    "EDP1",
+    "A",
+    "FL1",
+    "GE",
+    "LW",
+    "M1",
+    "MCTC-CI-B1",
+    "MCTC-IC-G",
+    "MT2",
+    "SOS",
+    "SR1",
+    "B",
+    "SR1A",
+    "SR2",
+    "SR2B",
+    "TB1",
+    "TCI",
+    "TCID",
+    "TEICL",
+    "TUR1",
+    "C",
+    "YE",
+    "CID",
+    "D",
+    "E",
+    "F",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ]
+}

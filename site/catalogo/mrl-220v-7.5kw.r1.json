@@ -1,0 +1,1914 @@
+{
+  "revisoes": [
+    {
+      "chave": "mrl-220v-7.5kw",
+      "variante": {
+        "casaMaquinas": false,
+        "tensao": 220,
+        "potenciaKw": 7.5
+      },
+      "revisao": 1,
+      "diagrama": "ZL",
+      "publicadaEm": "2026-12-09T00:49:56.751Z",
+      "itens": [
+        {
+          "id": "quadro",
+          "tag": "QDC",
+          "descricao": "Etiqueta do quadro (pedido, destino, tensão e potência)",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "quadro"
+          }
+        },
+        {
+          "id": "ciu",
+          "tag": "CIU",
+          "descricao": "Emergency electric operation up button",
+          "bloco": "botoeira-inspecao",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/14.4:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIU"
+            ]
+          }
+        },
+        {
+          "id": "ctrl",
+          "tag": "CTRL",
+          "descricao": "Control cabinet lighting",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.5:E",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CTRL"
+            ]
+          }
+        },
+        {
+          "id": "cz",
+          "tag": "CZ",
+          "descricao": "Female receptacle",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.8:E",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CZ"
+            ]
+          }
+        },
+        {
+          "id": "drt-a",
+          "tag": "DRT-A",
+          "descricao": "Cabinet intercom",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/36.2:A",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DRT-A"
+            ]
+          }
+        },
+        {
+          "id": "fx",
+          "tag": "FX",
+          "descricao": "U.V.W short contactor",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/17.4:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "FX"
+            ]
+          }
+        },
+        {
+          "id": "lihs1",
+          "tag": "LIHS1",
+          "descricao": "History lighting switch 1",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.7:E",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "LIHS1"
+            ]
+          }
+        },
+        {
+          "id": "mctc-erb-a",
+          "tag": "MCTC-ERB-A",
+          "descricao": "Electric brake release device",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/23.3:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-ERB-A"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a",
+          "tag": "MCTC-KCB-B4A",
+          "descricao": "Control cabinet interface board",
+          "bloco": "kcb-b4a",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/9.6:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-f1",
+          "tag": "MCTC-KCB-B4A-F1",
+          "descricao": "Door/light curtain fuse",
+          "bloco": "kcb-b4a",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.2:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-F1"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-f2",
+          "tag": "MCTC-KCB-B4A-F2",
+          "descricao": "Car fan/light curtain fuse",
+          "bloco": "kcb-b4a",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/11.2:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-F2"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-f3",
+          "tag": "MCTC-KCB-B4A-F3",
+          "descricao": "Safety circuit fuse",
+          "bloco": "kcb-b4a",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.6:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-F3"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-ovp",
+          "tag": "MCTC-KCB-B4A-OVP",
+          "descricao": "Overvoltage Protection Circuit",
+          "bloco": "kcb-b4a",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.2:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-OVP"
+            ]
+          }
+        },
+        {
+          "id": "mctc-pcb-d1",
+          "tag": "MCTC-PCB-D1",
+          "descricao": "Brake power board of can",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.1:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-PCB-D1"
+            ]
+          }
+        },
+        {
+          "id": "mctc-pg-e",
+          "tag": "MCTC-PG-E",
+          "descricao": "PG card",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/9.4:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-PG-E"
+            ]
+          }
+        },
+        {
+          "id": "mes",
+          "tag": "MES",
+          "descricao": "Emergency stop switch",
+          "bloco": "botoeira-inspecao",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/14.5:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MES"
+            ]
+          }
+        },
+        {
+          "id": "nice-l-c-40xx",
+          "tag": "NICE-L-C-40XX",
+          "descricao": "Inverter",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/9.1:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "NICE-L-C-40XX"
+            ]
+          }
+        },
+        {
+          "id": "qf",
+          "tag": "QF",
+          "descricao": "Main switch",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.2:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QF"
+            ]
+          }
+        },
+        {
+          "id": "qfb1",
+          "tag": "QFB1",
+          "descricao": "Safety circuit breaker",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.6:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB1"
+            ]
+          }
+        },
+        {
+          "id": "qfb2",
+          "tag": "QFB2",
+          "descricao": "Air breaker for control power",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.2:A",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB2"
+            ]
+          }
+        },
+        {
+          "id": "qfb3",
+          "tag": "QFB3",
+          "descricao": "RCD for car top",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.4:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB3"
+            ]
+          }
+        },
+        {
+          "id": "qfb4",
+          "tag": "QFB4",
+          "descricao": "RCD for history lighting",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.7:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB4"
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "tag": "S1",
+          "descricao": "Speed limiter remote action switch",
+          "bloco": "botoeira-inspecao",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/22.2:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "S1"
+            ]
+          }
+        },
+        {
+          "id": "sw",
+          "tag": "SW",
+          "descricao": "Run contactor",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/17.2:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SW"
+            ]
+          }
+        },
+        {
+          "id": "tis",
+          "tag": "TIS",
+          "descricao": "Speed limiter remote action switch",
+          "bloco": "botoeira-inspecao",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/22.2:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "TIS"
+            ]
+          }
+        },
+        {
+          "id": "trf",
+          "tag": "TRF",
+          "descricao": "Transformer",
+          "bloco": "quadro",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.4:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "TRF"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-852",
+          "tag": "VPMP-852",
+          "descricao": "ADAPTADOR TRILHO DIN TOMADA CSW10A MONT",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-852",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-852"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-885",
+          "tag": "VPMP-885",
+          "descricao": "ARRUELA DE PRESSÃO M5 ZINCADA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-885",
+          "quantidade": 24,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-885"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-504",
+          "tag": "VPMP-504",
+          "descricao": "BARRAMENTO TERRA 6 POLOS",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-504",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-504"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-851",
+          "tag": "VPMP-851",
+          "descricao": "BLOCO DE CONTATO AUXILIAR FROTAL BFB-22",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-851",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-851"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-867",
+          "tag": "VPMP-867",
+          "descricao": "BLOCO DE CONTATO AUXILIAR MDWS BC-A MDA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-867",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-867"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-550",
+          "tag": "VPMP-550",
+          "descricao": "BORNE BTWP 2.5 CINZA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-550",
+          "quantidade": 6,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-550"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-853",
+          "tag": "VPMP-853",
+          "descricao": "BORNE BTWP 35 CINZA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-853",
+          "quantidade": 6,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-853"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-856",
+          "tag": "VPMP-856",
+          "descricao": "BOTÃO COM TRAVA COGUMELO VERMELHO (GIRA PARA SOLTAR) 1NF",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-856",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-856"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-858",
+          "tag": "VPMP-858",
+          "descricao": "BOTÃO PULSANTE 1NA VERMELHO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-858",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-858"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-859",
+          "tag": "VPMP-859",
+          "descricao": "BOTÃO PULSANTE DE SETA 2NA (BRANCO COM SETA PRETA)",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-859",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-859"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-860",
+          "tag": "VPMP-860",
+          "descricao": "BOTÃO PULSANTE DE SETA 2NA (PRETO COM SETA BRANCA)",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-860",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-860"
+            ]
+          }
+        },
+        {
+          "id": "vpb-383",
+          "tag": "VPB-383",
+          "descricao": "Cabo Flat de 40 Pinos para Conexão entre as Placas MCB e KCB de Elevador",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPB-383",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-383"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-057",
+          "tag": "VPMP-057",
+          "descricao": "CABO FLEXÍVEL 750V - 0,75MM - PRETO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-057",
+          "quantidade": 75,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-057"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-883",
+          "tag": "VPMP-883",
+          "descricao": "CABO FLEXÍVEL 750V - 0,75MM - VERDE/AMARELO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-883",
+          "quantidade": 4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-883"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-841",
+          "tag": "VPMP-841",
+          "descricao": "CAIXA PARA QUADRO DE COMANDO - 1 - REF.: VERTICALPARTS",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-841",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-841"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-843",
+          "tag": "VPMP-843",
+          "descricao": "CAIXA PARA QUADRO DE COMANDO 2 - REF.: VERTICALPARTS",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-843",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-843"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-882",
+          "tag": "VPMP-882",
+          "descricao": "CANALETA PLÁSTICA CINZA COM TAMPA L:30 X A:50",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-882",
+          "quantidade": 2.4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-882"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-896",
+          "tag": "VPMP-896",
+          "descricao": "CHAPA DE SUPORTE PARA PLACA DE INTERFACE MCTC-KCB-B4A Ref.: VerticalParts",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-896",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-896"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-895",
+          "tag": "VPMP-895",
+          "descricao": "CHAPA PARA BOTOEIRA DE OPERAÇÃO DE EMERGÊNCIA Ref.: VerticalParts",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-895",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-895"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-794",
+          "tag": "VPMP-794",
+          "descricao": "Conector Alojamento Macho Mini Fit, 16 Vias, passo 4,2mm - Ref.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-794",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-794"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-800",
+          "tag": "VPMP-800",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 10 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-800",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-800"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-801",
+          "tag": "VPMP-801",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 12 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-801",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-801"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-796",
+          "tag": "VPMP-796",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 2 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-796",
+          "quantidade": 4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-796"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-797",
+          "tag": "VPMP-797",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 4 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-797",
+          "quantidade": 5,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-797"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-798",
+          "tag": "VPMP-798",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 6 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-798",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-798"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-799",
+          "tag": "VPMP-799",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 8 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-799",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-799"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-849",
+          "tag": "VPMP-849",
+          "descricao": "CONTATOR AUXILIAR CAWB-32-00D13",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-849",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-849"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-847",
+          "tag": "VPMP-847",
+          "descricao": "CONTATOR DE POTÊNCIA CWB40-11-30D13",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-847",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-847"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-897",
+          "tag": "VPMP-897",
+          "descricao": "ESPAÇADOR PLÁSTICO M4 X 10MM SEM ROSCA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-897",
+          "quantidade": 7,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-897"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-891",
+          "tag": "VPMP-891",
+          "descricao": "FECHO LINGUETA COM DOBRA 2X45MM TRIÂNGULO PRETO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-891",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-891"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-918",
+          "tag": "VPMP-918",
+          "descricao": "Gaxeta Flexform Proteção de Borda Chapa 0,4-1,4mm Branco - Ref. GAXETA PA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-918",
+          "quantidade": 0.24,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-918"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-761",
+          "tag": "VPMP-761",
+          "descricao": "INTERRUPTOR DIFERENCIAL RESIDUAL RDWS-AC-30-25-2",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-761",
+          "quantidade": 3,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-761"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-850",
+          "tag": "VPMP-850",
+          "descricao": "MINICONTATOR CWC012-01-30D13",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-850",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-850"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-333",
+          "tag": "VPMP-333",
+          "descricao": "MINIDISJUNTOR MONOPOLAR MDWP-C6 CURVA C",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-333",
+          "quantidade": 3,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-333"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-865",
+          "tag": "VPMP-865",
+          "descricao": "MINIDISJUNTOR TRIPOLAR MDWS-C50-3-10kA (IEC 60947-2)",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-865",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-865"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-305",
+          "tag": "VPMP-305",
+          "descricao": "PARAFUSO PHILLIPS (DIN7985) - MA5 X 8PAN",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-305",
+          "quantidade": 4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-305"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-159",
+          "tag": "VPMP-159",
+          "descricao": "PARAFUSO PHILLIPS MÁQUINA PANELA MA - 4 X 16",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-159",
+          "quantidade": 17,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-159"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-921",
+          "tag": "VPMP-921",
+          "descricao": "PARAFUSO PHILLIPS MÁQUINA PANELA MA - 5 X 16",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-921",
+          "quantidade": 19,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-921"
+            ]
+          }
+        },
+        {
+          "id": "vpb-157",
+          "tag": "VPB-157",
+          "descricao": "Placa de Freio com Ajuste de Tensão 48~207Vcc do Quadro de Comando de Elevador - Ref.: BST",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPB-157",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-157"
+            ]
+          }
+        },
+        {
+          "id": "vpb-156",
+          "tag": "VPB-156",
+          "descricao": "Placa de Interface B4A para Conexão do Quadro de Comando MRL de Elevador - Ref.: BST",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPB-156",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-156"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-855",
+          "tag": "VPMP-855",
+          "descricao": "POSTE FINAL PF3-BTW CINZA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-855",
+          "quantidade": 8,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-855"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-043",
+          "tag": "VPMP-043",
+          "descricao": "REBITE COM ROSCA M-4",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-043",
+          "quantidade": 10,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-043"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-302",
+          "tag": "VPMP-302",
+          "descricao": "REBITE COM ROSCA M-5",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-302",
+          "quantidade": 19,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-302"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-178",
+          "tag": "VPMP-178",
+          "descricao": "REBITE POP (T-412) - 12,0MM x 4,0MM",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-178",
+          "quantidade": 16,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-178"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-890",
+          "tag": "VPMP-890",
+          "descricao": "SUPORTE INCLINADO 45º PARA TRILHO DIN",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-890",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-890"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-854",
+          "tag": "VPMP-854",
+          "descricao": "TAMPA DE FECHAMENTO DE BORNE TF-BTWP-2.5-10 CINZA",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-854",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-854"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-795",
+          "tag": "VPMP-795",
+          "descricao": "TERMINAL PARA ALOJAMENTO MACHO MINI FIT, PASSO 4,20MM - REF.: RYNDACK",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-795",
+          "quantidade": 75,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-795"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-889",
+          "tag": "VPMP-889",
+          "descricao": "TERMINAL PRÉ ISOLADO FORQUILHA - 1,5MM - M5",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-889",
+          "quantidade": 6,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-889"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-390",
+          "tag": "VPMP-390",
+          "descricao": "TERMINAL TUBULAR DUPLO - 0,75MM",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-390",
+          "quantidade": 35,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-390"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-084",
+          "tag": "VPMP-084",
+          "descricao": "TERMINAL TUBULAR SIMPLES - 0,75MM",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-084",
+          "quantidade": 75,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-084"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-898",
+          "tag": "VPMP-898",
+          "descricao": "TRANSFORMADOR ISOLADOR ENTRADA:220VCA / SAÍDA:110VCA (1.36A) 150VA CLASSE: F, 50/60HZ",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-898",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-898"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-112",
+          "tag": "VPMP-112",
+          "descricao": "TRILHO DIN 35MM PERFURADO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-112",
+          "quantidade": 0.7,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-112"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-861",
+          "tag": "VPMP-861",
+          "descricao": "BLOCO DE CONTATO NA - BC10F-CSW",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-861",
+          "quantidade": 11,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-861"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-862",
+          "tag": "VPMP-862",
+          "descricao": "BLOCO DE CONTATO NF - BC01F-CSW",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-862",
+          "quantidade": 4,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-862"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-054",
+          "tag": "VPMP-054",
+          "descricao": "CABO FLEXÍVEL 750V - 0,75MM - AZUL",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-054",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-054"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-886",
+          "tag": "VPMP-886",
+          "descricao": "CABO FLEXÍVEL 750V - 10MM - VERDE E AMARELO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-886",
+          "quantidade": 1.6,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-886"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-263",
+          "tag": "VPMP-263",
+          "descricao": "CABO FLEXÍVEL 750V - 6,0MM - PRETO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-263",
+          "quantidade": 14,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-263"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-884",
+          "tag": "VPMP-884",
+          "descricao": "CABO FLEXÍVEL 750V - 6,0MM - VERDE/AMARELO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-884",
+          "quantidade": 1.5,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-884"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-857",
+          "tag": "VPMP-857",
+          "descricao": "COMUTADOR DE 2 POSIÇÃO FIXO 45° 2NA KNOB CURTO PRETO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-857",
+          "quantidade": 3,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-857"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-863",
+          "tag": "VPMP-863",
+          "descricao": "FLANGE - AF3F",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-863",
+          "quantidade": 6,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-863"
+            ]
+          }
+        },
+        {
+          "id": "vpb-196",
+          "tag": "VPB-196",
+          "descricao": "Inversor de Frequência Trifásico, 7,5KW/220V - Ref.: BST",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPB-196",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-196"
+            ]
+          }
+        },
+        {
+          "id": "vpb-381",
+          "tag": "VPB-381",
+          "descricao": "Resgate Manual no Comando para Elevador Sem Casa de Máquinas - Ref.: BST",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPB-381",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-381"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-899",
+          "tag": "VPMP-899",
+          "descricao": "RESISTOR DE FRENAGEM - 25 OHM - 4500W",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-899",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-899"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-888",
+          "tag": "VPMP-888",
+          "descricao": "TERMINAL PRÉ ISOLADO FORQUILHA - 6MM - M6",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-888",
+          "quantidade": 7,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-888"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-393",
+          "tag": "VPMP-393",
+          "descricao": "TERMINAL TUBULAR SIMPLES - 6,0MM",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-393",
+          "quantidade": 16,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-393"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-385",
+          "tag": "VPMP-385",
+          "descricao": "TERMINAL TUBULAR SIMPLES - 2,5MM",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-385",
+          "quantidade": 10,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-385"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-392",
+          "tag": "VPMP-392",
+          "descricao": "TERMINAL TUBULAR DUPLO - 6,0MM",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-392",
+          "quantidade": 3,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-392"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-265",
+          "tag": "VPMP-265",
+          "descricao": "CABO FLEXÍVEL 750V - 2,5MM - PRETO",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-265",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-265"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-242",
+          "tag": "VPMP-242",
+          "descricao": "ABRACADEIRA DE NYLON - 160 X 2,5MM (NATURAL)",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-242",
+          "quantidade": 30,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-242"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

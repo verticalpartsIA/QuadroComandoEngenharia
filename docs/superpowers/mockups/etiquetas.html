@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Mockup das etiquetas · Quadros de comando</title>
+<style>
+  body { font-family: Poppins, 'Segoe UI', sans-serif; background: #fafafa; color: #111; margin: 24px; }
+  h1 { font-size: 1.2rem; } h2 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #C99E00; margin: 28px 0 6px; }
+  p.nota { font-size: .8rem; color: #555; margin: 4px 0 10px; max-width: 760px; }
+  .linha { display: flex; gap: 2mm; flex-wrap: wrap; align-items: flex-start; }
+  .et { background: #fff; border: .2mm solid #999; box-sizing: border-box; overflow: hidden; position: relative; font-weight: 700; }
+  .c { width: 25mm; height: 15mm; display: grid; place-items: center; text-align: center; padding: 1mm; }
+  .c b { display: block; font-size: 5.2mm; line-height: 1.05; }
+  .c b.longa { font-size: 3.6mm; white-space: nowrap; }
+  .c b.longa + small { font-size: 2.2mm; white-space: nowrap; }
+  .c small { display: block; font-size: 2.4mm; font-weight: 600; margin-top: .6mm; }
+  .f { width: 25mm; height: 15mm; display: grid; grid-template-columns: 5mm minmax(0, 1fr) 5mm; }
+  .f .borne { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 3.4mm; display: grid; place-items: center; background: #f1f1f1; }
+  .f .borne:last-child { transform: none; }
+  .f .meio { overflow: hidden; white-space: nowrap; display: grid; place-items: center; text-align: center; font-size: 3.2mm; border-left: .2mm dashed #888; border-right: .2mm dashed #888; padding: 0 .5mm; line-height: 1.1; }
+  .q { padding: 6mm; display: grid; align-content: space-between; }
+  .q .marca { font-size: 5mm; letter-spacing: .05em; } .q .marca span { color: #C99E00; }
+  .q .num { font-size: 13mm; line-height: 1; } .q .rot { font-size: 3mm; text-transform: uppercase; letter-spacing: .1em; color: #666; font-weight: 600; }
+  .q .v { font-size: 5mm; font-weight: 600; }
+  .q.g { width: 150mm; height: 150mm; } .q.m { width: 100mm; height: 100mm; padding: 5mm; } .q.m .num { font-size: 9mm; } .q.m .v { font-size: 4mm; }
+  .pend { outline: .6mm solid #d97706; }
+  .legenda { font-size: .7rem; color: #555; font-weight: 400; margin: 1mm 0 0; }
+</style></head><body>
+<h1>Mockup das etiquetas — tamanho real (1 mm = 1 mm na tela, aproximado)</h1>
+<p class="nota">Zebra ZT230, 300 dpi: 25×15 mm = 300×180 pontos, 4 por linha. Os textos abaixo são fictícios. Regra proposta para texto longo: a fonte encolhe até caber em uma linha; se mesmo no tamanho mínimo (2 mm) não couber, a etiqueta recebe o aviso “excede” na tela e o botão de imprimir mostra quais são antes de enviar. Aprove ou diga o que mudar em cada família.</p>
+
+<h2>1. Componente — duas linhas (tag grande + descrição)</h2>
+<div class="linha">
+  <div><div class="et c"><div><b>QF</b><small>CHAVE GERAL</small></div></div><p class="legenda">QF</p></div>
+  <div><div class="et c"><div><b>SW</b><small>CONTATOR</small></div></div><p class="legenda">SW</p></div>
+  <div><div class="et c"><div><b class="longa">KCB-B4A</b><small>PLACA INTERFACE</small></div></div><p class="legenda">tag longa: fonte encolhe até caber</p></div>
+  <div><div class="et c"><div><b>CIS1</b><small>INSPEÇÃO</small></div></div><p class="legenda">CIS1</p></div>
+</div>
+
+<h2>2. Fio — bandeira (borne na vertical nas duas pontas, componente no meio)</h2>
+<p class="nota">A etiqueta dá a volta no fio e as duas pontas se encontram. Uma etiqueta por ponta: esta mostra o lado do KCB-B4A e a outra o lado da botoeira.</p>
+<div class="linha">
+  <div><div class="et f"><div class="borne">KY4:12</div><div class="meio">KCB-B4A</div><div class="borne">KY4:12</div></div><p class="legenda">ponta A (placa)</p></div>
+  <div><div class="et f"><div class="borne">CIS1:1</div><div class="meio" style="font-size:2.7mm">BOTOEIRA</div><div class="borne">CIS1:1</div></div><p class="legenda">ponta B (botoeira)</p></div>
+</div>
+
+<h2>3. Quadro — 150×150 mm (como hoje) e 100×100 mm (proposto)</h2>
+<div class="linha" style="gap:10mm">
+  <div><div class="et q g"><div class="marca">VERTICAL<span>PARTS</span></div><div><div class="rot">Pedido</div><div class="num">DEMO-001</div></div><div><div class="rot">Cliente · Obra</div><div class="v">Cliente de teste · Obra de teste</div></div><div><div class="rot">Destino</div><div class="v">Rua Exemplo, 100</div></div><div class="v">220 V · 7,5 kW · MRL</div></div><p class="legenda">150×150 mm</p></div>
+  <div><div class="et q m"><div class="marca">VERTICAL<span>PARTS</span></div><div><div class="rot">Pedido</div><div class="num">DEMO-001</div></div><div><div class="rot">Cliente · Obra</div><div class="v">Cliente de teste · Obra de teste</div></div><div><div class="rot">Destino</div><div class="v">Rua Exemplo, 100</div></div><div class="v">220 V · 7,5 kW · MRL</div></div><p class="legenda">100×100 mm</p></div>
+</div>
+
+<h2>4. Uma linha de 4 etiquetas na Zebra (103 mm de largura)</h2>
+<div class="linha" style="gap:3.2mm">
+  <div class="et c"><div><b>QF</b><small>CHAVE GERAL</small></div></div>
+  <div class="et c"><div><b>QFB1</b><small>SEGURANÇA</small></div></div>
+  <div class="et c pend"><div><b>SW</b><small>CONTATOR</small></div></div>
+  <div class="et f"><div class="borne">KY4:12</div><div class="meio">KCB-B4A</div><div class="borne">KY4:12</div></div>
+</div>
+<p class="legenda">Contorno laranja = peça sem código ainda (a Engenharia vê o aviso antes de imprimir).</p>
+</body></html>

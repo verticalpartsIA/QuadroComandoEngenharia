@@ -1,0 +1,77 @@
+// Tipos do domínio de quadros de comando. Só tipos: nada aqui é executado.
+
+export type Variante = { casaMaquinas: boolean; tensao: 220 | 380 | 440; potenciaKw: number }
+
+export type FamiliaEtiqueta = 'componente' | 'fio' | 'quadro'
+
+export type PontaFio = { borne: string; componente: string }
+
+export type EtiquetaCatalogo =
+  | { familia: 'componente'; linhas: string[] }
+  | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio }
+  | { familia: 'quadro' }
+
+export type ItemCatalogo = {
+  id: string
+  tag: string
+  descricao: string
+  bloco: string
+  local: string
+  codigoPeca: string | null
+  quantidade: number
+  tipo: 'fixo' | 'variavel'
+  folhaEsquema: string | null
+  fonte: 'zl' | 'jh' | 'csv'
+  conferidoPor: string | null
+  conferidoEm: string | null
+  etiqueta: EtiquetaCatalogo
+}
+
+export type Revisao = {
+  chave: string
+  variante: Variante
+  revisao: number
+  diagrama: 'ZL' | 'JH'
+  publicadaEm: string
+  itens: ItemCatalogo[]
+}
+
+export type Catalogo = { revisoes: Revisao[] }
+
+export type ItemPedido = {
+  itemId: string
+  feito: boolean
+  feitoEm: string | null
+  observacao: string
+  etiquetaEditada: { linhas: string[] | null; removida: boolean }
+}
+
+export type Pedido = {
+  id: string
+  numero: string
+  cliente: string
+  obra: string
+  destino: string
+  variante: Variante
+  revisao: number
+  chave: string
+  criadoEm: string
+  itens: ItemPedido[]
+  observacaoGeral: string
+  demo: boolean
+}
+
+export type Etiqueta = {
+  id: string
+  itemId: string
+  familia: FamiliaEtiqueta
+  bloco: string
+  linhas: string[]
+  pontaA?: PontaFio
+  pontaB?: PontaFio
+  pendente: boolean
+  excede: boolean
+  editada: boolean
+}
+
+export type Observacao = { id: string; pedidoId: string; itemId: string | null; texto: string; em: string }

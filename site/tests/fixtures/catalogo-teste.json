@@ -1,0 +1,19 @@
+{
+  "revisoes": [
+    {
+      "chave": "mrl-220v-7.5kw",
+      "variante": { "casaMaquinas": false, "tensao": 220, "potenciaKw": 7.5 },
+      "revisao": 1,
+      "diagrama": "ZL",
+      "publicadaEm": "2026-12-08T12:00:00.000Z",
+      "itens": [
+        { "id": "quadro", "tag": "QDC", "descricao": "Etiqueta do quadro", "bloco": "quadro", "local": "Quadro", "codigoPeca": "VPMP-T01", "quantidade": 1, "tipo": "fixo", "folhaEsquema": null, "fonte": "csv", "conferidoPor": null, "conferidoEm": null, "etiqueta": { "familia": "quadro" } },
+        { "id": "qf", "tag": "QF", "descricao": "Chave geral", "bloco": "quadro", "local": "Quadro", "codigoPeca": "VPMP-T02", "quantidade": 1, "tipo": "fixo", "folhaEsquema": "/8.2:C", "fonte": "zl", "conferidoPor": null, "conferidoEm": null, "etiqueta": { "familia": "componente", "linhas": ["QF", "CHAVE GERAL"] } },
+        { "id": "sw", "tag": "SW", "descricao": "Contator de marcha", "bloco": "quadro", "local": "Quadro", "codigoPeca": null, "quantidade": 1, "tipo": "fixo", "folhaEsquema": "/17.2:D", "fonte": "zl", "conferidoPor": null, "conferidoEm": null, "etiqueta": { "familia": "componente", "linhas": ["SW", "CONTATOR"] } },
+        { "id": "kcb", "tag": "KCB-B4A", "descricao": "Placa de interface", "bloco": "kcb-b4a", "local": "Quadro", "codigoPeca": "VPMP-T03", "quantidade": 1, "tipo": "fixo", "folhaEsquema": "/9.6:C", "fonte": "zl", "conferidoPor": null, "conferidoEm": null, "etiqueta": { "familia": "componente", "linhas": ["KCB", "B4A"] } },
+        { "id": "fio-ky4-12", "tag": "W01", "descricao": "Fio KY4:12 até o bloco CIS1", "bloco": "botoeira-inspecao", "local": "Botoeira de inspeção", "codigoPeca": "VPMP-T04", "quantidade": 1, "tipo": "fixo", "folhaEsquema": null, "fonte": "zl", "conferidoPor": null, "conferidoEm": null, "etiqueta": { "familia": "fio", "pontaA": { "borne": "KY4:12", "componente": "KCB-B4A" }, "pontaB": { "borne": "CIS1:1", "componente": "BOTOEIRA" } } },
+        { "id": "cis1", "tag": "CIS1", "descricao": "Botão de inspeção", "bloco": "botoeira-inspecao", "local": "Botoeira de inspeção", "codigoPeca": "VPMP-T05", "quantidade": 1, "tipo": "fixo", "folhaEsquema": "/31", "fonte": "jh", "conferidoPor": null, "conferidoEm": null, "etiqueta": { "familia": "componente", "linhas": ["CIS1", "INSPEÇÃO"] } }
+      ]
+    }
+  ]
+}

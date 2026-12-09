@@ -5,6 +5,7 @@ import { Deviations, Kanban, NewOrder, Procedures } from './board'
 import { Brand, ErrorMessage } from './components'
 import { client, request, type Board, type Detail, type Order, type Payload } from './data'
 import { OrderDetail } from './order'
+import { QuadrosApp } from './quadro/app'
 import { demoRequest, isDemoOrder, resetDemo } from './demo'
 import { WorkspaceRequest, useWorkspaceRequest } from './workspace-api'
 import './style.css'
@@ -13,7 +14,7 @@ type Page = 'board' | 'procedures' | 'issues' | 'detail' | 'create'
 const pageTitles = { board: 'Ordens', procedures: 'Procedimentos', issues: 'Desvios' } as const
 const orderFromUrl = () => new URLSearchParams(location.search).get('ordem')
 
-function App() {
+function App({ onQuadros }: { onQuadros: () => void }) {
   const [session, setSession] = useState<Session | null | undefined>()
   useEffect(() => {
     const subscription = client?.auth.onAuthStateChange((_, next) => setSession(next)).data.subscription
@@ -32,7 +33,7 @@ function App() {
   const demo = !session || isDemoOrder(linkedOrder) || new URLSearchParams(location.search).has('demo')
   return <WorkspaceRequest.Provider value={demo ? demoRequest : request}>
     <Workspace key={demo ? 'demo' : session?.user.id} demo={demo}
-      canReturnToProduction={Boolean(session)} onNavigate={setLinkedOrder} productionLink={demo && !isDemoOrder(linkedOrder) ? linkedOrder : null} />
+      canReturnToProduction={Boolean(session)} onNavigate={setLinkedOrder} onQuadros={onQuadros} productionLink={demo && !isDemoOrder(linkedOrder) ? linkedOrder : null} />
   </WorkspaceRequest.Provider>
 }
 
@@ -43,8 +44,8 @@ function WorkspaceFrame({ sidebar, children }: { sidebar?: ReactNode; children: 
   </div>
 }
 
-function Workspace({ demo, canReturnToProduction, productionLink, onNavigate }: {
-  demo: boolean; canReturnToProduction: boolean; productionLink: string | null; onNavigate: (id: string | null) => void
+function Workspace({ demo, canReturnToProduction, productionLink, onNavigate, onQuadros }: {
+  demo: boolean; canReturnToProduction: boolean; productionLink: string | null; onNavigate: (id: string | null) => void; onQuadros: () => void
 }) {
   const api = useWorkspaceRequest()
   const readOrder = () => {
@@ -113,7 +114,8 @@ function Workspace({ demo, canReturnToProduction, productionLink, onNavigate }: 
   return <WorkspaceFrame sidebar={<>
       <nav aria-label="Menu principal">{Object.entries(pageTitles).map(([target, label]) =>
         <button key={target} aria-current={page === target || (target === 'board' && ['detail','create'].includes(page)) ? 'page' : undefined}
-          onClick={() => go(target as Page)}>{label}</button>)}</nav>
+          onClick={() => go(target as Page)}>{label}</button>)}
+        <button onClick={() => onQuadros()}>Quadros</button></nav>
       <div className="account">{demo ? <>
         <strong>Demonstração</strong><small>Ambiente local</small>
         {canReturnToProduction && <a className="text-button" href="/">Abrir produção</a>}
@@ -170,4 +172,20 @@ function DemoGuide({ open, onProcedures }: { open: (id: string) => void; onProce
   </section>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const quadrosFromUrl = () => new URLSearchParams(location.search).get('area') === 'quadros'
+
+function Raiz() {
+  const [quadros, setQuadros] = useState(quadrosFromUrl)
+  useEffect(() => {
+    const sync = () => setQuadros(quadrosFromUrl())
+    addEventListener('popstate', sync)
+    return () => removeEventListener('popstate', sync)
+  }, [])
+  const trocar = (para: boolean) => {
+    history.pushState(null, '', para ? '/?area=quadros' : '/')
+    setQuadros(para)
+  }
+  return quadros ? <QuadrosApp onVoltar={() => trocar(false)} /> : <App onQuadros={() => trocar(true)} />
+}
+
+createRoot(document.getElementById('root')!).render(<Raiz />)
