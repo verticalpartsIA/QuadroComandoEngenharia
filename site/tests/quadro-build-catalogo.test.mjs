@@ -85,3 +85,18 @@ test('material com quantidade zero na lista fica fora do catálogo e vira pendê
   assert.ok(pendencias.includes('quantidade zero na lista de materiais, fora do catálogo: VPMP-793'))
   assert.equal(validarCatalogo({ revisoes: [revisao] }).revisoes.length, 1)
 })
+
+test('endereço do painel entra no item quando há mapa e vira pendência quando falta', () => {
+  const comMapa = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, enderecos: { QFB1: 'N2-E1' }, revisao: 1 })
+  assert.equal(comMapa.revisao.itens.find(i => i.tag === 'QFB1').endereco, 'N2-E1')
+  assert.ok(!comMapa.pendencias.some(p => p.startsWith('endereço sem mapa')))
+  const semEndereco = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, enderecos: {}, revisao: 1 })
+  assert.ok(semEndereco.pendencias.includes('endereço sem mapa: QFB1'))
+  assert.equal(semEndereco.revisao.itens.find(i => i.tag === 'QFB1').endereco, undefined)
+})
+
+test('catálogo com endereço vazio é recusado', () => {
+  const { revisao } = montarRevisao({ variante, materiais: materiais(), partes, mapa: {}, enderecos: { QFB1: 'N2-E1' }, revisao: 1 })
+  revisao.itens.find(i => i.tag === 'QFB1').endereco = ' '
+  assert.throws(() => validarCatalogo({ revisoes: [revisao] }), /endereço vazio/)
+})

@@ -5,7 +5,7 @@ Gerado por `npm run catalogo`. A Engenharia confere item a item antes de o catá
 ## Resumo
 - Itens no catálogo: 95
 - Itens sem código de peça: 25
-- Pendências: 98
+- Pendências: 102
 
 ## Como resolver
 Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o código tem de existir na lista de materiais) e rode `npm run catalogo` de novo.
@@ -17,10 +17,13 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - tipo em branco: VPMP-242
 - código sem mapa: CIU
 - código sem mapa: CTRL
+- endereço sem mapa: CTRL
 - código sem mapa: CZ
 - código sem mapa: DRT-A
+- endereço sem mapa: DRT-A
 - código sem mapa: FX
 - código sem mapa: LIHS1
+- endereço sem mapa: LIHS1
 - código sem mapa: MCTC-ERB-A
 - código sem mapa: MCTC-KCB-B4A
 - código sem mapa: MCTC-KCB-B4A-F1
@@ -36,6 +39,7 @@ Preencha `site/catalogo/mapa-tag-codigo.json` com `"TAG": "CÓDIGO-VPMP"` (o có
 - código sem mapa: QFB2
 - código sem mapa: QFB3
 - código sem mapa: QFB4
+- endereço sem mapa: QFB4
 - código sem mapa: S1
 - código sem mapa: SW
 - código sem mapa: TIS

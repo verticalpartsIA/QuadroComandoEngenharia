@@ -36,9 +36,9 @@ const BOTOEIRA_INSPECAO = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
 const blocoDe = (tag: string) => tag.startsWith('MCTC-KCB-B4A') ? 'kcb-b4a' : BOTOEIRA_INSPECAO.has(tag) ? 'botoeira-inspecao' : 'quadro'
 const slug = (texto: string) => texto.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-type Entrada = { variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; revisao: number; agora?: () => string }
+type Entrada = { variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; revisao: number; agora?: () => string }
 
-export function montarRevisao({ variante, materiais, partes, mapa, revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
+export function montarRevisao({ variante, materiais, partes, mapa, enderecos, revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
   const pendencias: string[] = []
   const porCodigo = new Map<string, Material>()
   for (const m of materiais) {
@@ -61,8 +61,10 @@ export function montarRevisao({ variante, materiais, partes, mapa, revisao, agor
     if (!codigo) pendencias.push(`código sem mapa: ${parte.tag}`)
     else if (!material) pendencias.push(`mapa aponta para código fora da lista de materiais: ${parte.tag} → ${codigo}`)
     if (material) reivindicados.add(material.codigo)
+    const endereco = enderecos?.[parte.tag]
+    if (enderecos && !endereco) pendencias.push(`endereço sem mapa: ${parte.tag}`)
     itens.push({
-      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag), local: parte.local,
+      id: slug(parte.tag), tag: parte.tag, descricao: material?.descricao ?? parte.significado, bloco: blocoDe(parte.tag), ...(endereco ? { endereco } : {}), local: parte.local,
       codigoPeca: material ? material.codigo : null, quantidade: 1, tipo: material?.tipo ?? 'fixo', folhaEsquema: parte.posicao,
       fonte: 'zl', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'componente', linhas: [parte.tag] }
     })
@@ -123,8 +125,10 @@ function principal() {
   const texto = execFileSync('pdftotext', ['-layout', '-f', '4', '-l', '5', pdf, '-'], { encoding: 'utf8', maxBuffer: 20_000_000 })
   const arquivoMapa = resolve(saida, 'mapa-tag-codigo.json')
   const mapa = existsSync(arquivoMapa) ? JSON.parse(readFileSync(arquivoMapa, 'utf8')) as Record<string, string> : {}
+  const arquivoEnderecos = resolve(saida, 'mapa-endereco.json')
+  const enderecos = existsSync(arquivoEnderecos) ? JSON.parse(readFileSync(arquivoEnderecos, 'utf8')) as Record<string, string> : undefined
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes: lerPartsList(texto), mapa, revisao: 1 })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes: lerPartsList(texto), mapa, enderecos, revisao: 1 })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')

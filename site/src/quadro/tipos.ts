@@ -16,6 +16,8 @@ export type ItemCatalogo = {
   tag: string
   descricao: string
   bloco: string
+  // Endereço da peça no painel (foto N2 da Engenharia, por exemplo N2-F3). Ausente quando a peça não aparece na foto.
+  endereco?: string
   local: string
   codigoPeca: string | null
   quantidade: number

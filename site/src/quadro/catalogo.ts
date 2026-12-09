@@ -32,6 +32,7 @@ function validarItem(item: ItemCatalogo, revisao: string, ids: Set<string>, tags
   if (tags.has(item.tag)) throw new Error(`Catálogo inválido (${revisao}): tag repetida ${item.tag}.`)
   tags.add(item.tag)
   if (!textoNaoVazio(item.bloco)) throw new Error(`Catálogo inválido (${revisao}): item ${item.id} sem bloco.`)
+  if (item.endereco !== undefined && !textoNaoVazio(item.endereco)) throw new Error(`Catálogo inválido (${revisao}): item ${item.id} com endereço vazio.`)
   if (typeof item.quantidade !== 'number' || !(item.quantidade > 0)) {
     throw new Error(`Catálogo inválido (${revisao}): item ${item.id} com quantidade menor ou igual a zero.`)
   }
