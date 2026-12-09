@@ -56,3 +56,16 @@ Use `operador` para os operadores. Para suspender um acesso, defina `active = fa
 4. Confirme no domínio atual a entrada direta, o acesso pelo QR Code e o histórico da ordem com uma sessão autorizada. Guarde a cópia anterior para restauração. Em caso de retorno, restaure os arquivos anteriores na mesma raiz. O banco da versão anterior permanece disponível para esse procedimento.
 
 O GitHub Actions testa e gera o build para validação. A publicação na Hostinger é uma etapa separada.
+
+## Quadros de comando (checklist de montagem)
+
+Área nova da Bancada para o pedido de quadro de comando: entrevista do pedido, checklist por bloco com baixa a cada item, observações da bancada, folha A4 final para assinar e calculadora de cabo de manobra. Abre pelo botão **Quadros** do menu ou direto em `/?area=quadros`. O visual segue o VP Design System (sem a tela de login dele).
+
+**Como rodar:** `cd site && npm ci && npm run dev`; `npm test` roda os testes do domínio e `npm run build` confere tipos e gera o pacote.
+
+**O que é demonstração hoje**
+- O site usa só `site/catalogo/demo.json` (dados fictícios). Pedidos e observações ficam no `localStorage` do navegador (chave `vp-quadro-v1`) e não vão ao Supabase.
+- O catálogo real do 7,5 kW / 220 V sem casa de máquinas é gerado por `npm run catalogo` a partir da lista de materiais e do esquema ZL 19061867. A Engenharia confere `site/catalogo/relatorio-pendencias.md` e preenche `site/catalogo/mapa-tag-codigo.json`; só depois o catálogo real entra no site (`catalogo-embutido.ts`).
+- A folha final fica bloqueada enquanto houver peça sem código. Autotuning e procedimentos aparecem como PENDENTE até a Engenharia aprovar o texto (`textos.ts`).
+
+**Ainda não entregue:** etiquetas Zebra (ZPL, impressão pelo Browser Print e tela de Etiquetas) aguardam o aprovado do mockup e o teste na impressora real; login com SSO e banco compartilhado; demais variantes; fiação externa.

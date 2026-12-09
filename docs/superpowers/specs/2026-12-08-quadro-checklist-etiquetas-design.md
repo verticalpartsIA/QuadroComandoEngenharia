@@ -191,3 +191,8 @@ Reaproveita a regra do hub (`calculadora-cabo-manobra-calc.js`, conta decidida p
 1. **Fonte da variante principal:** o esquema **ZL** vale para 7,5 kW / 220 V / MRL. A lista de materiais em CSV pode ser a fonte dos códigos de peça, **sempre com o campo observação**. Desempate: ver 10.1, item 8.
 2. **Fios internos do quadro:** **entram na v1**, como etiquetas em bandeira (7.5). A botoeira de inspeção é um **bloco flegável**, impresso separado ou junto com tudo.
 3. **Onde ficam os dados:** haverá **login obrigatório no final**, e o site é **só da Engenharia**; os dados ficam compartilhados com sessão (seção 9). A decisão de manter dados reais fora do site enquanto ele estiver público continua minha proposta, ainda sem confirmação.
+
+## 13. Estado da entrega (branch `claude/quadro-checklist-etiquetas`)
+
+- Entregue: variantes e catálogo (validação, revisão fixa por pedido), montador do catálogo a partir do CSV e do ZL, entrevista do pedido, checklist por bloco com observações e avisos, folha A4 com bloqueio por peça pendente, modelo de etiquetas (seleção por bloco/id, edição e remoção), aprendizado com nova revisão, calculadora de cabos e casca visual no padrão VP Design System.
+- Pendente: ZPL, impressão (Browser Print e plano B) e tela de Etiquetas (aguardam mockup e teste na Zebra); catálogo real conferido; login SSO e banco; autotuning e procedimentos aprovados.
