@@ -2,9 +2,9 @@
 body { margin: 0; font-family: Arial, sans-serif; }
 .pagina { width: 103mm; height: 15mm; display: flex; gap: 1mm; page-break-after: always; overflow: hidden; }
 .et { width: 25mm; height: 15mm; box-sizing: border-box; display: grid; place-items: center; text-align: center; overflow: hidden; font-weight: 700; }
-@page comp { size: 103mm 30mm }
-.pagina.comp { height: 30mm; gap: .75mm; page: comp; }
-.et.c { width: 20mm; height: 30mm; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+@page comp { size: 61mm 20mm }
+.pagina.comp { width: 61mm; height: 20mm; gap: 1mm; page: comp; }
+.et.c { width: 30mm; height: 20mm; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .c b, .c small { display: block; line-height: 1.15; white-space: nowrap; }
 .c small { margin-top: .5mm; }
 .f { grid-template-columns: 5mm minmax(0, 1fr) 5mm; }

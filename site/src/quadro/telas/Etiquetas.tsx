@@ -13,7 +13,7 @@ const lerRolo = () => { try { return acharRolo(localStorage.getItem(CHAVE_ROLO) 
 type Tamanho = keyof typeof TAMANHOS | 'outro'
 type Alvo = 'componentes' | 'fios' | 'quadro'
 
-const NOME_ALVO: Record<Alvo, string> = { componentes: 'componentes (rolo 20 × 30 mm)', fios: 'fios (rolo 25 × 15 mm)', quadro: 'etiqueta do quadro' }
+const NOME_ALVO: Record<Alvo, string> = { componentes: 'componentes (rolo 20 × 30 mm)', fios: 'fios (rolo 15 × 25 mm)', quadro: 'etiqueta do quadro' }
 
 const TITULO_BLOCO: Record<string, string> = {
   quadro: 'Etiqueta do quadro',
@@ -91,7 +91,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
 
   const quadro = todas.find(e => e.familia === 'quadro')
   const zplQuadro = () => etiquetaQuadroZpl({ numero: pedido.numero, destino: pedido.destino, tensao: pedido.variante.tensao, potenciaKw: pedido.variante.potenciaKw }, medida)
-  // Componentes (20 × 30 mm), fios (25 × 15 mm) e quadro usam rolos diferentes: cada um é um trabalho de impressão.
+  // Componentes (20 × 30 mm), fios (15 × 25 mm) e quadro usam rolos diferentes: cada um é um trabalho de impressão.
   const zplDe = (alvo: Alvo) => alvo === 'componentes' ? componentesZpl(marcadasComp) : alvo === 'fios' ? fiosZpl(marcadasFios) : zplQuadro()
 
   async function detectar() {
@@ -185,14 +185,14 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
     </section>
 
     <section className="quadros-cartao">
-      <span className="quadros-eyebrow">Pré-visualização</span><h2>Como sai no rolo (componentes 20 × 30 mm, 5 por linha · fios 25 × 15 mm, 4 por linha)</h2>
+      <span className="quadros-eyebrow">Pré-visualização</span><h2>Como sai no rolo (componentes 20 × 30 mm, 2 por linha · fios 15 × 25 mm, 4 por linha; altura × largura)</h2>
       <iframe title="Pré-visualização das etiquetas" className="quadros-previa" srcDoc={paginasHtml(marcadas)} />
     </section>
 
     <section className="quadros-cartao quadros-nao-imprimir">
       <span className="quadros-eyebrow">Impressão</span><h2>Zebra</h2>
       {pendentes.length > 0 && <p className="quadros-aviso" role="alert">{pendentes.length} etiqueta(s) PENDENTE(S): falta o código da peça. Confira com a Engenharia antes de colar.</p>}
-      {excedem.length > 0 && <p className="quadros-aviso" role="alert">{excedem.length} etiqueta(s) com texto grande demais: mesmo na fonte mínima de 2 mm não cabe na etiqueta (20 × 30 mm para componentes, 25 × 15 mm para fios). Edite o texto antes de imprimir.</p>}
+      {excedem.length > 0 && <p className="quadros-aviso" role="alert">{excedem.length} etiqueta(s) com texto grande demais: mesmo na fonte mínima de 2 mm não cabe na etiqueta (20 × 30 mm para componentes, 15 × 25 mm para fios; altura × largura). Edite o texto antes de imprimir.</p>}
       <label>Tamanho da etiqueta do quadro
         <select value={tamanho} onChange={e => setTamanho(e.target.value as Tamanho)}>
           <option value="100">100 × 100 mm</option><option value="150">150 × 150 mm</option><option value="outro">Personalizado</option>
@@ -219,7 +219,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       <p className="muted">Componentes, fios e etiqueta do quadro usam rolos diferentes: imprima um grupo, troque o rolo e imprima o próximo.</p>
       <div className="quadros-assinaturas">
         <button className="quadros-primario" disabled={!marcadasComp.length} onClick={() => imprimir('componentes')}>Imprimir componentes · rolo 20 × 30 ({marcadasComp.length})</button>
-        <button className="quadros-primario" disabled={!marcadasFios.length} onClick={() => imprimir('fios')}>Imprimir fios · rolo 25 × 15 ({marcadasFios.length})</button>
+        <button className="quadros-primario" disabled={!marcadasFios.length} onClick={() => imprimir('fios')}>Imprimir fios · rolo 15 × 25 ({marcadasFios.length})</button>
         {quadro && comQuadro && <button className="quadros-primario" onClick={() => imprimir('quadro')}>Imprimir etiqueta do quadro (1)</button>}
       </div>
       {erro && <div className="quadros-aviso" role="alert"><p>{erro}</p><button className="quadros-secundario" onClick={planoB} disabled={!marcadas.length}>Plano B: imprimir pelo navegador</button></div>}
