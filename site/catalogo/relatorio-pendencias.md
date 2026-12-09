@@ -1,4 +1,4 @@
-# Relatório de conferência do catálogo mrl-220v-7.5kw r1
+# Relatório de conferência do catálogo mrl-220v-7.5kw r2
 
 Gerado por `npm run catalogo`. A Engenharia confere item a item antes de o catálogo valer.
 

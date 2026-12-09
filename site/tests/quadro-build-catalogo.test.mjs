@@ -180,3 +180,14 @@ test('as bandeiras de destino saem uma por terminal (34), sem a segunda ponta', 
   assert.ok(destino.find(i => i.id === 'destino-cis1-1').aviso)
   assert.doesNotThrow(() => validarCatalogo({ revisoes: [revisao] }))
 })
+
+test('o catálogo embutido guarda a r1 de antes e a r2 da botoeira; pedido antigo continua na r1', async () => {
+  const { catalogoEmbutido } = await import('../src/quadro/catalogo-embutido.ts')
+  const { acharRevisao } = await import('../src/quadro/catalogo.ts')
+  const v = { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 }
+  assert.equal(acharRevisao(catalogoEmbutido, v).revisao, 2)
+  const r1 = acharRevisao(catalogoEmbutido, v, 1)
+  assert.ok(r1.itens.some(i => i.id === 'ciu'))
+  assert.ok(!r1.itens.some(i => i.bloco === 'destinos-botoeira-inspecao'))
+  assert.equal(acharRevisao(catalogoEmbutido, v, 2).itens.filter(i => i.bloco === 'destinos-botoeira-inspecao').length, 34)
+})

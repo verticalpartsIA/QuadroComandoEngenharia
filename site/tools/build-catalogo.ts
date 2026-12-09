@@ -112,12 +112,26 @@ export function lerBlocosBotoeira(texto: string): BlocoBotoeira[] {
   if (blocos.length !== 17 || nf !== 4) throw new Error(`A botoeira de inspeção precisa de 17 blocos (4 NF e 13 NA); a fonte tem ${blocos.length} (${nf} NF).`)
   return blocos
 }
+// Destino de cada terminal dos blocos: "BLOCO:terminal|DESTINO:borne" (dois destinos separados por ";" quando o terminal recebe dois fios).
+export type DestinoBotoeira = { terminal: string; destinos: { componente: string; borne: string }[] }
+export function lerDestinosBotoeira(texto: string, blocos: BlocoBotoeira[]): DestinoBotoeira[] {
+  const validos = new Set(blocos.flatMap(b => (b.tipo === 'NF' ? ['1', '2'] : ['3', '4']).map(t => `${b.nome}:${t}`)))
+  const lidos = texto.split(/\r?\n/).filter(l => l.trim()).map((linha, i) => {
+    const [terminal, resto] = linha.split('|')
+    if (!terminal || !resto) throw new Error(`Destino da botoeira, linha ${i + 1}: esperado terminal|destino.`)
+    const destinos = resto.split(';').map(d => { const [componente, borne] = d.trim().split(':'); return { componente, borne } })
+    if (!validos.has(terminal.trim()) || destinos.some(d => !d.componente || !d.borne)) throw new Error(`Destino da botoeira, linha ${i + 1}: terminal ou destino inválido (${linha}).`)
+    return { terminal: terminal.trim(), destinos }
+  })
+  if (new Set(lidos.map(l => l.terminal)).size !== validos.size || lidos.length !== validos.size) throw new Error(`Faltam ou sobram destinos: a botoeira tem ${validos.size} terminais e a fonte ${lidos.length} linhas.`)
+  return lidos
+}
 const ATUADORES_SUBSTITUIDOS = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
 const CODIGO_BLOCO = { NF: 'VPMP-862', NA: 'VPMP-861' } as const
 
-type Entrada = { blocosBotoeira?: BlocoBotoeira[]; variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; revisao: number; agora?: () => string }
+type Entrada = { destinosBotoeira?: DestinoBotoeira[]; blocosBotoeira?: BlocoBotoeira[]; variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; revisao: number; agora?: () => string }
 
-export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fios = [], blocosBotoeira = [], revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
+export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fios = [], blocosBotoeira = [], destinosBotoeira = [], revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
   const pendencias: string[] = []
   const porCodigo = new Map<string, Material>()
   for (const m of materiais) {
@@ -160,6 +174,18 @@ export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fi
     }, {
       ...base, id: `bandeira-${slug(b.nome)}`, tag: `${b.nome}:${t1}-${t2}`, descricao: `Bandeiras dos terminais ${t1} e ${t2} do bloco ${b.nome}`, bloco: 'bandeiras-botoeira-inspecao',
       codigoPeca: null, etiqueta: { familia: 'fio', pontaA: { borne: t1, componente: b.nome }, pontaB: { borne: t2, componente: b.nome } }
+    })
+  }
+  for (const d of destinosBotoeira) {
+    const [bloco, terminal] = d.terminal.split(':')
+    const unico = d.destinos.length === 1
+    const ponta = { borne: d.destinos.map(x => x.borne).join('/'), componente: d.destinos.map(x => (unico ? x.componente : x.componente.split(/[0-9]/)[0] || x.componente)).join('/') }
+    itens.push({
+      id: `destino-${slug(bloco)}-${terminal}`, tag: `${d.terminal} → ${d.destinos.map(x => `${x.componente}:${x.borne}`).join(' + ')}`,
+      descricao: `Bandeira de destino do terminal ${d.terminal}: vai para ${d.destinos.map(x => `${x.componente}:${x.borne}`).join(' e ')}`,
+      bloco: 'destinos-botoeira-inspecao', local: 'Quadro', codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'botoeira', conferidoPor: null, conferidoEm: null,
+      ...(unico ? {} : { aviso: `Terminal com dois fios: ${d.destinos.map(x => `${x.componente}:${x.borne}`).join(' e ')}. Confira o texto da bandeira.` }),
+      etiqueta: { familia: 'fio', pontaA: ponta, pontaB: ponta, umaPonta: true }
     })
   }
   for (const tipo of ['NF', 'NA'] as const) {
@@ -235,8 +261,10 @@ function principal() {
   const fios = existsSync(arquivoFios) ? lerFios(readFileSync(arquivoFios, 'utf8')) : []
   const arquivoBlocos = resolve(saida, 'fontes/botoeira-inspecao-blocos.txt')
   const blocosBotoeira = existsSync(arquivoBlocos) ? lerBlocosBotoeira(readFileSync(arquivoBlocos, 'utf8')) : []
+  const arquivoDestinos = resolve(saida, 'fontes/botoeira-inspecao-destinos.txt')
+  const destinosBotoeira = existsSync(arquivoDestinos) ? lerDestinosBotoeira(readFileSync(arquivoDestinos, 'utf8'), blocosBotoeira) : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, revisao: 1 })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, revisao: Number(opcao('revisao', '2')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')

@@ -1,0 +1,6754 @@
+{
+  "revisoes": [
+    {
+      "chave": "mrl-220v-7.5kw",
+      "variante": {
+        "casaMaquinas": false,
+        "tensao": 220,
+        "potenciaKw": 7.5
+      },
+      "revisao": 2,
+      "diagrama": "ZL",
+      "publicadaEm": "2026-12-09T17:13:00.058Z",
+      "itens": [
+        {
+          "id": "quadro",
+          "tag": "QDC",
+          "descricao": "Etiqueta do quadro (pedido, destino, tensão e potência)",
+          "bloco": "quadro",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "quadro"
+          }
+        },
+        {
+          "id": "ctrl",
+          "tag": "CTRL",
+          "descricao": "Control cabinet lighting",
+          "bloco": "comp-j-tomada-e-luz",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.5:E",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CTRL"
+            ]
+          }
+        },
+        {
+          "id": "cz",
+          "tag": "CZ",
+          "descricao": "Female receptacle",
+          "bloco": "comp-j-tomada-e-luz",
+          "endereco": "N2-J",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.8:E",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CZ"
+            ]
+          }
+        },
+        {
+          "id": "drt-a",
+          "tag": "DRT-A",
+          "descricao": "Cabinet intercom",
+          "bloco": "comp-j-tomada-e-luz",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/36.2:A",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DRT-A"
+            ]
+          }
+        },
+        {
+          "id": "fx",
+          "tag": "FX",
+          "descricao": "U.V.W short contactor",
+          "bloco": "comp-f-contatores",
+          "endereco": "N2-F2",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/17.4:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "FX"
+            ]
+          }
+        },
+        {
+          "id": "lihs1",
+          "tag": "LIHS1",
+          "descricao": "History lighting switch 1",
+          "bloco": "comp-j-tomada-e-luz",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.7:E",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "LIHS1"
+            ]
+          }
+        },
+        {
+          "id": "mctc-erb-a",
+          "tag": "MCTC-ERB-A",
+          "descricao": "Electric brake release device",
+          "bloco": "comp-c-liberacao-freio",
+          "endereco": "N2-C",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/23.3:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-ERB-A"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a",
+          "tag": "MCTC-KCB-B4A",
+          "descricao": "Control cabinet interface board",
+          "bloco": "comp-b-placas",
+          "endereco": "N2-B",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/9.6:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-f1",
+          "tag": "MCTC-KCB-B4A-F1",
+          "descricao": "Door/light curtain fuse",
+          "bloco": "comp-b-placas",
+          "endereco": "N2-B",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.2:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-F1"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-f2",
+          "tag": "MCTC-KCB-B4A-F2",
+          "descricao": "Car fan/light curtain fuse",
+          "bloco": "comp-b-placas",
+          "endereco": "N2-B",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/11.2:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-F2"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-f3",
+          "tag": "MCTC-KCB-B4A-F3",
+          "descricao": "Safety circuit fuse",
+          "bloco": "comp-b-placas",
+          "endereco": "N2-B",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.6:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-F3"
+            ]
+          }
+        },
+        {
+          "id": "mctc-kcb-b4a-ovp",
+          "tag": "MCTC-KCB-B4A-OVP",
+          "descricao": "Overvoltage Protection Circuit",
+          "bloco": "comp-b-placas",
+          "endereco": "N2-B",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.2:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-KCB-B4A-OVP"
+            ]
+          }
+        },
+        {
+          "id": "mctc-pcb-d1",
+          "tag": "MCTC-PCB-D1",
+          "descricao": "Brake power board of can",
+          "bloco": "comp-b-placas",
+          "endereco": "N2-B'",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.1:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-PCB-D1"
+            ]
+          }
+        },
+        {
+          "id": "mctc-pg-e",
+          "tag": "MCTC-PG-E",
+          "descricao": "PG card",
+          "bloco": "comp-a-inversor",
+          "endereco": "N2-A",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/9.4:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MCTC-PG-E"
+            ]
+          }
+        },
+        {
+          "id": "nice-l-c-40xx",
+          "tag": "NICE-L-C-40XX",
+          "descricao": "Inverter",
+          "bloco": "comp-a-inversor",
+          "endereco": "N2-A",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/9.1:B",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "NICE-L-C-40XX"
+            ]
+          }
+        },
+        {
+          "id": "qf",
+          "tag": "QF",
+          "descricao": "Main switch",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-H4",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.2:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QF"
+            ]
+          }
+        },
+        {
+          "id": "qfb1",
+          "tag": "QFB1",
+          "descricao": "Safety circuit breaker",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-E1",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.6:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB1"
+            ]
+          }
+        },
+        {
+          "id": "qfb2",
+          "tag": "QFB2",
+          "descricao": "Air breaker for control power",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-E3",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.2:A",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB2"
+            ]
+          }
+        },
+        {
+          "id": "qfb3",
+          "tag": "QFB3",
+          "descricao": "RCD for car top",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-H1",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.4:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB3"
+            ]
+          }
+        },
+        {
+          "id": "qfb4",
+          "tag": "QFB4",
+          "descricao": "RCD for history lighting",
+          "bloco": "comp-e-h-disjuntores",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/8.7:C",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "QFB4"
+            ]
+          }
+        },
+        {
+          "id": "sw",
+          "tag": "SW",
+          "descricao": "Run contactor",
+          "bloco": "comp-f-contatores",
+          "endereco": "N2-F3",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/17.2:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SW"
+            ]
+          }
+        },
+        {
+          "id": "trf",
+          "tag": "TRF",
+          "descricao": "Transformer",
+          "bloco": "comp-g-transformador",
+          "endereco": "N2-G",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/10.4:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "TRF"
+            ]
+          }
+        },
+        {
+          "id": "by",
+          "tag": "BY",
+          "descricao": "Brake contactor",
+          "bloco": "comp-f-contatores",
+          "endereco": "N2-F1",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": "/17.3:D",
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "BY"
+            ]
+          }
+        },
+        {
+          "id": "dqfb1",
+          "tag": "DQFB1",
+          "descricao": "DQFB1 (aparece na foto do painel N2, não consta no diagrama ZL)",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-E2",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DQFB1"
+            ]
+          }
+        },
+        {
+          "id": "dqfb2",
+          "tag": "DQFB2",
+          "descricao": "DQFB2 (aparece na foto do painel N2, não consta no diagrama ZL)",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-E4",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DQFB2"
+            ]
+          }
+        },
+        {
+          "id": "dqfb3",
+          "tag": "DQFB3",
+          "descricao": "DQFB3 (aparece na foto do painel N2, não consta no diagrama ZL)",
+          "bloco": "comp-e-h-disjuntores",
+          "endereco": "N2-H2",
+          "local": "Control cabinat",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "zl",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "DQFB3"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-mes1",
+          "tag": "MES1",
+          "descricao": "Bloco NF · Parada de emergência do quadro (101A → 110)",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "MES1",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-mes1",
+          "tag": "MES1:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco MES1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "MES1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "MES1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis1",
+          "tag": "CIS1",
+          "descricao": "Bloco NF · Seletora Normal/Inspeção: sinal X9 (301 → X9)",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS1",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis1",
+          "tag": "CIS1:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco CIS1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "CIS1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "CIS1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis2",
+          "tag": "CIS2",
+          "descricao": "Bloco NF · Seletora: abre a cadeia 122B → 123 em inspeção",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS2",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis2",
+          "tag": "CIS2:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco CIS2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "CIS2"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "CIS2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis3",
+          "tag": "CIS3",
+          "descricao": "Bloco NA · Seletora: habilita 301 para SUBIR e DESCER",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS3",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis3",
+          "tag": "CIS3:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIS3",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIS3"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIS3"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cis4",
+          "tag": "CIS4",
+          "descricao": "Bloco NA · Seletora: habilita a ponte de segurança 118 → 125",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIS4",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cis4",
+          "tag": "CIS4:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIS4",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIS4"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIS4"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-ciu1",
+          "tag": "CIU1",
+          "descricao": "Bloco NA · SUBIR: sinal X10",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIU1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-ciu1",
+          "tag": "CIU1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIU1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-ciu2",
+          "tag": "CIU2",
+          "descricao": "Bloco NA · SUBIR: fecha a segurança 118 → 125",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CIU2",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-ciu2",
+          "tag": "CIU2:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CIU2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cid1",
+          "tag": "CID1",
+          "descricao": "Bloco NA · DESCER: sinal X11",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CID1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cid1",
+          "tag": "CID1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CID1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CID1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CID1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-cid2",
+          "tag": "CID2",
+          "descricao": "Bloco NA · DESCER: fecha a segurança 118 → 125",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "CID2",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-cid2",
+          "tag": "CID2:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco CID2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CID2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CID2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs1",
+          "tag": "SZS1",
+          "descricao": "Bloco NF · Resgate: corta a segurança 101 ao entrar em resgate",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-862",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS1",
+              "NF"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs1",
+          "tag": "SZS1:1-2",
+          "descricao": "Bandeiras dos terminais 1 e 2 do bloco SZS1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "SZS1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "SZS1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs2",
+          "tag": "SZS2",
+          "descricao": "Bloco NA · Resgate: +12 V de emergência (DC12 ↔ T02)",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS2",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs2",
+          "tag": "SZS2:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS2",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS2"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs3",
+          "tag": "SZS3",
+          "descricao": "Bloco NA · Resgate: trinco 133 ↔ ERB MS+",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS3",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs3",
+          "tag": "SZS3:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS3",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS3"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS3"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs4",
+          "tag": "SZS4",
+          "descricao": "Bloco NA · Resgate: trinco 131 ↔ ERB MS-",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS4",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs4",
+          "tag": "SZS4:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS4",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS4"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS4"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-szs5",
+          "tag": "SZS5",
+          "descricao": "Bloco NA · Resgate: ZQ+ da ERB ↔ ZQ1+ do freio",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "SZS5",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-szs5",
+          "tag": "SZS5:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco SZS5",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZS5"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZS5"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-tis1",
+          "tag": "TIS1",
+          "descricao": "Bloco NA · Habilita o teste remoto do limitador",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "TIS1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-tis1",
+          "tag": "TIS1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco TIS1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "TIS1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "TIS1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-rtb1",
+          "tag": "RTB1",
+          "descricao": "Bloco NA · Atuação remota do limitador",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "RTB1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-rtb1",
+          "tag": "RTB1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco RTB1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "RTB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RTB1"
+            }
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bloco-rrb1",
+          "tag": "RRB1",
+          "descricao": "Bloco NA · Rearme remoto do limitador",
+          "bloco": "comp-d-botoeira-inspecao",
+          "endereco": "N2-D",
+          "codigoPeca": "VPMP-861",
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "RRB1",
+              "NA"
+            ]
+          }
+        },
+        {
+          "local": "Quadro",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "id": "bandeira-rrb1",
+          "tag": "RRB1:3-4",
+          "descricao": "Bandeiras dos terminais 3 e 4 do bloco RRB1",
+          "bloco": "bandeiras-botoeira-inspecao",
+          "codigoPeca": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "RRB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RRB1"
+            }
+          }
+        },
+        {
+          "id": "destino-mes1-1",
+          "tag": "MES1:1 → KY4:9",
+          "descricao": "Bandeira de destino do terminal MES1:1: vai para KY4:9",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "9",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "9",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-mes1-2",
+          "tag": "MES1:2 → KY4:12",
+          "descricao": "Bandeira de destino do terminal MES1:2: vai para KY4:12",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "12",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "12",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis1-1",
+          "tag": "CIS1:1 → KY4:1 + CIS3:3",
+          "descricao": "Bandeira de destino do terminal CIS1:1: vai para KY4:1 e CIS3:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: KY4:1 e CIS3:3. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1/3",
+              "componente": "KY/CIS"
+            },
+            "pontaB": {
+              "borne": "1/3",
+              "componente": "KY/CIS"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis1-2",
+          "tag": "CIS1:2 → KY4:4",
+          "descricao": "Bandeira de destino do terminal CIS1:2: vai para KY4:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis2-1",
+          "tag": "CIS2:1 → KY4:11",
+          "descricao": "Bandeira de destino do terminal CIS2:1: vai para KY4:11",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "11",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "11",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis2-2",
+          "tag": "CIS2:2 → KY4:10",
+          "descricao": "Bandeira de destino do terminal CIS2:2: vai para KY4:10",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "10",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "10",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis3-3",
+          "tag": "CIS3:3 → CIS1:1",
+          "descricao": "Bandeira de destino do terminal CIS3:3: vai para CIS1:1",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "CIS1"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "CIS1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis3-4",
+          "tag": "CIS3:4 → CIU1:3",
+          "descricao": "Bandeira de destino do terminal CIS3:4: vai para CIU1:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis4-3",
+          "tag": "CIS4:3 → CIU2:4",
+          "descricao": "Bandeira de destino do terminal CIS4:3: vai para CIU2:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cis4-4",
+          "tag": "CIS4:4 → KY4:8",
+          "descricao": "Bandeira de destino do terminal CIS4:4: vai para KY4:8",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "8",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "8",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu1-3",
+          "tag": "CIU1:3 → CIS3:4 + CID1:3",
+          "descricao": "Bandeira de destino do terminal CIU1:3: vai para CIS3:4 e CID1:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: CIS3:4 e CID1:3. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4/3",
+              "componente": "CIS/CID"
+            },
+            "pontaB": {
+              "borne": "4/3",
+              "componente": "CIS/CID"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu1-4",
+          "tag": "CIU1:4 → KY4:3",
+          "descricao": "Bandeira de destino do terminal CIU1:4: vai para KY4:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu2-3",
+          "tag": "CIU2:3 → KY4:7 + CID2:3",
+          "descricao": "Bandeira de destino do terminal CIU2:3: vai para KY4:7 e CID2:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: KY4:7 e CID2:3. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "7/3",
+              "componente": "KY/CID"
+            },
+            "pontaB": {
+              "borne": "7/3",
+              "componente": "KY/CID"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-ciu2-4",
+          "tag": "CIU2:4 → CIS4:3 + CID2:4",
+          "descricao": "Bandeira de destino do terminal CIU2:4: vai para CIS4:3 e CID2:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: CIS4:3 e CID2:4. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3/4",
+              "componente": "CIS/CID"
+            },
+            "pontaB": {
+              "borne": "3/4",
+              "componente": "CIS/CID"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid1-3",
+          "tag": "CID1:3 → CIU1:3",
+          "descricao": "Bandeira de destino do terminal CID1:3: vai para CIU1:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid1-4",
+          "tag": "CID1:4 → KY4:2",
+          "descricao": "Bandeira de destino do terminal CID1:4: vai para KY4:2",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "KY4"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "KY4"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid2-3",
+          "tag": "CID2:3 → CIU2:3",
+          "descricao": "Bandeira de destino do terminal CID2:3: vai para CIU2:3",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-cid2-4",
+          "tag": "CID2:4 → CIU2:4",
+          "descricao": "Bandeira de destino do terminal CID2:4: vai para CIU2:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs1-1",
+          "tag": "SZS1:1 → DQFB1:2",
+          "descricao": "Bandeira de destino do terminal SZS1:1: vai para DQFB1:2",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "DQFB1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs1-2",
+          "tag": "SZS1:2 → KY5:7",
+          "descricao": "Bandeira de destino do terminal SZS1:2: vai para KY5:7",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "7",
+              "componente": "KY5"
+            },
+            "pontaB": {
+              "borne": "7",
+              "componente": "KY5"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs2-3",
+          "tag": "SZS2:3 → KY10:9",
+          "descricao": "Bandeira de destino do terminal SZS2:3: vai para KY10:9",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "9",
+              "componente": "KY10"
+            },
+            "pontaB": {
+              "borne": "9",
+              "componente": "KY10"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs2-4",
+          "tag": "SZS2:4 → KY10:10",
+          "descricao": "Bandeira de destino do terminal SZS2:4: vai para KY10:10",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "10",
+              "componente": "KY10"
+            },
+            "pontaB": {
+              "borne": "10",
+              "componente": "KY10"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs3-3",
+          "tag": "SZS3:3 → KY11:5",
+          "descricao": "Bandeira de destino do terminal SZS3:3: vai para KY11:5",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "5",
+              "componente": "KY11"
+            },
+            "pontaB": {
+              "borne": "5",
+              "componente": "KY11"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs3-4",
+          "tag": "SZS3:4 → ERB:MS+",
+          "descricao": "Bandeira de destino do terminal SZS3:4: vai para ERB:MS+",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "MS+",
+              "componente": "ERB"
+            },
+            "pontaB": {
+              "borne": "MS+",
+              "componente": "ERB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs4-3",
+          "tag": "SZS4:3 → KY11:6",
+          "descricao": "Bandeira de destino do terminal SZS4:3: vai para KY11:6",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "6",
+              "componente": "KY11"
+            },
+            "pontaB": {
+              "borne": "6",
+              "componente": "KY11"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs4-4",
+          "tag": "SZS4:4 → ERB:MS-",
+          "descricao": "Bandeira de destino do terminal SZS4:4: vai para ERB:MS-",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "MS-",
+              "componente": "ERB"
+            },
+            "pontaB": {
+              "borne": "MS-",
+              "componente": "ERB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs5-3",
+          "tag": "SZS5:3 → SW:53",
+          "descricao": "Bandeira de destino do terminal SZS5:3: vai para SW:53",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "53",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "53",
+              "componente": "SW"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-szs5-4",
+          "tag": "SZS5:4 → ERB:ZQ1+",
+          "descricao": "Bandeira de destino do terminal SZS5:4: vai para ERB:ZQ1+",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "ZQ1+",
+              "componente": "ERB"
+            },
+            "pontaB": {
+              "borne": "ZQ1+",
+              "componente": "ERB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-tis1-3",
+          "tag": "TIS1:3 → DQFB2:2",
+          "descricao": "Bandeira de destino do terminal TIS1:3: vai para DQFB2:2",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB2"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "DQFB2"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-tis1-4",
+          "tag": "TIS1:4 → RTB1:4",
+          "descricao": "Bandeira de destino do terminal TIS1:4: vai para RTB1:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rtb1-3",
+          "tag": "RTB1:3 → RÉGUA:203",
+          "descricao": "Bandeira de destino do terminal RTB1:3: vai para RÉGUA:203",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "203",
+              "componente": "RÉGUA"
+            },
+            "pontaB": {
+              "borne": "203",
+              "componente": "RÉGUA"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rtb1-4",
+          "tag": "RTB1:4 → TIS1:4 + RRB1:4",
+          "descricao": "Bandeira de destino do terminal RTB1:4: vai para TIS1:4 e RRB1:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Terminal com dois fios: TIS1:4 e RRB1:4. Confira o texto da bandeira.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4/4",
+              "componente": "TIS/RRB"
+            },
+            "pontaB": {
+              "borne": "4/4",
+              "componente": "TIS/RRB"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rrb1-3",
+          "tag": "RRB1:3 → RÉGUA:205",
+          "descricao": "Bandeira de destino do terminal RRB1:3: vai para RÉGUA:205",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "205",
+              "componente": "RÉGUA"
+            },
+            "pontaB": {
+              "borne": "205",
+              "componente": "RÉGUA"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "destino-rrb1-4",
+          "tag": "RRB1:4 → RTB1:4",
+          "descricao": "Bandeira de destino do terminal RRB1:4: vai para RTB1:4",
+          "bloco": "destinos-botoeira-inspecao",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "botoeira",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "RTB1"
+            },
+            "umaPonta": true
+          }
+        },
+        {
+          "id": "vpmp-852",
+          "tag": "VPMP-852",
+          "descricao": "ADAPTADOR TRILHO DIN TOMADA CSW10A MONT",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-852",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-852"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-885",
+          "tag": "VPMP-885",
+          "descricao": "ARRUELA DE PRESSÃO M5 ZINCADA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-885",
+          "quantidade": 24,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-885"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-504",
+          "tag": "VPMP-504",
+          "descricao": "BARRAMENTO TERRA 6 POLOS",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-504",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-504"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-851",
+          "tag": "VPMP-851",
+          "descricao": "BLOCO DE CONTATO AUXILIAR FROTAL BFB-22",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-851",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-851"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-867",
+          "tag": "VPMP-867",
+          "descricao": "BLOCO DE CONTATO AUXILIAR MDWS BC-A MDA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-867",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-867"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-550",
+          "tag": "VPMP-550",
+          "descricao": "BORNE BTWP 2.5 CINZA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-550",
+          "quantidade": 6,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-550"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-853",
+          "tag": "VPMP-853",
+          "descricao": "BORNE BTWP 35 CINZA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-853",
+          "quantidade": 6,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-853"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-856",
+          "tag": "VPMP-856",
+          "descricao": "BOTÃO COM TRAVA COGUMELO VERMELHO (GIRA PARA SOLTAR) 1NF",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-856",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-856"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-858",
+          "tag": "VPMP-858",
+          "descricao": "BOTÃO PULSANTE 1NA VERMELHO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-858",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-858"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-859",
+          "tag": "VPMP-859",
+          "descricao": "BOTÃO PULSANTE DE SETA 2NA (BRANCO COM SETA PRETA)",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-859",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-859"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-860",
+          "tag": "VPMP-860",
+          "descricao": "BOTÃO PULSANTE DE SETA 2NA (PRETO COM SETA BRANCA)",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-860",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-860"
+            ]
+          }
+        },
+        {
+          "id": "vpb-383",
+          "tag": "VPB-383",
+          "descricao": "Cabo Flat de 40 Pinos para Conexão entre as Placas MCB e KCB de Elevador",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPB-383",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-383"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-057",
+          "tag": "VPMP-057",
+          "descricao": "CABO FLEXÍVEL 750V - 0,75MM - PRETO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-057",
+          "quantidade": 75,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-057"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-883",
+          "tag": "VPMP-883",
+          "descricao": "CABO FLEXÍVEL 750V - 0,75MM - VERDE/AMARELO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-883",
+          "quantidade": 4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-883"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-841",
+          "tag": "VPMP-841",
+          "descricao": "CAIXA PARA QUADRO DE COMANDO - 1 - REF.: VERTICALPARTS",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-841",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-841"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-843",
+          "tag": "VPMP-843",
+          "descricao": "CAIXA PARA QUADRO DE COMANDO 2 - REF.: VERTICALPARTS",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-843",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-843"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-882",
+          "tag": "VPMP-882",
+          "descricao": "CANALETA PLÁSTICA CINZA COM TAMPA L:30 X A:50",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-882",
+          "quantidade": 2.4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-882"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-896",
+          "tag": "VPMP-896",
+          "descricao": "CHAPA DE SUPORTE PARA PLACA DE INTERFACE MCTC-KCB-B4A Ref.: VerticalParts",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-896",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-896"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-895",
+          "tag": "VPMP-895",
+          "descricao": "CHAPA PARA BOTOEIRA DE OPERAÇÃO DE EMERGÊNCIA Ref.: VerticalParts",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-895",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-895"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-794",
+          "tag": "VPMP-794",
+          "descricao": "Conector Alojamento Macho Mini Fit, 16 Vias, passo 4,2mm - Ref.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-794",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-794"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-800",
+          "tag": "VPMP-800",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 10 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-800",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-800"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-801",
+          "tag": "VPMP-801",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 12 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-801",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-801"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-796",
+          "tag": "VPMP-796",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 2 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-796",
+          "quantidade": 4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-796"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-797",
+          "tag": "VPMP-797",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 4 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-797",
+          "quantidade": 5,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-797"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-798",
+          "tag": "VPMP-798",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 6 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-798",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-798"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-799",
+          "tag": "VPMP-799",
+          "descricao": "CONECTOR ALOJAMENTO MACHO MINIFIT, 8 VIAS, PASSO 4,2MM - REF.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-799",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-799"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-849",
+          "tag": "VPMP-849",
+          "descricao": "CONTATOR AUXILIAR CAWB-32-00D13",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-849",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-849"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-847",
+          "tag": "VPMP-847",
+          "descricao": "CONTATOR DE POTÊNCIA CWB40-11-30D13",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-847",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-847"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-897",
+          "tag": "VPMP-897",
+          "descricao": "ESPAÇADOR PLÁSTICO M4 X 10MM SEM ROSCA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-897",
+          "quantidade": 7,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-897"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-891",
+          "tag": "VPMP-891",
+          "descricao": "FECHO LINGUETA COM DOBRA 2X45MM TRIÂNGULO PRETO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-891",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-891"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-918",
+          "tag": "VPMP-918",
+          "descricao": "Gaxeta Flexform Proteção de Borda Chapa 0,4-1,4mm Branco - Ref. GAXETA PA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-918",
+          "quantidade": 0.24,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-918"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-761",
+          "tag": "VPMP-761",
+          "descricao": "INTERRUPTOR DIFERENCIAL RESIDUAL RDWS-AC-30-25-2",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-761",
+          "quantidade": 3,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-761"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-850",
+          "tag": "VPMP-850",
+          "descricao": "MINICONTATOR CWC012-01-30D13",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-850",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-850"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-333",
+          "tag": "VPMP-333",
+          "descricao": "MINIDISJUNTOR MONOPOLAR MDWP-C6 CURVA C",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-333",
+          "quantidade": 3,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-333"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-865",
+          "tag": "VPMP-865",
+          "descricao": "MINIDISJUNTOR TRIPOLAR MDWS-C50-3-10kA (IEC 60947-2)",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-865",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-865"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-305",
+          "tag": "VPMP-305",
+          "descricao": "PARAFUSO PHILLIPS (DIN7985) - MA5 X 8PAN",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-305",
+          "quantidade": 4,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-305"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-159",
+          "tag": "VPMP-159",
+          "descricao": "PARAFUSO PHILLIPS MÁQUINA PANELA MA - 4 X 16",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-159",
+          "quantidade": 17,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-159"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-921",
+          "tag": "VPMP-921",
+          "descricao": "PARAFUSO PHILLIPS MÁQUINA PANELA MA - 5 X 16",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-921",
+          "quantidade": 19,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-921"
+            ]
+          }
+        },
+        {
+          "id": "vpb-157",
+          "tag": "VPB-157",
+          "descricao": "Placa de Freio com Ajuste de Tensão 48~207Vcc do Quadro de Comando de Elevador - Ref.: BST",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPB-157",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-157"
+            ]
+          }
+        },
+        {
+          "id": "vpb-156",
+          "tag": "VPB-156",
+          "descricao": "Placa de Interface B4A para Conexão do Quadro de Comando MRL de Elevador - Ref.: BST",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPB-156",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-156"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-855",
+          "tag": "VPMP-855",
+          "descricao": "POSTE FINAL PF3-BTW CINZA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-855",
+          "quantidade": 8,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-855"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-043",
+          "tag": "VPMP-043",
+          "descricao": "REBITE COM ROSCA M-4",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-043",
+          "quantidade": 10,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-043"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-302",
+          "tag": "VPMP-302",
+          "descricao": "REBITE COM ROSCA M-5",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-302",
+          "quantidade": 19,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-302"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-178",
+          "tag": "VPMP-178",
+          "descricao": "REBITE POP (T-412) - 12,0MM x 4,0MM",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-178",
+          "quantidade": 16,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-178"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-890",
+          "tag": "VPMP-890",
+          "descricao": "SUPORTE INCLINADO 45º PARA TRILHO DIN",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-890",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-890"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-854",
+          "tag": "VPMP-854",
+          "descricao": "TAMPA DE FECHAMENTO DE BORNE TF-BTWP-2.5-10 CINZA",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-854",
+          "quantidade": 2,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-854"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-795",
+          "tag": "VPMP-795",
+          "descricao": "TERMINAL PARA ALOJAMENTO MACHO MINI FIT, PASSO 4,20MM - REF.: RYNDACK",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-795",
+          "quantidade": 75,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-795"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-889",
+          "tag": "VPMP-889",
+          "descricao": "TERMINAL PRÉ ISOLADO FORQUILHA - 1,5MM - M5",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-889",
+          "quantidade": 6,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-889"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-390",
+          "tag": "VPMP-390",
+          "descricao": "TERMINAL TUBULAR DUPLO - 0,75MM",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-390",
+          "quantidade": 35,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-390"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-084",
+          "tag": "VPMP-084",
+          "descricao": "TERMINAL TUBULAR SIMPLES - 0,75MM",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-084",
+          "quantidade": 75,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-084"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-898",
+          "tag": "VPMP-898",
+          "descricao": "TRANSFORMADOR ISOLADOR ENTRADA:220VCA / SAÍDA:110VCA (1.36A) 150VA CLASSE: F, 50/60HZ",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-898",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-898"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-112",
+          "tag": "VPMP-112",
+          "descricao": "TRILHO DIN 35MM PERFURADO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-112",
+          "quantidade": 0.7,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-112"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-054",
+          "tag": "VPMP-054",
+          "descricao": "CABO FLEXÍVEL 750V - 0,75MM - AZUL",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-054",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-054"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-886",
+          "tag": "VPMP-886",
+          "descricao": "CABO FLEXÍVEL 750V - 10MM - VERDE E AMARELO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-886",
+          "quantidade": 1.6,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-886"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-263",
+          "tag": "VPMP-263",
+          "descricao": "CABO FLEXÍVEL 750V - 6,0MM - PRETO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-263",
+          "quantidade": 14,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-263"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-884",
+          "tag": "VPMP-884",
+          "descricao": "CABO FLEXÍVEL 750V - 6,0MM - VERDE/AMARELO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-884",
+          "quantidade": 1.5,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-884"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-857",
+          "tag": "VPMP-857",
+          "descricao": "COMUTADOR DE 2 POSIÇÃO FIXO 45° 2NA KNOB CURTO PRETO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-857",
+          "quantidade": 3,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-857"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-863",
+          "tag": "VPMP-863",
+          "descricao": "FLANGE - AF3F",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-863",
+          "quantidade": 6,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-863"
+            ]
+          }
+        },
+        {
+          "id": "vpb-196",
+          "tag": "VPB-196",
+          "descricao": "Inversor de Frequência Trifásico, 7,5KW/220V - Ref.: BST",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPB-196",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-196"
+            ]
+          }
+        },
+        {
+          "id": "vpb-381",
+          "tag": "VPB-381",
+          "descricao": "Resgate Manual no Comando para Elevador Sem Casa de Máquinas - Ref.: BST",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPB-381",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPB-381"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-899",
+          "tag": "VPMP-899",
+          "descricao": "RESISTOR DE FRENAGEM - 25 OHM - 4500W",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-899",
+          "quantidade": 1,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-899"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-888",
+          "tag": "VPMP-888",
+          "descricao": "TERMINAL PRÉ ISOLADO FORQUILHA - 6MM - M6",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-888",
+          "quantidade": 7,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-888"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-393",
+          "tag": "VPMP-393",
+          "descricao": "TERMINAL TUBULAR SIMPLES - 6,0MM",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-393",
+          "quantidade": 16,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-393"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-385",
+          "tag": "VPMP-385",
+          "descricao": "TERMINAL TUBULAR SIMPLES - 2,5MM",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-385",
+          "quantidade": 10,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-385"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-392",
+          "tag": "VPMP-392",
+          "descricao": "TERMINAL TUBULAR DUPLO - 6,0MM",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-392",
+          "quantidade": 3,
+          "tipo": "variavel",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-392"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-265",
+          "tag": "VPMP-265",
+          "descricao": "CABO FLEXÍVEL 750V - 2,5MM - PRETO",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-265",
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-265"
+            ]
+          }
+        },
+        {
+          "id": "vpmp-242",
+          "tag": "VPMP-242",
+          "descricao": "ABRACADEIRA DE NYLON - 160 X 2,5MM (NATURAL)",
+          "bloco": "material-sem-tag",
+          "local": "Quadro",
+          "codigoPeca": "VPMP-242",
+          "quantidade": 30,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "csv",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "componente",
+            "linhas": [
+              "VPMP-242"
+            ]
+          }
+        },
+        {
+          "id": "fio-013",
+          "tag": "#013",
+          "descricao": "XPE PE → NICE3000 PE · VD+AM 6 mm² · 160 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE",
+              "componente": "XPE"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "NICE3000"
+            }
+          }
+        },
+        {
+          "id": "fio-034",
+          "tag": "#034",
+          "descricao": "CZ PE → XPE PE · VD+AM 0.75 mm² · 110 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE",
+              "componente": "CZ"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "XPE"
+            }
+          }
+        },
+        {
+          "id": "fio-050",
+          "tag": "#050",
+          "descricao": "MCTC-ERB-A1 PE → TRF PE · VD+AM 0.75 mm² · 50 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE",
+              "componente": "ERB-A1"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "TRF"
+            }
+          }
+        },
+        {
+          "id": "fio-051",
+          "tag": "#051",
+          "descricao": "MCTC-ERB-A1 PE → CHAPA BOTOEIRA PE · VD+AM 0.75 mm² · 20 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE",
+              "componente": "ERB-A1"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "BOTOEIRA"
+            }
+          }
+        },
+        {
+          "id": "fio-052",
+          "tag": "#052",
+          "descricao": "MCTC-KCB-B4A PE-M7 → MCTC-PCB-D1 PE · VD+AM 0.75 mm² · 30 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE-M7",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-053",
+          "tag": "#053",
+          "descricao": "MCTC-KCB-B4A PE-M7 → MCTC-MCB-C3 PE · VD+AM 0.75 mm² · 155 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE-M7",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "MCB-C3"
+            }
+          }
+        },
+        {
+          "id": "fio-119",
+          "tag": "#119",
+          "descricao": "TRF 0S(X1) → XPE PE · VD+AM 0.75 mm² · 40 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "0S(X1)",
+              "componente": "TRF"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "XPE"
+            }
+          }
+        },
+        {
+          "id": "fio-125",
+          "tag": "#125",
+          "descricao": "XPE PE → MCTC-PCB-D1 PE · VD+AM 0.75 mm² · 90 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE",
+              "componente": "XPE"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-126",
+          "tag": "#126",
+          "descricao": "XPE PE → TRF PE · VD+AM 0.75 mm² · 45 cm",
+          "bloco": "fios-1-pe",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "PE",
+              "componente": "XPE"
+            },
+            "pontaB": {
+              "borne": "PE",
+              "componente": "TRF"
+            }
+          }
+        },
+        {
+          "id": "fio-001",
+          "tag": "#001",
+          "descricao": "NICE3000 U → SW 1 · PT 6 mm² · 88 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "U",
+              "componente": "NICE3000"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-002",
+          "tag": "#002",
+          "descricao": "NICE3000 V → SW 3 · PT 6 mm² · 88 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "V",
+              "componente": "NICE3000"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-003",
+          "tag": "#003",
+          "descricao": "NICE3000 W → SW 5 · PT 6 mm² · 88 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "W",
+              "componente": "NICE3000"
+            },
+            "pontaB": {
+              "borne": "5",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-004",
+          "tag": "#004",
+          "descricao": "QF 4 → NICE3000 S · PT 6 mm² · 125 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "QF"
+            },
+            "pontaB": {
+              "borne": "S",
+              "componente": "NICE3000"
+            }
+          }
+        },
+        {
+          "id": "fio-005",
+          "tag": "#005",
+          "descricao": "QF 2 → NICE3000 R · PT 6 mm² · 125 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "QF"
+            },
+            "pontaB": {
+              "borne": "R",
+              "componente": "NICE3000"
+            }
+          }
+        },
+        {
+          "id": "fio-006",
+          "tag": "#006",
+          "descricao": "QF 6 → NICE3000 T · PT 6 mm² · 125 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "6",
+              "componente": "QF"
+            },
+            "pontaB": {
+              "borne": "T",
+              "componente": "NICE3000"
+            }
+          }
+        },
+        {
+          "id": "fio-007",
+          "tag": "#007",
+          "descricao": "SW 2 → TA U · PT 6 mm² · 50 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "U",
+              "componente": "TA"
+            }
+          }
+        },
+        {
+          "id": "fio-008",
+          "tag": "#008",
+          "descricao": "SW 4 → TA V · PT 6 mm² · 50 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "V",
+              "componente": "TA"
+            }
+          }
+        },
+        {
+          "id": "fio-009",
+          "tag": "#009",
+          "descricao": "SW 6 → TA W · PT 6 mm² · 50 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "6",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "W",
+              "componente": "TA"
+            }
+          }
+        },
+        {
+          "id": "fio-010",
+          "tag": "#010",
+          "descricao": "XA R → QF 1 · PT 6 mm² · 55 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "R",
+              "componente": "XA"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "QF"
+            }
+          }
+        },
+        {
+          "id": "fio-011",
+          "tag": "#011",
+          "descricao": "XA S → QF 3 · PT 6 mm² · 55 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "S",
+              "componente": "XA"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "QF"
+            }
+          }
+        },
+        {
+          "id": "fio-012",
+          "tag": "#012",
+          "descricao": "XA T → QF 5 · PT 6 mm² · 50 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "T",
+              "componente": "XA"
+            },
+            "pontaB": {
+              "borne": "5",
+              "componente": "QF"
+            }
+          }
+        },
+        {
+          "id": "fio-014",
+          "tag": "#014",
+          "descricao": "FX 31 → FX 21 · PT 2.5 mm² · 20 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "31",
+              "componente": "FX"
+            },
+            "pontaB": {
+              "borne": "21",
+              "componente": "FX"
+            }
+          }
+        },
+        {
+          "id": "fio-015",
+          "tag": "#015",
+          "descricao": "SW 2 → FX 22 · PT 2.5 mm² · 20 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "22",
+              "componente": "FX"
+            }
+          }
+        },
+        {
+          "id": "fio-016",
+          "tag": "#016",
+          "descricao": "SW 4 → FX 32 · PT 2.5 mm² · 20 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "32",
+              "componente": "FX"
+            }
+          }
+        },
+        {
+          "id": "fio-017",
+          "tag": "#017",
+          "descricao": "SW 6 → FX 21 · PT 2.5 mm² · 47 cm",
+          "bloco": "fios-2-potencia",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "6",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "21",
+              "componente": "FX"
+            }
+          }
+        },
+        {
+          "id": "fio-037",
+          "tag": "#037",
+          "descricao": "DQFB2 2 → MCTC-KCB-B4A KY5/1 · PT 0.75 mm² · 84→95 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB2"
+            },
+            "pontaB": {
+              "borne": "KY5/1",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-039",
+          "tag": "#039",
+          "descricao": "DQFB3 2 → MCTC-KCB-B4A POW1/1 · PT 0.75 mm² · 125 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB3"
+            },
+            "pontaB": {
+              "borne": "POW1/1",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-040",
+          "tag": "#040",
+          "descricao": "DQFB3 2 → MCTC-ERB-A1 L · PT 0.75 mm² · 100 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB3"
+            },
+            "pontaB": {
+              "borne": "L",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-041",
+          "tag": "#041",
+          "descricao": "DQFB3 2 → CZ 2 · PT 0.75 mm² · 30 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Fase 220 VCA → Tomada CZ (Nota: esquema/8 prevê CZ no QFB4; validar rev. quadro)",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB3"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "CZ"
+            }
+          }
+        },
+        {
+          "id": "fio-058",
+          "tag": "#058",
+          "descricao": "MCTC-KCB-B4A KY6/1 → MCTC-PCB-D1 J2/1 · PT 0.75 mm² · 67→130 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY6/1",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "J2/1",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-059",
+          "tag": "#059",
+          "descricao": "MCTC-KCB-B4A KY8/1 → TRF 220V(H2) · PT 0.75 mm² · 140→150 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY8/1",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "220V(H2)",
+              "componente": "TRF"
+            }
+          }
+        },
+        {
+          "id": "fio-060",
+          "tag": "#060",
+          "descricao": "MCTC-KCB-B4A KY6/2 → MCTC-PCB-D1 J2/2 · PT 0.75 mm² · 67→130 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY6/2",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "J2/2",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-061",
+          "tag": "#061",
+          "descricao": "MCTC-KCB-B4A KY8/2 → TRF 0P(H1) · PT 0.75 mm² · 140→150 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY8/2",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "0P(H1)",
+              "componente": "TRF"
+            }
+          }
+        },
+        {
+          "id": "fio-099",
+          "tag": "#099",
+          "descricao": "QF 4 → QFB2 1 · PT 0.75 mm² · 100 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "QF"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "QFB2"
+            }
+          }
+        },
+        {
+          "id": "fio-100",
+          "tag": "#100",
+          "descricao": "QFB2 2 → DQFB2 1 · PT 0.75 mm² · 60 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "QFB2"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "DQFB2"
+            }
+          }
+        },
+        {
+          "id": "fio-101",
+          "tag": "#101",
+          "descricao": "QFB2 4 → XB 202 · PT 0.75 mm² · 66 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "QFB2"
+            },
+            "pontaB": {
+              "borne": "202",
+              "componente": "XB"
+            }
+          }
+        },
+        {
+          "id": "fio-102",
+          "tag": "#102",
+          "descricao": "QFB2 4 → MCTC-KCB-B4A KY5/5 · PT 0.75 mm² · 84→95 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "QFB2"
+            },
+            "pontaB": {
+              "borne": "KY5/5",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-103",
+          "tag": "#103",
+          "descricao": "QFB3 4 → MCTC-KCB-B4A POW1/2 · PT 0.75 mm² · 125 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "QFB3"
+            },
+            "pontaB": {
+              "borne": "POW1/2",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-104",
+          "tag": "#104",
+          "descricao": "QFB3 4 → MCTC-ERB-A1 N · PT 0.75 mm² · 100 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "QFB3"
+            },
+            "pontaB": {
+              "borne": "N",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-105",
+          "tag": "#105",
+          "descricao": "QFB3 4 → CZ 1 · PT 0.75 mm² · 30 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Neutro 220 VCA → Tomada CZ (Nota: esquema/8 prevê CZ no QFB4; validar rev. quadro)",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "QFB3"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "CZ"
+            }
+          }
+        },
+        {
+          "id": "fio-106",
+          "tag": "#106",
+          "descricao": "QFB3 2 → DQFB3 1 · PT 0.75 mm² · 50 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "QFB3"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "DQFB3"
+            }
+          }
+        },
+        {
+          "id": "fio-107",
+          "tag": "#107",
+          "descricao": "QFB3 1 → QF 1 · PT 0.75 mm² · 18 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "⚠ Alimentação a MONTANTE do QF! Permanece energizado com QF desligado",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "QFB3"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "QF"
+            }
+          }
+        },
+        {
+          "id": "fio-122",
+          "tag": "#122",
+          "descricao": "XA N → QFB2 3 · AZ 0.75 mm² · 100 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "N",
+              "componente": "XA"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "QFB2"
+            }
+          }
+        },
+        {
+          "id": "fio-123",
+          "tag": "#123",
+          "descricao": "XA N → QFB3 3 · AZ 0.75 mm² · 60 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "N",
+              "componente": "XA"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "QFB3"
+            }
+          }
+        },
+        {
+          "id": "fio-124",
+          "tag": "#124",
+          "descricao": "XB 202 → XB 202 · PT 0.75 mm² · 20 cm",
+          "bloco": "fios-3-220vca",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "202",
+              "componente": "XB"
+            },
+            "pontaB": {
+              "borne": "202",
+              "componente": "XB"
+            }
+          }
+        },
+        {
+          "id": "fio-020",
+          "tag": "#020",
+          "descricao": "BY 6 → MCTC-KCB-B4A KY9/4 · PT 0.75 mm² · 112 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "6",
+              "componente": "BY"
+            },
+            "pontaB": {
+              "borne": "KY9/4",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-021",
+          "tag": "#021",
+          "descricao": "BY 6 → MCTC-ERB-A1 ZQ- · PT 0.75 mm² · 88 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "6",
+              "componente": "BY"
+            },
+            "pontaB": {
+              "borne": "ZQ-",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-022",
+          "tag": "#022",
+          "descricao": "BY 2 → BY 4 · PT 0.75 mm² · 25 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "BY"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "BY"
+            }
+          }
+        },
+        {
+          "id": "fio-023",
+          "tag": "#023",
+          "descricao": "BY 3 → BY 5 · PT 0.75 mm² · 25 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "BY"
+            },
+            "pontaB": {
+              "borne": "5",
+              "componente": "BY"
+            }
+          }
+        },
+        {
+          "id": "fio-024",
+          "tag": "#024",
+          "descricao": "BY A1 → MCTC-KCB-B4A KY2/2 · PT 0.75 mm² · 110 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "A1",
+              "componente": "BY"
+            },
+            "pontaB": {
+              "borne": "KY2/2",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-036",
+          "tag": "#036",
+          "descricao": "DQFB1 1 → QFB1 2 · PT 0.75 mm² · 45 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "1",
+              "componente": "DQFB1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "QFB1"
+            }
+          }
+        },
+        {
+          "id": "fio-042",
+          "tag": "#042",
+          "descricao": "FX A2 → SW A2 · PT 0.75 mm² · 30 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "A2",
+              "componente": "FX"
+            },
+            "pontaB": {
+              "borne": "A2",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-043",
+          "tag": "#043",
+          "descricao": "FX A2 → BY A2 · PT 0.75 mm² · 25 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "A2",
+              "componente": "FX"
+            },
+            "pontaB": {
+              "borne": "A2",
+              "componente": "BY"
+            }
+          }
+        },
+        {
+          "id": "fio-046",
+          "tag": "#046",
+          "descricao": "FX A1 → MCTC-KCB-B4A KY2/3 · PT 0.75 mm² · 105 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "A1",
+              "componente": "FX"
+            },
+            "pontaB": {
+              "borne": "KY2/3",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-048",
+          "tag": "#048",
+          "descricao": "MCTC-ERB-A1 ZQ+ → SZ 4 · PT 0.75 mm² · 85 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Positivo freio ERB-A1 (ZQ1+) → Chave resgate SZ/4 (W22 · SZS2:4) — ⚠ atenção: no chicote WEG W22 está rotulado 'ZQ2-' — conferir polaridade!",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "ZQ+",
+              "componente": "ERB-A1"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "SZ"
+            }
+          }
+        },
+        {
+          "id": "fio-049",
+          "tag": "#049",
+          "descricao": "MCTC-ERB-A1 ZQ+ → SW 73 · PT 0.75 mm² · 65 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O SW montado (CWB40 + BFB-22) não tem o borne 73.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "ZQ+",
+              "componente": "ERB-A1"
+            },
+            "pontaB": {
+              "borne": "73",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-054",
+          "tag": "#054",
+          "descricao": "MCTC-KCB-B4A KY5/8 → QFB1 N · PT 0.75 mm² · 80 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY5/8",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "N",
+              "componente": "QFB1"
+            }
+          }
+        },
+        {
+          "id": "fio-073",
+          "tag": "#073",
+          "descricao": "MCTC-KCB-B4A KY8/4 → SW 54 · PT 0.75 mm² · 105→115 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY8/4",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "54",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-086",
+          "tag": "#086",
+          "descricao": "MCTC-KCB-B4A KY6/4 → MCTC-KCB-B4A KY9/4 · PT 0.75 mm² · 20→45 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY6/4",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "KY9/4",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-087",
+          "tag": "#087",
+          "descricao": "MCTC-KCB-B4A KY8/3 → SW 53 · PT 0.75 mm² · 85→100 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY8/3",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "53",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-088",
+          "tag": "#088",
+          "descricao": "MCTC-KCB-B4A KY9/2 → SW 73 · PT 0.75 mm² · 85→100 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O SW montado (CWB40 + BFB-22) não tem o borne 73.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY9/2",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "73",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-089",
+          "tag": "#089",
+          "descricao": "MCTC-KCB-B4A KY9/3 → SW 74 · PT 0.75 mm² · 88→110 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O SW montado (CWB40 + BFB-22) não tem o borne 74.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY9/3",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "74",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-090",
+          "tag": "#090",
+          "descricao": "MCTC-MCB-C3 CN2/6 → SW A2 · PT 0.75 mm² · 130 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "CN2/6",
+              "componente": "MCB-C3"
+            },
+            "pontaB": {
+              "borne": "A2",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-091",
+          "tag": "#091",
+          "descricao": "MCTC-MCB-C3 CN2/1 → MCTC-KCB-B4A KY1/6 · PT 0.75 mm² · 70 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "CN2/1",
+              "componente": "MCB-C3"
+            },
+            "pontaB": {
+              "borne": "KY1/6",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-092",
+          "tag": "#092",
+          "descricao": "MCTC-MCB-C3 CN2/2 → MCTC-KCB-B4A KY1/1 · PT 0.75 mm² · 70 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "CN2/2",
+              "componente": "MCB-C3"
+            },
+            "pontaB": {
+              "borne": "KY1/1",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-093",
+          "tag": "#093",
+          "descricao": "MCTC-MCB-C3 CN2/3 → MCTC-KCB-B4A KY1/4 · PT 0.75 mm² · 70 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "CN2/3",
+              "componente": "MCB-C3"
+            },
+            "pontaB": {
+              "borne": "KY1/4",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-094",
+          "tag": "#094",
+          "descricao": "MCTC-MCB-C3 CN2/5 → MCTC-KCB-B4A KY1/3 · PT 0.75 mm² · 70 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "CN2/5",
+              "componente": "MCB-C3"
+            },
+            "pontaB": {
+              "borne": "KY1/3",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-095",
+          "tag": "#095",
+          "descricao": "MCTC-MCB-C3 CN2/4 → MCTC-KCB-B4A KY1/2 · PT 0.75 mm² · 70 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "CN2/4",
+              "componente": "MCB-C3"
+            },
+            "pontaB": {
+              "borne": "KY1/2",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-096",
+          "tag": "#096",
+          "descricao": "MCTC-PCB-D1 J3/1 → BY 1 · PT 0.75 mm² · 64 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "J3/1",
+              "componente": "PCB-D1"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "BY"
+            }
+          }
+        },
+        {
+          "id": "fio-097",
+          "tag": "#097",
+          "descricao": "MCTC-PCB-D1 J3/2 → SW 54 · PT 0.75 mm² · 98→110 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Saída positiva freio 1 (BK1+) → SW/54; caneta: 'Dup' e 98→110 cm [Comprimento a conferir no papel: a transcrição diz 120 cm]",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "J3/2",
+              "componente": "PCB-D1"
+            },
+            "pontaB": {
+              "borne": "54",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-098",
+          "tag": "#098",
+          "descricao": "MCTC-PCB-D1 J3/3 → SW 74 · PT 0.75 mm² · 98→110 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O SW montado (CWB40 + BFB-22) não tem o borne 74. Saída positiva freio 2 (BK2+) → SW/74; caneta: 'Dup' e 98→110 cm [Comprimento a conferir no papel: a transcrição diz 120 cm]",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "J3/3",
+              "componente": "PCB-D1"
+            },
+            "pontaB": {
+              "borne": "74",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-110",
+          "tag": "#110",
+          "descricao": "SW A1 → MCTC-KCB-B4A KY2/1 · PT 0.75 mm² · 105 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "A1",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "KY2/1",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-120",
+          "tag": "#120",
+          "descricao": "TRF 125V(X2) → QFB1 1 · PT 0.75 mm² · 56 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "125V(X2)",
+              "componente": "TRF"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "QFB1"
+            }
+          }
+        },
+        {
+          "id": "fio-121",
+          "tag": "#121",
+          "descricao": "TRF 0S(X1) → QFB1 N · PT 0.75 mm² · 56 cm",
+          "bloco": "fios-4-110vca-freio",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "0S(X1)",
+              "componente": "TRF"
+            },
+            "pontaB": {
+              "borne": "N",
+              "componente": "QFB1"
+            }
+          }
+        },
+        {
+          "id": "fio-018",
+          "tag": "#018",
+          "descricao": "BC-1 11 → XB 1 · PT 0.75 mm² · 25 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Contato auxiliar BC-1 (11) → Régua XB/1 (novo na rev. 30/10; validar função no esquema)",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "11",
+              "componente": "BC-1"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "XB"
+            }
+          }
+        },
+        {
+          "id": "fio-019",
+          "tag": "#019",
+          "descricao": "BC-1 14 → XB 2 · PT 0.75 mm² · 25 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Contato auxiliar BC-1 (14) → Régua XB/2 (novo na rev. 30/10; validar função no esquema)",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "14",
+              "componente": "BC-1"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "XB"
+            }
+          }
+        },
+        {
+          "id": "fio-025",
+          "tag": "#025",
+          "descricao": "BY 11 → MCTC-KCB-B4A KY2/8 · PT 0.75 mm² · 110 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O BY montado (CWC012.01E) não tem o borne 11.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "11",
+              "componente": "BY"
+            },
+            "pontaB": {
+              "borne": "KY2/8",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-044",
+          "tag": "#044",
+          "descricao": "FX 14 → SW 12 · PT 0.75 mm² · 35 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O SW montado (CWB40 + BFB-22) não tem o borne 12.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "14",
+              "componente": "FX"
+            },
+            "pontaB": {
+              "borne": "12",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-045",
+          "tag": "#045",
+          "descricao": "FX 14 → BY 22 · PT 0.75 mm² · 24 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "Comum 24 VCC FX 14 → BY 22 (bloco WEG CAWB 32 usa 21-22 NF; esquema/17 cita 11-12)",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "14",
+              "componente": "FX"
+            },
+            "pontaB": {
+              "borne": "22",
+              "componente": "BY"
+            }
+          }
+        },
+        {
+          "id": "fio-047",
+          "tag": "#047",
+          "descricao": "FX 13 → MCTC-KCB-B4A KY2/9 · PT 0.75 mm² · 110 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "13",
+              "componente": "FX"
+            },
+            "pontaB": {
+              "borne": "KY2/9",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-063",
+          "tag": "#063",
+          "descricao": "MCTC-KCB-B4A KY3/1 → MCTC-PCB-D1 J4/1 · PT 0.75 mm² · 54 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY3/1",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "J4/1",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-064",
+          "tag": "#064",
+          "descricao": "MCTC-KCB-B4A KY3/2 → MCTC-PCB-D1 J4/4 · PT 0.75 mm² · 54 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY3/2",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "J4/4",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-067",
+          "tag": "#067",
+          "descricao": "MCTC-KCB-B4A KY10/3 → MCTC-ERB-A1 COM · PT 0.75 mm² · 90 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY10/3",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "COM",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-068",
+          "tag": "#068",
+          "descricao": "MCTC-KCB-B4A KY10/6 → MCTC-ERB-A1 MQ- · PT 0.75 mm² · 90 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY10/6",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "MQ-",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-070",
+          "tag": "#070",
+          "descricao": "MCTC-KCB-B4A KY10/8 → MCTC-ERB-A1 MQ+ · PT 0.75 mm² · 90 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY10/8",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "MQ+",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-085",
+          "tag": "#085",
+          "descricao": "MCTC-KCB-B4A KY2/6 → SW 12 · PT 0.75 mm² · 130 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O SW montado (CWB40 + BFB-22) não tem o borne 12.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY2/6",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "12",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-111",
+          "tag": "#111",
+          "descricao": "SW 11 → MCTC-KCB-B4A KY2/7 · PT 0.75 mm² · 105 cm",
+          "bloco": "fios-5-24vcc",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "O SW montado (CWB40 + BFB-22) não tem o borne 11.",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "11",
+              "componente": "SW"
+            },
+            "pontaB": {
+              "borne": "KY2/7",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-026",
+          "tag": "#026",
+          "descricao": "CID E 4 → MCTC-KCB-B4A KY4/2 · PT 0.75 mm² · 100→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "CID E"
+            },
+            "pontaB": {
+              "borne": "KY4/2",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-027",
+          "tag": "#027",
+          "descricao": "CID E 3 → CIU E 3 · PT 0.75 mm² · 7→10 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CID E"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU E"
+            }
+          }
+        },
+        {
+          "id": "fio-028",
+          "tag": "#028",
+          "descricao": "CIS 13 → CID E 14 · PT 0.75 mm² · 7 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "13",
+              "componente": "CIS"
+            },
+            "pontaB": {
+              "borne": "14",
+              "componente": "CID E"
+            }
+          }
+        },
+        {
+          "id": "fio-029",
+          "tag": "#029",
+          "descricao": "CIS 13 → CIU E 14 · PT 0.75 mm² · 7 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "13",
+              "componente": "CIS"
+            },
+            "pontaB": {
+              "borne": "14",
+              "componente": "CIU E"
+            }
+          }
+        },
+        {
+          "id": "fio-030",
+          "tag": "#030",
+          "descricao": "CIS 3 → CIS 1 · PT 0.75 mm² · 7 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "CIS"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "CIS"
+            }
+          }
+        },
+        {
+          "id": "fio-031",
+          "tag": "#031",
+          "descricao": "CIS 4 → CIU E 3 · PT 0.75 mm² · 7→15 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "4",
+              "componente": "CIS"
+            },
+            "pontaB": {
+              "borne": "3",
+              "componente": "CIU E"
+            }
+          }
+        },
+        {
+          "id": "fio-032",
+          "tag": "#032",
+          "descricao": "CIU E 13 → MCTC-KCB-B4A KY4/7 · PT 0.75 mm² · 100→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "13",
+              "componente": "CIU E"
+            },
+            "pontaB": {
+              "borne": "KY4/7",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-033",
+          "tag": "#033",
+          "descricao": "CIU E 13 → CID E 13 · PT 0.75 mm² · 7 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "13",
+              "componente": "CIU E"
+            },
+            "pontaB": {
+              "borne": "13",
+              "componente": "CID E"
+            }
+          }
+        },
+        {
+          "id": "fio-035",
+          "tag": "#035",
+          "descricao": "DQFB1 2 → SZ 1 · PT 0.75 mm² · 70→80 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB1"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "SZ"
+            }
+          }
+        },
+        {
+          "id": "fio-038",
+          "tag": "#038",
+          "descricao": "DQFB2 2 → TIS 13 · PT 0.75 mm² · 73 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "DQFB2"
+            },
+            "pontaB": {
+              "borne": "13",
+              "componente": "TIS"
+            }
+          }
+        },
+        {
+          "id": "fio-055",
+          "tag": "#055",
+          "descricao": "MCTC-KCB-B4A KY4/9 → MES 1 · PT 0.75 mm² · 105→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/9",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "MES"
+            }
+          }
+        },
+        {
+          "id": "fio-056",
+          "tag": "#056",
+          "descricao": "MCTC-KCB-B4A KY4/8 → CIS 14 · PT 0.75 mm² · 105→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/8",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "14",
+              "componente": "CIS"
+            }
+          }
+        },
+        {
+          "id": "fio-057",
+          "tag": "#057",
+          "descricao": "MCTC-KCB-B4A KY4/11 → CIS 11 · PT 0.75 mm² · 105→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/11",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "11",
+              "componente": "CIS"
+            }
+          }
+        },
+        {
+          "id": "fio-062",
+          "tag": "#062",
+          "descricao": "MCTC-KCB-B4A KY4/1 → CIS 1 · PT 0.75 mm² · 105→120 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/1",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "1",
+              "componente": "CIS"
+            }
+          }
+        },
+        {
+          "id": "fio-065",
+          "tag": "#065",
+          "descricao": "MCTC-KCB-B4A KY11/6 → SZ 23 · PT 0.75 mm² · 100→80 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY11/6",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "23",
+              "componente": "SZ"
+            }
+          }
+        },
+        {
+          "id": "fio-066",
+          "tag": "#066",
+          "descricao": "MCTC-KCB-B4A KY11/5 → SZ 13 · PT 0.75 mm² · 100→80 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY11/5",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "13",
+              "componente": "SZ"
+            }
+          }
+        },
+        {
+          "id": "fio-069",
+          "tag": "#069",
+          "descricao": "MCTC-KCB-B4A KY10/9 → SZ 33 · PT 0.75 mm² · 100 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY10/9",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "33",
+              "componente": "SZ"
+            }
+          }
+        },
+        {
+          "id": "fio-071",
+          "tag": "#071",
+          "descricao": "MCTC-KCB-B4A KY4/12 → MES 2 · PT 0.75 mm² · 105→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/12",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "MES"
+            }
+          }
+        },
+        {
+          "id": "fio-072",
+          "tag": "#072",
+          "descricao": "MCTC-KCB-B4A KY4/10 → CIS 12 · PT 0.75 mm² · 105→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/10",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "12",
+              "componente": "CIS"
+            }
+          }
+        },
+        {
+          "id": "fio-083",
+          "tag": "#083",
+          "descricao": "MCTC-KCB-B4A KY4/3 → CIU E 4 · PT 0.75 mm² · 100→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/3",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "4",
+              "componente": "CIU E"
+            }
+          }
+        },
+        {
+          "id": "fio-084",
+          "tag": "#084",
+          "descricao": "MCTC-KCB-B4A KY4/4 → CIS 2 · PT 0.75 mm² · 105→70 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY4/4",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "2",
+              "componente": "CIS"
+            }
+          }
+        },
+        {
+          "id": "fio-108",
+          "tag": "#108",
+          "descricao": "S1 14 → XB 203 · PT 0.75 mm² · 88 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "14",
+              "componente": "S1"
+            },
+            "pontaB": {
+              "borne": "203",
+              "componente": "XB"
+            }
+          }
+        },
+        {
+          "id": "fio-109",
+          "tag": "#109",
+          "descricao": "S1 24 → XB 205 · PT 0.75 mm² · 88 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "24",
+              "componente": "S1"
+            },
+            "pontaB": {
+              "borne": "205",
+              "componente": "XB"
+            }
+          }
+        },
+        {
+          "id": "fio-112",
+          "tag": "#112",
+          "descricao": "SZ 2 → MCTC-KCB-B4A KY5/7 · PT 0.75 mm² · 65→110 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "2",
+              "componente": "SZ"
+            },
+            "pontaB": {
+              "borne": "KY5/7",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-113",
+          "tag": "#113",
+          "descricao": "SZ 34 → MCTC-KCB-B4A KY10/10 · PT 0.75 mm² · 100 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "34",
+              "componente": "SZ"
+            },
+            "pontaB": {
+              "borne": "KY10/10",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-114",
+          "tag": "#114",
+          "descricao": "SZ 3 → SW 53 · PT 0.75 mm² · 65 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "3",
+              "componente": "SZ"
+            },
+            "pontaB": {
+              "borne": "53",
+              "componente": "SW"
+            }
+          }
+        },
+        {
+          "id": "fio-115",
+          "tag": "#115",
+          "descricao": "SZ 14 → MCTC-ERB-A1 MS+ · PT 0.75 mm² · 85 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "14",
+              "componente": "SZ"
+            },
+            "pontaB": {
+              "borne": "MS+",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-116",
+          "tag": "#116",
+          "descricao": "SZ 24 → MCTC-ERB-A1 MS- · PT 0.75 mm² · 85 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "24",
+              "componente": "SZ"
+            },
+            "pontaB": {
+              "borne": "MS-",
+              "componente": "ERB-A1"
+            }
+          }
+        },
+        {
+          "id": "fio-117",
+          "tag": "#117",
+          "descricao": "TIS 14 → S1 13 · PT 0.75 mm² · 7→20 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "14",
+              "componente": "TIS"
+            },
+            "pontaB": {
+              "borne": "13",
+              "componente": "S1"
+            }
+          }
+        },
+        {
+          "id": "fio-118",
+          "tag": "#118",
+          "descricao": "TIS 14 → S1 23 · PT 0.75 mm² · 7→20 cm",
+          "bloco": "fios-6-botoeira",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "14",
+              "componente": "TIS"
+            },
+            "pontaB": {
+              "borne": "23",
+              "componente": "S1"
+            }
+          }
+        },
+        {
+          "id": "fio-074",
+          "tag": "#074",
+          "descricao": "MCTC-KCB-B4A KY12/2 → MCTC-PCB-D1 J4/5 · PT 0.75 mm² · 54 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY12/2",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "J4/5",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-075",
+          "tag": "#075",
+          "descricao": "MCTC-KCB-B4A KY12/1 → MCTC-PCB-D1 J4/2 · PT 0.75 mm² · 54 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "KY12/1",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "J4/2",
+              "componente": "PCB-D1"
+            }
+          }
+        },
+        {
+          "id": "fio-076",
+          "tag": "#076",
+          "descricao": "MCTC-KCB-B4A BA/8 → MCTC-KCB-B4A BA/9 · PT 0.75 mm² · 9 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "BA/8",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "BA/9",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-077",
+          "tag": "#077",
+          "descricao": "MCTC-KCB-B4A BD/3 → MCTC-KCB-B4A BD/1 · PT 0.75 mm² · 9 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "🚨 SOMENTE BANCADA — REMOVER EM CAMPO! Ponteia limite ULS1 (X14) em 301",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "BD/3",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "BD/1",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-078",
+          "tag": "#078",
+          "descricao": "MCTC-KCB-B4A BD/3 → MCTC-KCB-B4A BE/3 · PT 0.75 mm² · 9 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "🚨 SOMENTE BANCADA — REMOVER EM CAMPO! Ponteia ULS1 (X14) com DLS1 (X15)",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "BD/3",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "BE/3",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-079",
+          "tag": "#079",
+          "descricao": "MCTC-KCB-B4A HW/3 → MCTC-KCB-B4A AA/4 · PT 0.75 mm² · 9 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "🚨 PERIGO — SOMENTE BANCADA! Ponteia cadeia de segurança 110→130 (X25). REMOVER!",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "HW/3",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "AA/4",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-080",
+          "tag": "#080",
+          "descricao": "MCTC-KCB-B4A AA/5 → MCTC-KCB-B4A AA/4 · PT 0.75 mm² · 9 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "🚨 PERIGO — SOMENTE BANCADA! Ponteia trinco cabina GS1 (130→131A). REMOVER!",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "AA/5",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "AA/4",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-081",
+          "tag": "#081",
+          "descricao": "MCTC-KCB-B4A AA/5 → MCTC-KCB-B4A AA/6 · PT 0.75 mm² · 9 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "aviso": "🚨 PERIGO — SOMENTE BANCADA! Ponteia trincos pavimento (131A→133). REMOVER!",
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "AA/5",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "AA/6",
+              "componente": "KCB-B4A"
+            }
+          }
+        },
+        {
+          "id": "fio-082",
+          "tag": "#082",
+          "descricao": "MCTC-KCB-B4A AA/14 → MCTC-KCB-B4A AA/6 · PT 0.75 mm² · 9 cm",
+          "bloco": "fios-7-can-jumpers",
+          "local": "Quadro",
+          "codigoPeca": null,
+          "quantidade": 1,
+          "tipo": "fixo",
+          "folhaEsquema": null,
+          "fonte": "conexoes",
+          "conferidoPor": null,
+          "conferidoEm": null,
+          "etiqueta": {
+            "familia": "fio",
+            "pontaA": {
+              "borne": "AA/14",
+              "componente": "KCB-B4A"
+            },
+            "pontaB": {
+              "borne": "AA/6",
+              "componente": "KCB-B4A"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

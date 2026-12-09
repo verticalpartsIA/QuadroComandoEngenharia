@@ -1,8 +1,10 @@
 // Catálogo que vai dentro do site: o catálogo real do quadro 7,5 kW / 220 V (gerado por `npm run catalogo`).
 // Os itens sem código de peça aparecem como PENDENTE e travam a folha final até a Engenharia conferir
 // (site/catalogo/relatorio-pendencias.md). Depois que um pedido nasce, a revisão não muda: mudança nova vira revisão nova.
-import real from '../../catalogo/mrl-220v-7.5kw.r1.json'
+// r1: catálogo de 09/12 (fios e componentes). r2: botoeira de inspeção com 17 blocos WEG, 34 bandeiras de terminal e 34 de destino.
+import r1 from '../../catalogo/mrl-220v-7.5kw.r1.json'
+import r2 from '../../catalogo/mrl-220v-7.5kw.r2.json'
 import { validarCatalogo } from './catalogo.ts'
 import type { Catalogo } from './tipos.ts'
 
-export const catalogoEmbutido: Catalogo = validarCatalogo(real)
+export const catalogoEmbutido: Catalogo = validarCatalogo({ revisoes: [...r1.revisoes, ...r2.revisoes] })
