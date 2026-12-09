@@ -60,33 +60,40 @@ test('caracteres de controle do ZPL não entram no texto', () => {
   assert.ok(fds(zpl).includes('A B C'))
 })
 
-test('componentes saem em 20 mm de altura por 30 de largura, 2 por linha: PW732, LL240 e colunas em 0 e 372', () => {
+test('componentes saem em 30 mm de altura por 50 de largura, 2 por linha: PW1212, LL360 e colunas em 0 e 612', () => {
   const zpl = componentesZpl([comp('a'), comp('b')])
   assert.equal((zpl.match(/\^XA/g) ?? []).length, 1)
-  assert.ok(zpl.startsWith('^XA^MTT^CI28^PW732^LL240^LH0,0'))
-  for (const x of [0, 372]) assert.ok(zpl.includes(`^FO${x},`), `falta coluna x=${x}`)
-  assert.ok(zpl.includes('^FB360,1,0,C,0'), 'largura de 30 mm = 360 pontos')
+  assert.ok(zpl.startsWith('^XA^MTT^CI28^PW1212^LL360^LH0,0'))
+  for (const x of [0, 612]) assert.ok(zpl.includes(`^FO${x},`), `falta coluna x=${x}`)
+  assert.ok(zpl.includes('^FB600,1,0,C,0'), 'largura de 50 mm = 600 pontos')
   assert.equal((componentesZpl([comp('1'), comp('2'), comp('3')]).match(/\^XA/g) ?? []).length, 2)
 })
 
 test('componentes e fios são trabalhos separados (rolos diferentes) e o quadro fica de fora', () => {
   const todas = [comp('1'), comp('2'), fio('f1', 'K:1', 'X'), fio('f2', 'K:2', 'X'), quadro]
-  assert.ok(componentesZpl(todas).includes('^LL240') && !componentesZpl(todas).includes('^LL180'))
-  assert.ok(fiosZpl(todas).includes('^LL180') && !fiosZpl(todas).includes('^LL240'))
+  assert.ok(componentesZpl(todas).includes('^LL360') && !componentesZpl(todas).includes('^LL180'))
+  assert.ok(fiosZpl(todas).includes('^LL180') && !fiosZpl(todas).includes('^LL360'))
   assert.equal((linhasZpl(todas).match(/\^XA/g) ?? []).length, 2)
   assert.equal(fiosZpl([comp('1')]), '')
 })
 
-test('a MCTC-KCB-B4A-OVP cabe em 20 × 30 mm (altura × largura) com a tag quebrada nos hífens', () => {
+test('a MCTC-KCB-B4A-OVP cabe inteira numa linha em 30 × 50 mm (altura × largura)', () => {
   const d = dividirComponente('MCTC-KCB-B4A-OVP', 'Overvoltage Protection Circuit')
   assert.equal(d.excede, false)
-  assert.equal(d.tag.join(''), 'MCTC-KCB-B4A-OVP')
+  assert.deepEqual(d.tag, ['MCTC-KCB-B4A-OVP'])
+  assert.ok(d.alturaTag >= 36, 'letra de pelo menos 3 mm')
+})
+
+test('tag bem longa quebra nos hífens em 30 × 50 mm', () => {
+  const d = dividirComponente('MCTC-KCB-B4A-OVP-EXTRA-GRANDE', 'Overvoltage Protection Circuit')
+  assert.equal(d.excede, false)
+  assert.equal(d.tag.join(''), 'MCTC-KCB-B4A-OVP-EXTRA-GRANDE')
   assert.ok(d.tag.length > 1 && d.tag.length <= 4 && d.tag.slice(0, -1).every(l => l.endsWith('-')))
   assert.ok(d.alturaTag >= 24 && d.alturaDescricao >= 24)
   assert.equal(dividirComponente('X'.repeat(40), '').excede, true)
 })
 
-test('paginasHtml: 5 fios geram 2 páginas de 103 × 15 mm e 5 componentes geram 3 páginas de 61 × 20 mm', () => {
+test('paginasHtml: 5 fios geram 2 páginas de 103 × 15 mm e 5 componentes geram 3 páginas de 101 × 30 mm', () => {
   const fios = ['1', '2', '3', '4', '5'].map(n => fio(n, `K:${n}`, 'X'))
   const html = paginasHtml(fios)
   assert.equal((html.match(/class="pagina"/g) ?? []).length, 2)
@@ -94,7 +101,7 @@ test('paginasHtml: 5 fios geram 2 páginas de 103 × 15 mm e 5 componentes geram
   assert.ok(CSS_ETIQUETAS.includes('@page { size: 103mm 15mm }'))
   const comps = paginasHtml([comp('1'), comp('2'), comp('3'), comp('4'), comp('5')])
   assert.equal((comps.match(/class="pagina comp"/g) ?? []).length, 3)
-  assert.ok(CSS_ETIQUETAS.includes('@page comp { size: 61mm 20mm }') && CSS_ETIQUETAS.includes('.et.c { width: 30mm; height: 20mm;'))
+  assert.ok(CSS_ETIQUETAS.includes('@page comp { size: 101mm 30mm }') && CSS_ETIQUETAS.includes('.et.c { width: 50mm; height: 30mm;'))
 })
 
 test('paginasHtml escapa HTML do texto da etiqueta', () => {
