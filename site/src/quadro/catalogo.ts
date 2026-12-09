@@ -63,7 +63,10 @@ export function acharRevisao(catalogo: Catalogo, variante: Variante, revisao?: n
   const achada = revisao === undefined
     ? candidatas.reduce<Revisao | undefined>((maior, r) => (!maior || r.revisao > maior.revisao ? r : maior), undefined)
     : candidatas.find(r => r.revisao === revisao)
-  if (!achada) throw new Error(SEM_LISTA)
+  if (!achada) {
+    if (revisao !== undefined && candidatas.length > 0) throw new Error(`A revisão ${revisao} desta variante não está mais no catálogo. Peça à Engenharia para restaurá-la.`)
+    throw new Error(SEM_LISTA)
+  }
   return achada
 }
 

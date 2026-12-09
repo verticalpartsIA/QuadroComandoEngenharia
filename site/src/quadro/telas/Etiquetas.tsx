@@ -4,7 +4,7 @@ import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar 
 import { enviarZpl, imprimirPlanoB, listarImpressoras } from '../impressao.ts'
 import type { Impressora } from '../impressao.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
-import { etiquetaQuadroZpl, etiquetaZpl, linhasZpl, paginasHtml } from '../zpl.ts'
+import { MINIMO_QUADRO_MM, etiquetaQuadroZpl, etiquetaZpl, linhasZpl, paginasHtml } from '../zpl.ts'
 
 const TAMANHOS = { '150': { larguraMm: 150, alturaMm: 150 }, '100': { larguraMm: 100, alturaMm: 100 } } as const
 type Tamanho = keyof typeof TAMANHOS | 'outro'
@@ -60,8 +60,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       const lista = await listarImpressoras()
       setImpressoras(lista)
       setImpressora(lista[0]?.uid ?? '')
-      if (!lista.length) setAviso('O Browser Print respondeu, mas não achou nenhuma impressora.')
-      else setAviso(null)
+      if (!lista.length) setErro('O Browser Print respondeu, mas não achou nenhuma impressora. Use o plano B (diálogo do navegador). Sua seleção foi mantida.')
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
   async function imprimir() {
@@ -71,7 +70,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       const lista = alvo ? [alvo] : await listarImpressoras()
       if (!alvo) { setImpressoras(lista); setImpressora(lista[0]?.uid ?? '') }
       const destino = lista[0]
-      if (!destino) { setAviso('Nenhuma impressora encontrada. Use o plano B.'); return }
+      if (!destino) { setErro('Nenhuma impressora encontrada. Use o plano B (diálogo do navegador). Sua seleção foi mantida.'); return }
       await enviarZpl(zplCompleto(), destino)
       setAviso(`Enviado para ${destino.nome}.`)
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) } // a seleção continua marcada
@@ -96,8 +95,8 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
           <option value="100">100 × 100 mm</option><option value="150">150 × 150 mm</option><option value="outro">Personalizado</option>
         </select></label>
       {tamanho === 'outro' && <div className="quadros-assinaturas">
-        <label>Largura (mm)<input type="number" min={20} value={outro.larguraMm} onChange={e => setOutro({ ...outro, larguraMm: Number(e.target.value) || 20 })} /></label>
-        <label>Altura (mm)<input type="number" min={20} value={outro.alturaMm} onChange={e => setOutro({ ...outro, alturaMm: Number(e.target.value) || 20 })} /></label>
+        <label>Largura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.larguraMm} onChange={e => setOutro({ ...outro, larguraMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, larguraMm: Math.max(MINIMO_QUADRO_MM, o.larguraMm) }))} /></label>
+        <label>Altura (mm)<input type="number" min={MINIMO_QUADRO_MM} value={outro.alturaMm} onChange={e => setOutro({ ...outro, alturaMm: Number(e.target.value) || 0 })} onBlur={() => setOutro(o => ({ ...o, alturaMm: Math.max(MINIMO_QUADRO_MM, o.alturaMm) }))} /></label>
       </div>}
     </section>
 

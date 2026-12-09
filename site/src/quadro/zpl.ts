@@ -61,9 +61,15 @@ function componenteGirado(e: Etiqueta, x: number): { zpl: string; excede: boolea
   return { zpl, excede }
 }
 
+/** Borne e componente de uma bandeira; o texto editado (linhas) vale mais que a ponta original. */
+function textosFio(e: Etiqueta): { borne: string; nome: string } {
+  if (e.editada) return { borne: e.linhas[0] ?? '', nome: e.linhas[1] ?? '' }
+  return { borne: e.pontaA?.borne ?? e.linhas[0] ?? '', nome: e.pontaA?.componente ?? e.linhas[1] ?? '' }
+}
+
 function bandeira(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
-  const borne = limpar(e.pontaA?.borne ?? e.linhas[0] ?? '')
-  const nome = limpar(e.pontaA?.componente ?? e.linhas[1] ?? '')
+  const borne = limpar(textosFio(e).borne)
+  const nome = limpar(textosFio(e).nome)
   const util = ALTURA - 2 * MARGEM
   const b = ajustar(borne, 44, util)
   const c = ajustar(nome, 48, LARGURA - 2 * FAIXA_BORNE - 2 * MARGEM)
@@ -103,25 +109,31 @@ export function linhasZpl(todas: Etiqueta[]): string {
   return agrupar(todas).map(grupo => linhaZpl([...grupo, ...Array(COLUNAS - grupo.length).fill(null)])).join('\n')
 }
 
+export const MINIMO_QUADRO_MM = 40
+
 export function etiquetaQuadroZpl(d: { numero: string; destino: string; tensao: number; potenciaKw: number }, tam: { larguraMm: number; alturaMm: number }): string {
-  const w = Math.round(tam.larguraMm * PONTOS_POR_MM)
-  const h = Math.round(tam.alturaMm * PONTOS_POR_MM)
-  const k = tam.larguraMm / 100
-  const margem = Math.round(60 * k)
+  const larguraMm = Math.max(MINIMO_QUADRO_MM, tam.larguraMm)
+  const alturaMm = Math.max(MINIMO_QUADRO_MM, tam.alturaMm)
+  const w = Math.round(larguraMm * PONTOS_POR_MM)
+  const h = Math.round(alturaMm * PONTOS_POR_MM)
+  const ky = alturaMm / 100 // posições verticais acompanham a altura
+  const kf = Math.min(larguraMm, alturaMm) / 100 // fontes acompanham o menor lado
+  const f = (pontos: number) => Math.max(FONTE_MINIMA, Math.round(pontos * kf))
+  const margem = Math.round(60 * (larguraMm / 100))
   const util = w - 2 * margem
   const numero = limpar(d.numero)
   const destino = limpar(d.destino)
   const potencia = String(d.potenciaKw).replace('.', ',')
-  const n = ajustarGrande(numero, Math.round(200 * k), util)
-  const dest = ajustarGrande(destino, Math.round(64 * k), util)
-  const campo = (y: number, altura: number, texto: string) => `^FO${margem},${y}${fonte('N', altura)}^FB${util},1,0,L,0^FD${texto}^FS`
+  const n = ajustarGrande(numero, f(200), util)
+  const dest = ajustarGrande(destino, f(64), util)
+  const campo = (y: number, altura: number, texto: string) => `^FO${margem},${Math.min(y, h - altura)}${fonte('N', altura)}^FB${util},1,0,L,0^FD${texto}^FS`
   return `^XA^MTT^CI28^PW${w}^LL${h}^LH0,0`
-    + campo(margem, Math.round(70 * k), 'VERTICALPARTS')
-    + campo(Math.round(300 * k), Math.round(36 * k), 'PEDIDO')
-    + campo(Math.round(350 * k), n, numero)
-    + campo(Math.round(650 * k), Math.round(36 * k), 'DESTINO')
-    + campo(Math.round(700 * k), dest, destino)
-    + campo(Math.round(950 * k), Math.round(72 * k), `${d.tensao} V · ${potencia} kW`)
+    + campo(Math.round(60 * ky), f(70), 'VERTICALPARTS')
+    + campo(Math.round(300 * ky), f(36), 'PEDIDO')
+    + campo(Math.round(350 * ky), n, numero)
+    + campo(Math.round(650 * ky), f(36), 'DESTINO')
+    + campo(Math.round(700 * ky), dest, destino)
+    + campo(Math.round(950 * ky), f(72), `${d.tensao} V · ${potencia} kW`)
     + '^PQ1,0,1,Y^XZ'
 }
 
@@ -132,30 +144,41 @@ function ajustarGrande(texto: string, maxima: number, disponivel: number): numbe
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+/** Classe de tamanho de fonte (décimos de milímetro, de 2 em 2). O estilo vive num arquivo do próprio site porque o CSP não aceita estilo embutido. */
+const classeFonte = (pontos: number) => `fs${Math.max(20, Math.min(70, Math.floor((pontos / PONTOS_POR_MM) * 10 / 2) * 2))}`
+
 function celula(e: Etiqueta): string {
   if (e.familia === 'fio') {
-    const borne = esc(e.pontaA?.borne ?? e.linhas[0] ?? '')
-    return `<div class="et f"><span class="borne">${borne}</span><span class="meio">${esc(e.pontaA?.componente ?? e.linhas[1] ?? '')}</span><span class="borne d">${borne}</span></div>`
+    const { borne, nome } = textosFio(e)
+    const b = ajustar(limpar(borne), 44, ALTURA - 2 * MARGEM)
+    const c = ajustar(limpar(nome), 48, LARGURA - 2 * FAIXA_BORNE - 2 * MARGEM)
+    return `<div class="et f"><span class="borne ${classeFonte(b.altura)}">${esc(borne)}</span><span class="meio ${classeFonte(c.altura)}">${esc(nome)}</span><span class="borne d ${classeFonte(b.altura)}">${esc(borne)}</span></div>`
   }
   const [tag = '', ...resto] = e.linhas
-  return `<div class="et c"><b>${esc(tag)}</b>${resto.length ? `<small>${esc(resto.join(' '))}</small>` : ''}</div>`
+  const descricao = resto.join(' ')
+  const util = LARGURA - 2 * MARGEM
+  const a = ajustar(limpar(tag), descricao ? 60 : 84, util)
+  const d = ajustar(limpar(descricao), 28, util)
+  return `<div class="et c"><b class="${classeFonte(a.altura)}">${esc(tag)}</b>${descricao ? `<small class="${classeFonte(d.altura)}">${esc(descricao)}</small>` : ''}</div>`
 }
+
+const tamanhosFonte = Array.from({ length: 26 }, (_, i) => 20 + i * 2)
+export const CSS_ETIQUETAS = `@page { size: 103mm 15mm }
+body { margin: 0; font-family: Arial, sans-serif; }
+.pagina { width: 103mm; height: 15mm; display: flex; gap: 1mm; page-break-after: always; overflow: hidden; }
+.et { width: 25mm; height: 15mm; box-sizing: border-box; display: grid; place-items: center; text-align: center; overflow: hidden; font-weight: 700; }
+.c b, .c small { display: block; line-height: 1.05; white-space: nowrap; }
+.f { grid-template-columns: 5mm minmax(0, 1fr) 5mm; }
+.borne { writing-mode: vertical-rl; transform: rotate(180deg); }
+.borne.d { transform: none; }
+.meio { white-space: nowrap; border-left: .2mm solid #000; border-right: .2mm solid #000; padding: 0 .5mm; height: 100%; display: grid; place-items: center; }
+${tamanhosFonte.map(n => `.fs${n} { font-size: ${n / 10}mm; }`).join('\n')}
+`
 
 /** Plano B: página do navegador, uma por linha de 4 etiquetas de 25 × 15 mm (103 mm de largura). */
 export function paginasHtml(todas: Etiqueta[]): string {
   const paginas = agrupar(todas).map(grupo => `<section class="pagina">${grupo.map(celula).join('')}</section>`).join('\n')
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiquetas</title><style>
-@page { size: 103mm 15mm }
-body { margin: 0; font-family: Arial, sans-serif; }
-.pagina { width: 103mm; height: 15mm; display: flex; gap: 1mm; page-break-after: always; overflow: hidden; }
-.et { width: 25mm; height: 15mm; box-sizing: border-box; display: grid; place-items: center; text-align: center; overflow: hidden; font-weight: 700; }
-.c b { display: block; font-size: 5mm; line-height: 1.05; white-space: nowrap; }
-.c small { display: block; font-size: 2.4mm; white-space: nowrap; }
-.f { grid-template-columns: 5mm minmax(0, 1fr) 5mm; }
-.borne { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 3.4mm; }
-.borne.d { transform: none; }
-.meio { font-size: 3.2mm; white-space: nowrap; border-left: .2mm solid #000; border-right: .2mm solid #000; padding: 0 .5mm; height: 100%; display: grid; place-items: center; }
-</style></head><body>
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiquetas</title><link rel="stylesheet" href="/etiquetas-impressao.css"></head><body>
 ${paginas}
 </body></html>`
 }

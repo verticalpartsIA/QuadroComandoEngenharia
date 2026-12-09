@@ -30,12 +30,19 @@ export async function enviarZpl(zpl: string, impressora: Impressora, f: Busca = 
   await chamar('/write', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ device, data: zpl }) }, f)
 }
 
-type JanelaImpressao = Pick<Window, 'focus' | 'print'> & { document: Pick<Document, 'write' | 'close'> }
+type JanelaImpressao = Pick<Window, 'focus' | 'print'> & { document: Pick<Document, 'write' | 'close'> & Partial<Pick<Document, 'querySelector'>> }
 
 export function imprimirPlanoB(html: string, janela: JanelaImpressao | null = window.open('', '_blank')): void {
   if (!janela) throw new Error('O navegador bloqueou a janela de impressão. Libere os pop-ups deste site e tente de novo.')
   janela.document.write(html)
   janela.document.close()
-  janela.focus()
-  janela.print()
+  const imprimir = () => { janela.focus(); janela.print() }
+  // O estilo vem de um arquivo do próprio site: imprime só depois que ele carregar (ou após 1,5 s, para não travar).
+  const estilo = janela.document.querySelector?.('link[rel=stylesheet]') as HTMLLinkElement | null | undefined
+  if (!estilo) { imprimir(); return }
+  let feito = false
+  const uma = () => { if (!feito) { feito = true; imprimir() } }
+  estilo.addEventListener('load', uma)
+  estilo.addEventListener('error', uma)
+  setTimeout(uma, 1500)
 }

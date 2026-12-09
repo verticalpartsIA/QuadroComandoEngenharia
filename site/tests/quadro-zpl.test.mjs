@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { PONTOS_POR_MM, etiquetaQuadroZpl, etiquetaZpl, linhaZpl, linhasZpl, paginasHtml } from '../src/quadro/zpl.ts'
+import { CSS_ETIQUETAS, PONTOS_POR_MM, etiquetaQuadroZpl, etiquetaZpl, linhaZpl, linhasZpl, paginasHtml } from '../src/quadro/zpl.ts'
 
 const comp = (id, linhas = ['QF', 'CHAVE GERAL']) => ({ id, itemId: id, familia: 'componente', bloco: 'quadro', linhas, pendente: false, excede: false, editada: false })
 const fio = (id, borne, componente) => ({
@@ -68,7 +68,8 @@ test('linhasZpl agrupa de 4 em 4 e deixa a etiqueta do quadro de fora', () => {
 test('paginasHtml: 5 etiquetas geram 2 páginas de 103 × 15 mm', () => {
   const html = paginasHtml([comp('1'), comp('2'), comp('3'), comp('4'), comp('5')])
   assert.equal((html.match(/class="pagina"/g) ?? []).length, 2)
-  assert.ok(html.includes('@page { size: 103mm 15mm }'))
+  assert.ok(html.includes('href="/etiquetas-impressao.css"'))
+  assert.ok(CSS_ETIQUETAS.includes('@page { size: 103mm 15mm }'))
 })
 
 test('paginasHtml escapa HTML do texto da etiqueta', () => {
