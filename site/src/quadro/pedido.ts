@@ -58,3 +58,37 @@ export function pendencias(pedido: Pedido, catalogo: Catalogo): string[] {
     .filter(item => item.codigoPeca === null && item.etiqueta.familia === 'componente')
     .map(item => `${item.tag}: código de peça pendente`)
 }
+
+export type ItemQueSai = { tag: string; feito: boolean; editada: boolean; observacao: boolean }
+export type Atualizacao = { pedido: Pedido; entram: number; saem: ItemQueSai[]; mantidos: number }
+
+/** Número da revisão mais nova do catálogo para a variante do pedido, se for maior que a do pedido. */
+export function revisaoMaisNova(pedido: Pedido, catalogo: Catalogo): number | null {
+  const maior = acharRevisao(catalogo, pedido.variante).revisao
+  return maior > pedido.revisao ? maior : null
+}
+
+/**
+ * Leva o pedido para a revisão mais nova. Itens com o mesmo id mantêm o que já foi feito
+ * (marcação, observação, texto editado); itens novos entram em branco; itens que a nova
+ * revisão não tem mais saem, e voltam em `saem` para a tela avisar o que se perde.
+ */
+export function atualizarRevisao(pedido: Pedido, catalogo: Catalogo): Atualizacao {
+  const nova = acharRevisao(catalogo, pedido.variante)
+  if (nova.revisao <= pedido.revisao) throw new Error('Este pedido já está na revisão mais nova do catálogo.')
+  const antigos = new Map(pedido.itens.map(i => [i.itemId, i]))
+  const idsNovos = new Set(nova.itens.map(i => i.id))
+  const antiga = acharRevisao(catalogo, pedido.variante, pedido.revisao)
+  const tagDe = new Map(antiga.itens.map(i => [i.id, i.tag]))
+  const itens = nova.itens.map(item => antigos.get(item.id) ?? {
+    itemId: item.id, feito: false, feitoEm: null, observacao: '', etiquetaEditada: { linhas: null, removida: false }
+  })
+  const saem = pedido.itens.filter(i => !idsNovos.has(i.itemId)).map(i => ({
+    tag: tagDe.get(i.itemId) ?? i.itemId,
+    feito: i.feito,
+    editada: i.etiquetaEditada.linhas !== null || i.etiquetaEditada.removida,
+    observacao: i.observacao !== ''
+  }))
+  const mantidos = itens.filter(i => antigos.has(i.itemId)).length
+  return { pedido: { ...pedido, revisao: nova.revisao, itens }, entram: itens.length - mantidos, saem, mantidos }
+}

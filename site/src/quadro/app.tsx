@@ -9,6 +9,7 @@ import { Checklist } from './telas/Checklist.tsx'
 import { Folha } from './telas/Folha.tsx'
 import { Etiquetas } from './telas/Etiquetas.tsx'
 import { Calculadora } from './telas/Calculadora.tsx'
+import { AtualizarCatalogo } from './telas/AtualizarCatalogo.tsx'
 import './tema.css'
 
 type Contexto = { catalogo: Catalogo; store: QuadroStore }
@@ -74,7 +75,8 @@ export function QuadrosApp({ onVoltar }: { onVoltar?: () => void } = {}) {
                 <button aria-current={vista === 'etiquetas' ? 'page' : undefined} onClick={() => setVista('etiquetas')}>Etiquetas</button>
                 <button aria-current={vista === 'folha' ? 'page' : undefined} onClick={() => setVista('folha')}>Folha final</button>
               </div>
-              {vista === 'checklist' ? <Checklist key={aberto.id} pedido={aberto} /> : vista === 'etiquetas' ? <Etiquetas key={aberto.id} pedido={aberto} /> : <Folha pedido={aberto} />}
+              <AtualizarCatalogo pedido={aberto} onAtualizado={setAberto} />
+              {vista === 'checklist' ? <Checklist key={`${aberto.id}-${aberto.revisao}`} pedido={aberto} /> : vista === 'etiquetas' ? <Etiquetas key={`${aberto.id}-${aberto.revisao}`} pedido={aberto} /> : <Folha pedido={aberto} />}
             </>}
           </section>}
           {aba === 'cabos' && <Calculadora />}
