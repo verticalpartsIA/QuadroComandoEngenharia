@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { CSS_ETIQUETAS, PONTOS_POR_MM, etiquetaQuadroZpl, etiquetaZpl, linhaZpl, linhasZpl, paginasHtml } from '../src/quadro/zpl.ts'
+import { CSS_ETIQUETAS, PONTOS_POR_MM, componentesZpl, dividirComponente, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, linhaZpl, linhasZpl, paginasHtml } from '../src/quadro/zpl.ts'
 
 const comp = (id, linhas = ['QF', 'CHAVE GERAL']) => ({ id, itemId: id, familia: 'componente', bloco: 'quadro', linhas, pendente: false, excede: false, editada: false })
 const fio = (id, borne, componente) => ({
@@ -12,17 +12,17 @@ const fds = zpl => [...zpl.matchAll(/\^FD([^^]*)\^FS/g)].map(m => m[1])
 
 test('12 pontos por milímetro (300 dpi)', () => assert.equal(PONTOS_POR_MM, 12))
 
-test('linhaZpl com 4 etiquetas: cabeçalho, rodapé e colunas em 0, 312, 624 e 936', () => {
-  const zpl = linhaZpl([comp('a'), comp('b'), comp('c'), comp('d')])
+test('linhaZpl com 4 fios (25 × 15 mm): cabeçalho, rodapé e colunas em 0, 312, 624 e 936', () => {
+  const zpl = linhaZpl([fio('a', 'K:1', 'X'), fio('b', 'K:2', 'X'), fio('c', 'K:3', 'X'), fio('d', 'K:4', 'X')])
   assert.ok(zpl.startsWith('^XA^MTT^CI28^PW1236^LL180^LH0,0'))
   assert.ok(zpl.endsWith('^PQ1,0,1,Y^XZ'))
-  for (const x of [0, 312, 624, 936]) assert.ok(zpl.includes(`^FO${x},`), `falta coluna x=${x}`)
+  for (const x of [0, 312, 624, 936]) assert.ok(zpl.includes(`^FO${x + 60},0^GB`), `falta coluna x=${x}`)
 })
 
 test('null deixa o vão vazio', () => {
-  const zpl = linhaZpl([comp('a'), null, comp('c'), null])
-  assert.ok(zpl.includes('^FO0,') && zpl.includes('^FO624,'))
-  assert.ok(!zpl.includes('^FO312,') && !zpl.includes('^FO936,'))
+  const zpl = linhaZpl([fio('a', 'K:1', 'X'), null, fio('c', 'K:3', 'X'), null])
+  assert.ok(zpl.includes('^FO60,0^GB') && zpl.includes('^FO684,0^GB'))
+  assert.ok(!zpl.includes('^FO372,0^GB') && !zpl.includes('^FO996,0^GB'))
 })
 
 test('a bandeira repete o borne KY4:12 nas duas extremidades e põe o componente no meio', () => {
@@ -40,10 +40,10 @@ test('texto curto cabe; texto de 60 caracteres excede', () => {
 })
 
 test('tag longa encolhe a fonte em vez de excedir', () => {
-  const longa = etiquetaZpl(comp('a', ['KCB-B4A', 'PLACA INTERFACE']), 0)
+  const longa = etiquetaZpl(comp('a', ['MCTC-KCB-B4A-OVP', 'Overvoltage Protection Circuit']), 0)
   assert.equal(longa.excede, false)
   const alturas = [...longa.zpl.matchAll(/\^A0N,(\d+),/g)].map(m => Number(m[1]))
-  assert.ok(alturas[0] < 60 && alturas[0] >= 24)
+  assert.ok(alturas.length >= 2 && alturas.every(a => a >= 24 && a < 84))
 })
 
 test('etiquetaQuadroZpl calcula largura e altura por tamanho × 12', () => {
@@ -60,16 +60,41 @@ test('caracteres de controle do ZPL não entram no texto', () => {
   assert.ok(fds(zpl).includes('A B C'))
 })
 
-test('linhasZpl agrupa de 4 em 4 e deixa a etiqueta do quadro de fora', () => {
-  const cinco = [comp('1'), comp('2'), comp('3'), comp('4'), comp('5'), quadro]
-  assert.equal((linhasZpl(cinco).match(/\^XA/g) ?? []).length, 2)
+test('componentes saem em 20 × 30 mm, 5 por linha: PW1236, LL360 e colunas em 0, 249, 498, 747 e 996', () => {
+  const zpl = componentesZpl([comp('a'), comp('b'), comp('c'), comp('d'), comp('e')])
+  assert.equal((zpl.match(/\^XA/g) ?? []).length, 1)
+  assert.ok(zpl.startsWith('^XA^MTT^CI28^PW1236^LL360^LH0,0'))
+  for (const x of [0, 249, 498, 747, 996]) assert.ok(zpl.includes(`^FO${x},`), `falta coluna x=${x}`)
+  assert.ok(zpl.includes('^FB240,1,0,C,0'), 'largura de 20 mm = 240 pontos')
+  assert.equal((componentesZpl([comp('1'), comp('2'), comp('3'), comp('4'), comp('5'), comp('6')]).match(/\^XA/g) ?? []).length, 2)
 })
 
-test('paginasHtml: 5 etiquetas geram 2 páginas de 103 × 15 mm', () => {
-  const html = paginasHtml([comp('1'), comp('2'), comp('3'), comp('4'), comp('5')])
+test('componentes e fios são trabalhos separados (rolos diferentes) e o quadro fica de fora', () => {
+  const todas = [comp('1'), comp('2'), fio('f1', 'K:1', 'X'), fio('f2', 'K:2', 'X'), quadro]
+  assert.ok(componentesZpl(todas).includes('^LL360') && !componentesZpl(todas).includes('^LL180'))
+  assert.ok(fiosZpl(todas).includes('^LL180') && !fiosZpl(todas).includes('^LL360'))
+  assert.equal((linhasZpl(todas).match(/\^XA/g) ?? []).length, 2)
+  assert.equal(fiosZpl([comp('1')]), '')
+})
+
+test('a MCTC-KCB-B4A-OVP cabe em 20 × 30 mm com a tag quebrada nos hífens', () => {
+  const d = dividirComponente('MCTC-KCB-B4A-OVP', 'Overvoltage Protection Circuit')
+  assert.equal(d.excede, false)
+  assert.equal(d.tag.join(''), 'MCTC-KCB-B4A-OVP')
+  assert.ok(d.tag.length > 1 && d.tag.length <= 4 && d.tag.slice(0, -1).every(l => l.endsWith('-')))
+  assert.ok(d.alturaTag >= 24 && d.alturaDescricao >= 24)
+  assert.equal(dividirComponente('X'.repeat(40), '').excede, true)
+})
+
+test('paginasHtml: 5 fios geram 2 páginas de 103 × 15 mm e 5 componentes geram 1 página de 103 × 30 mm', () => {
+  const fios = ['1', '2', '3', '4', '5'].map(n => fio(n, `K:${n}`, 'X'))
+  const html = paginasHtml(fios)
   assert.equal((html.match(/class="pagina"/g) ?? []).length, 2)
   assert.ok(html.includes('href="/etiquetas-impressao.css"'))
   assert.ok(CSS_ETIQUETAS.includes('@page { size: 103mm 15mm }'))
+  const comps = paginasHtml([comp('1'), comp('2'), comp('3'), comp('4'), comp('5')])
+  assert.equal((comps.match(/class="pagina comp"/g) ?? []).length, 1)
+  assert.ok(CSS_ETIQUETAS.includes('@page comp { size: 103mm 30mm }') && CSS_ETIQUETAS.includes('.et.c { width: 20mm; height: 30mm;'))
 })
 
 test('paginasHtml escapa HTML do texto da etiqueta', () => {

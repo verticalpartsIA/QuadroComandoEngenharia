@@ -4,10 +4,13 @@ import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar 
 import { enviarZpl, imprimirPlanoB, listarImpressoras } from '../impressao.ts'
 import type { Impressora } from '../impressao.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
-import { MINIMO_QUADRO_MM, etiquetaQuadroZpl, etiquetaZpl, linhasZpl, paginasHtml } from '../zpl.ts'
+import { MINIMO_QUADRO_MM, componentesZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, paginasHtml } from '../zpl.ts'
 
 const TAMANHOS = { '150': { larguraMm: 150, alturaMm: 150 }, '100': { larguraMm: 100, alturaMm: 100 } } as const
 type Tamanho = keyof typeof TAMANHOS | 'outro'
+type Alvo = 'componentes' | 'fios' | 'quadro'
+
+const NOME_ALVO: Record<Alvo, string> = { componentes: 'componentes (rolo 20 × 30 mm)', fios: 'fios (rolo 25 × 15 mm)', quadro: 'etiqueta do quadro' }
 
 const TITULO_BLOCO: Record<string, string> = {
   quadro: 'Etiqueta do quadro',
@@ -55,6 +58,8 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [editando, setEditando] = useState<{ itemId: string; texto: string; nota: string } | null>(null)
 
   const marcadas = daLinha.filter(e => !desmarcadas.has(e.id))
+  const marcadasComp = marcadas.filter(e => e.familia === 'componente')
+  const marcadasFios = marcadas.filter(e => e.familia !== 'componente')
   const medida = tamanho === 'outro' ? outro : TAMANHOS[tamanho]
   const excedem = marcadas.filter(e => etiquetaZpl(e, 0).excede)
   const pendentes = marcadas.filter(e => e.pendente)
@@ -82,7 +87,8 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
 
   const quadro = todas.find(e => e.familia === 'quadro')
   const zplQuadro = () => etiquetaQuadroZpl({ numero: pedido.numero, destino: pedido.destino, tensao: pedido.variante.tensao, potenciaKw: pedido.variante.potenciaKw }, medida)
-  const zplCompleto = () => [marcadas.length ? linhasZpl(marcadas) : '', comQuadro && quadro ? zplQuadro() : ''].filter(Boolean).join('\n')
+  // Componentes (20 × 30 mm), fios (25 × 15 mm) e quadro usam rolos diferentes: cada um é um trabalho de impressão.
+  const zplDe = (alvo: Alvo) => alvo === 'componentes' ? componentesZpl(marcadasComp) : alvo === 'fios' ? fiosZpl(marcadasFios) : zplQuadro()
 
   async function detectar() {
     setErro(null)
@@ -93,7 +99,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       if (!lista.length) setErro('O Browser Print respondeu, mas não achou nenhuma impressora. Use o plano B (diálogo do navegador). Sua seleção foi mantida.')
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
-  async function imprimir() {
+  async function imprimir(grupo: Alvo) {
     setErro(null); setAviso(null)
     const alvo = impressoras.find(i => i.uid === impressora)
     try {
@@ -101,15 +107,14 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       if (!alvo) { setImpressoras(lista); setImpressora(lista[0]?.uid ?? '') }
       const destino = lista[0]
       if (!destino) { setErro('Nenhuma impressora encontrada. Use o plano B (diálogo do navegador). Sua seleção foi mantida.'); return }
-      await enviarZpl(zplCompleto(), destino)
-      setAviso(`Enviado para ${destino.nome}.`)
+      await enviarZpl(zplDe(grupo), destino)
+      setAviso(`Enviado para ${destino.nome}: ${NOME_ALVO[grupo]}. Antes do próximo trabalho, troque o rolo da Zebra.`)
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) } // a seleção continua marcada
   }
   const planoB = () => {
     try { imprimirPlanoB(paginasHtml(marcadas)); setErro(null) } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
 
-  const nada = !marcadas.length && !(comQuadro && quadro)
   return <div className="quadros-etiquetas">
     <section className="quadros-cartao quadros-selecao-fixa">
       <span className="quadros-eyebrow">Seleção</span><h2>O que imprimir</h2>
@@ -157,14 +162,14 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
     </section>
 
     <section className="quadros-cartao">
-      <span className="quadros-eyebrow">Pré-visualização</span><h2>Como sai no rolo (25 × 15 mm, 4 por linha)</h2>
+      <span className="quadros-eyebrow">Pré-visualização</span><h2>Como sai no rolo (componentes 20 × 30 mm, 5 por linha · fios 25 × 15 mm, 4 por linha)</h2>
       <iframe title="Pré-visualização das etiquetas" className="quadros-previa" srcDoc={paginasHtml(marcadas)} />
     </section>
 
     <section className="quadros-cartao quadros-nao-imprimir">
       <span className="quadros-eyebrow">Impressão</span><h2>Zebra</h2>
       {pendentes.length > 0 && <p className="quadros-aviso" role="alert">{pendentes.length} etiqueta(s) PENDENTE(S): falta o código da peça. Confira com a Engenharia antes de colar.</p>}
-      {excedem.length > 0 && <p className="quadros-aviso" role="alert">{excedem.length} etiqueta(s) com texto grande demais: mesmo na fonte mínima de 2 mm não cabe em 25 × 15 mm. Edite o texto antes de imprimir.</p>}
+      {excedem.length > 0 && <p className="quadros-aviso" role="alert">{excedem.length} etiqueta(s) com texto grande demais: mesmo na fonte mínima de 2 mm não cabe na etiqueta (20 × 30 mm para componentes, 25 × 15 mm para fios). Edite o texto antes de imprimir.</p>}
       <label>Tamanho da etiqueta do quadro
         <select value={tamanho} onChange={e => setTamanho(e.target.value as Tamanho)}>
           <option value="100">100 × 100 mm</option><option value="150">150 × 150 mm</option><option value="outro">Personalizado</option>
@@ -179,7 +184,12 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
           {impressoras.length === 0 && <option value="">(nenhuma detectada)</option>}
           {impressoras.map(i => <option key={i.uid} value={i.uid}>{i.nome}</option>)}
         </select></label>
-        <button className="quadros-primario" disabled={nada} onClick={imprimir}>Imprimir na Zebra ({marcadas.length + (comQuadro && quadro ? 1 : 0)})</button>
+      </div>
+      <p className="muted">Componentes, fios e etiqueta do quadro usam rolos diferentes: imprima um grupo, troque o rolo e imprima o próximo.</p>
+      <div className="quadros-assinaturas">
+        <button className="quadros-primario" disabled={!marcadasComp.length} onClick={() => imprimir('componentes')}>Imprimir componentes · rolo 20 × 30 ({marcadasComp.length})</button>
+        <button className="quadros-primario" disabled={!marcadasFios.length} onClick={() => imprimir('fios')}>Imprimir fios · rolo 25 × 15 ({marcadasFios.length})</button>
+        {quadro && comQuadro && <button className="quadros-primario" onClick={() => imprimir('quadro')}>Imprimir etiqueta do quadro (1)</button>}
       </div>
       {erro && <div className="quadros-aviso" role="alert"><p>{erro}</p><button className="quadros-secundario" onClick={planoB} disabled={!marcadas.length}>Plano B: imprimir pelo navegador</button></div>}
       {aviso && <p role="status">{aviso}</p>}
