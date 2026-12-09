@@ -56,7 +56,7 @@ export function QuadrosApp({ onVoltar }: { onVoltar?: () => void } = {}) {
       <div className="quadros-coluna">
         <header className="quadros-topbar"><h1>{titulo}</h1><span className="quadros-selo">Quadros de comando</span></header>
         <main className="quadros-principal">
-          <p className="quadros-aviso" role="note">Dados de demonstração: o catálogo real entra depois da conferência da Engenharia.</p>
+          <p className="quadros-aviso" role="note">Catálogo real do quadro, em conferência da Engenharia: itens sem código de peça aparecem como PENDENTE e travam a folha final.</p>
           {aba === 'pedidos' && <section>
             {modo === 'lista' && <>
               <div className="quadros-topo"><div><span className="quadros-eyebrow">Fabricação</span><h2>Pedidos de quadro</h2></div>

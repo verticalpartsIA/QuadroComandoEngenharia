@@ -11,7 +11,7 @@ export function dadosFolha(pedido: Pedido, catalogo: Catalogo): DadosFolha {
   const motivos = pendencias(pedido, catalogo)
   const linhas = revisao.itens.map(item => {
     const doPedido = pedido.itens.find(i => i.itemId === item.id)
-    const codigo = item.codigoPeca ?? (item.etiqueta.familia === 'quadro' ? '—' : 'PENDENTE')
+    const codigo = item.codigoPeca ?? (item.etiqueta.familia === 'componente' ? 'PENDENTE' : '—')
     return { feito: doPedido?.feito ?? false, tag: item.tag, descricao: item.descricao, endereco: item.endereco ?? '—', codigoPeca: codigo, observacao: doPedido?.observacao ?? '' }
   })
   const texto = TEXTO_AUTOTUNING ?? 'PENDENTE'

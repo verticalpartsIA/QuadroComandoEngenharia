@@ -1,0 +1,126 @@
+1|1|#013|PE|XPE|PE|Tubular|NICE3000|PE|Forquilha|VD+AM|6|160|Aterramento principal do inversor (resistência < 10 Ω; 6 mm²)||
+1|2|#034|PE|CZ|PE|Tubular|XPE|PE|Tubular duplo|VD+AM|0.75|110|Aterramento tomada de serviço CZ → Barramento XPE||
+1|3|#050|PE|MCTC-ERB-A1|PE|Forquilha duplo|TRF|PE|Forquilha duplo|VD+AM|0.75|50|Aterramento interligado ERB-A1 PE ↔ TRF PE||
+1|4|#051|PE|MCTC-ERB-A1|PE|Forquilha duplo|CHAPA BOTOEIRA|PE|Forquilha|VD+AM|0.75|20|Aterramento ERB-A1 PE → Chapa metálica da botoeira||
+1|5|#052|PE|MCTC-KCB-B4A|PE-M7|Forquilha duplo|MCTC-PCB-D1|PE|Forquilha duplo|VD+AM|0.75|30|Aterramento placa interface KCB-B4A ↔ placa fonte do freio PCB-D1||
+1|6|#053|PE|MCTC-KCB-B4A|PE-M7|Forquilha duplo|MCTC-MCB-C3|PE|Forquilha|VD+AM|0.75|155|Aterramento placa interface KCB-B4A ↔ placa principal MCB-C3||
+1|7|#119|PE|TRF|0S(X1)|Tubular|XPE|PE|Tubular duplo|VD+AM|0.75|40|Aterramento secundário 0S (borne físico X1 do TRF) → XPE||
+1|8|#125|PE|XPE|PE|Tubular|MCTC-PCB-D1|PE|Forquilha duplo|VD+AM|0.75|90|Aterramento barramento XPE → Placa fonte do freio PCB-D1||
+1|9|#126|PE|XPE|PE|Tubular|TRF|PE|Forquilha duplo|VD+AM|0.75|45|Aterramento barramento XPE → Carcaça/núcleo do transformador TRF||
+2|1|#001|—|NICE3000|U|Forquilha|SW|1|Tubular|PT|6|88|Saída inversor → Contator principal SW (fase U)||
+2|2|#002|—|NICE3000|V|Forquilha|SW|3|Tubular|PT|6|88|Saída inversor → Contator principal SW (fase V)||
+2|3|#003|—|NICE3000|W|Forquilha|SW|5|Tubular|PT|6|88|Saída inversor → Contator principal SW (fase W)||
+2|4|#004|A|QF|4|Tubular|NICE3000|S|Forquilha|PT|6|125|Entrada inversor fase S (pós-QF; grupo A com QFB2/1)||
+2|5|#005|—|QF|2|Tubular|NICE3000|R|Forquilha|PT|6|125|Entrada inversor fase R (pós-QF)||
+2|6|#006|—|QF|6|Tubular|NICE3000|T|Forquilha|PT|6|125|Entrada inversor fase T (pós-QF)||
+2|7|#007|C|SW|2|Tubular|TA|U|Tubular|PT|6|50|Saída contator SW → Régua motor TA fase U||
+2|8|#008|D|SW|4|Tubular|TA|V|Tubular|PT|6|50|Saída contator SW → Régua motor TA fase V||
+2|9|#009|E|SW|6|Tubular|TA|W|Tubular|PT|6|50|Saída contator SW → Régua motor TA fase W||
+2|10|#010|B|XA|R|Tubular|QF|1|Tubular|PT|6|55|Chegada rede trifásica R → Disjuntor geral QF (grupo B com QFB3/1)||
+2|11|#011|—|XA|S|Tubular|QF|3|Tubular|PT|6|55|Chegada rede trifásica S → Disjuntor geral QF||
+2|12|#012|—|XA|T|Tubular|QF|5|Tubular|PT|6|50|Chegada rede trifásica T → Disjuntor geral QF||
+2|13|#014|—|FX|31|Tubular|FX|21|Tubular|PT|2.5|20|Jumper estrela do contator de curto do estator FX (motor síncrono)||
+2|14|#015|C|SW|2|Tubular|FX|22|Tubular|PT|2.5|20|Derivação fase U do motor para curto do estator FX||
+2|15|#016|D|SW|4|Tubular|FX|32|Tubular|PT|2.5|20|Derivação fase V do motor para curto do estator FX||
+2|16|#017|E|SW|6|Tubular|FX|21|Tubular|PT|2.5|47|Derivação fase W do motor para curto do estator FX||
+3|1|#037|201|DQFB2|2|Tubular|MCTC-KCB-B4A|KY5/1|Mini fit|PT|0.75|84→95|Alimentação 220 VCA entrada OVP KCB-B4A; caneta: 84→95 cm||
+3|2|#039|501|DQFB3|2|Tubular duplo|MCTC-KCB-B4A|POW1/1|Mini fit|PT|0.75|125|Corrigido (caneta roxa): POW1/1 usa Mini fit (não Tubular); 220 VCA teto||
+3|3|#040|501|DQFB3|2|Tubular duplo|MCTC-ERB-A1|L|Tubular|PT|0.75|100|Fase 220 VCA (501) → Borne L do ERB-A1||
+3|4|#041|501|DQFB3|2|Tubular duplo|CZ|2|Tubular|PT|0.75|30|Fase 220 VCA → Tomada CZ (Nota: esquema/8 prevê CZ no QFB4; validar rev. quadro)||A
+3|5|#058|207|MCTC-KCB-B4A|KY6/1|Mini fit|MCTC-PCB-D1|J2/1|Mini fit|PT|0.75|67→130|Alimentação 220 VCA pós-OVP (L) → PCB-D1; caneta azul: 67→130 cm||
+3|6|#059|207|MCTC-KCB-B4A|KY8/1|Mini fit|TRF|220V(H2)|Tubular|PT|0.75|140→150|Primário trafo TRF borne físico H2 (220V); caneta azul: 140→150 cm||
+3|7|#060|208|MCTC-KCB-B4A|KY6/2|Mini fit|MCTC-PCB-D1|J2/2|Mini fit|PT|0.75|67→130|Alimentação 220 VCA pós-OVP (N) → PCB-D1; caneta azul: 67→130 cm||
+3|8|#061|208|MCTC-KCB-B4A|KY8/2|Mini fit|TRF|0P(H1)|Tubular|PT|0.75|140→150|Primário trafo TRF borne físico H1 (0P, corr. de 'OP'); caneta: 140→150 cm||
+3|9|#099|S|QF|4|Tubular|QFB2|1|Tubular|PT|0.75|100|Alimentação fase S pós-QF → Entrada disjuntor de comando QFB2/1||
+3|10|#100|201|QFB2|2|Tubular|DQFB2|1|Tubular|PT|0.75|60|Interligação QFB2 → DR DQFB2 (adaptação VP Brasil)||
+3|11|#101|202|QFB2|4|Tubular|XB|202|Tubular duplo|PT|0.75|66|Retorno 220 VCA (202) do circuito do limitador → Régua XB/202||
+3|12|#102|202|QFB2|4|Tubular|MCTC-KCB-B4A|KY5/5|Mini fit|PT|0.75|84→95|Neutro 220 VCA (202) → Entrada OVP KCB-B4A; caneta: 84→95 cm||
+3|13|#103|502|QFB3|4|Tubular duplo|MCTC-KCB-B4A|POW1/2|Mini fit|PT|0.75|125|Corrigido (caneta roxa): POW1/2 usa Mini fit (não Tubular); 220 VCA teto||
+3|14|#104|502|QFB3|4|Tubular duplo|MCTC-ERB-A1|N|Tubular|PT|0.75|100|Neutro 220 VCA (502) → Borne N do ERB-A1||
+3|15|#105|502|QFB3|4|Tubular duplo|CZ|1|Tubular|PT|0.75|30|Neutro 220 VCA → Tomada CZ (Nota: esquema/8 prevê CZ no QFB4; validar rev. quadro)||A
+3|16|#106|501|QFB3|2|Tubular|DQFB3|1|Tubular|PT|0.75|50|Interligação QFB3 → DR DQFB3 (linha na borda inferior da Foto 4; fecha exatos 8.680 cm!)||
+3|17|#107|—|QFB3|1|Tubular|QF|1|Tubular|PT|0.75|18|⚠ Alimentação a MONTANTE do QF! Permanece energizado com QF desligado|P|
+3|18|#122|N|XA|N|Tubular duplo|QFB2|3|Tubular|AZ|0.75|100|Neutro rede → Entrada QFB2/3 (conferir numeração 2P física do disjuntor)||
+3|19|#123|N|XA|N|Tubular duplo|QFB3|3|Tubular|AZ|0.75|60|Neutro rede (a montante QF) → Entrada QFB3/3||
+3|20|#124|202|XB|202|Tubular|XB|202|Tubular duplo|PT|0.75|20|Jumper entre os dois bornes 202 da régua XB (bobinas RTD/RRD, folha/22)||
+4|1|#020|—|BY|6|Tubular duplo|MCTC-KCB-B4A|KY9/4|Mini fit (Dup)|PT|0.75|112|Retorno negativo freio ZQ2- (caneta: 'Dup' em KY9/4 junto com fio #86 KY6/4)||
+4|2|#021|—|BY|6|Tubular duplo|MCTC-ERB-A1|ZQ-|Tubular|PT|0.75|88|Negativo liberação freio ERB-A1 (ZQ2-) em comum com BY/6||
+4|3|#022|—|BY|2|Tubular|BY|4|Tubular|PT|0.75|25|Série dos 3 contatos do contator de freio BY (1-2 → 4-3 → 5-6)||
+4|4|#023|—|BY|3|Tubular|BY|5|Tubular|PT|0.75|25|Série dos 3 contatos do contator de freio BY (1-2 → 4-3 → 5-6)||
+4|5|#024|—|BY|A1|Tubular|MCTC-KCB-B4A|KY2/2|Mini fit|PT|0.75|110|Comando bobina contator de freio BY (saída relé Y2)||
+4|6|#036|—|DQFB1|1|Tubular|QFB1|2|Tubular|PT|0.75|45|Interligação DR DQFB1 ↔ Disjuntor QFB1 (adaptação VP Brasil)||
+4|7|#042|102|FX|A2|Tubular duplo|SW|A2|Tubular duplo|PT|0.75|30|Comum 102 (0S) entre bobinas FX A2 e SW A2||
+4|8|#043|—|FX|A2|Tubular duplo|BY|A2|Tubular|PT|0.75|25|Comum 102 (0S) entre bobinas FX A2 e BY A2||
+4|9|#046|—|FX|A1|Tubular|MCTC-KCB-B4A|KY2/3|Mini fit|PT|0.75|105|Comando bobina contator curto do estator FX (saída relé Y3)||
+4|10|#048|P|MCTC-ERB-A1|ZQ+|Tubular duplo|SZ|4|Tubular|PT|0.75|85|Positivo freio ERB-A1 (ZQ1+) → Chave resgate SZ/4 (W22 · SZS2:4) — ⚠ atenção: no chicote WEG W22 está rotulado 'ZQ2-' — conferir polaridade!||A
+4|11|#049|P|MCTC-ERB-A1|ZQ+|Tubular duplo|SW|73|Tubular|PT|0.75|65|Positivo freio ERB-A1 (ZQ1+) → Contato SW/73 (bobina freio BK2+)||
+4|12|#054|102|MCTC-KCB-B4A|KY5/8|Mini fit|QFB1|N|Tubular|PT|0.75|80|Retorno comum 102 (0S) da cadeia 110 VCA → QFB1 polo N||
+4|13|#073|BK1+|MCTC-KCB-B4A|KY8/4|Mini fit|SW|54|Tubular duplo|PT|0.75|105→115|Retorno descarga freio 1 ZQA1; caneta: 'Dup' em SW/54 e 105→115 cm||
+4|14|#086|—|MCTC-KCB-B4A|KY6/4|Mini fit|MCTC-KCB-B4A|KY9/4|Mini fit (Dup)|PT|0.75|20→45|Ponte negativa freio ZQ1- ↔ ZQ2-; caneta: 'Dup' em KY9/4 e 20→45 cm||
+4|15|#087|—|MCTC-KCB-B4A|KY8/3|Mini fit|SW|53|Tubular|PT|0.75|85→100|Saída positiva freio 1 (ZQ1+) via SW 53-54; caneta: 85→100 cm||
+4|16|#088|—|MCTC-KCB-B4A|KY9/2|Mini fit|SW|73|Tubular|PT|0.75|85→100|Saída positiva freio 2 (ZQ2+) via SW 73-74; caneta: 85→100 cm||
+4|17|#089|—|MCTC-KCB-B4A|KY9/3|Mini fit|SW|74|Tubular duplo|PT|0.75|88→110|Retorno descarga freio 2 ZQA2; caneta: 'Dup' em SW/74 e 88→110 cm||
+4|18|#090|102|MCTC-MCB-C3|CN2/6|Tubular|SW|A2|Tubular duplo|PT|0.75|130|Comum 102 (XCM2 da MCB-C3) → Bobina SW A2 (descasque 6 mm, 0,565 N·m)||
+4|19|#091|—|MCTC-MCB-C3|CN2/1|Tubular|MCTC-KCB-B4A|KY1/6|Mini fit|PT|0.75|70|Chicote CN2: XCM1 (comum 102) → KY1/6||
+4|20|#092|—|MCTC-MCB-C3|CN2/2|Tubular|MCTC-KCB-B4A|KY1/1|Mini fit|PT|0.75|70|Chicote CN2: X25 (cadeia de segurança 130) → KY1/1||
+4|21|#093|—|MCTC-MCB-C3|CN2/3|Tubular|MCTC-KCB-B4A|KY1/4|Mini fit|PT|0.75|70|Chicote CN2: X26 (pós-porta cabina GS1, rede 131) → KY1/4||
+4|22|#094|—|MCTC-MCB-C3|CN2/5|Tubular|MCTC-KCB-B4A|KY1/3|Mini fit|PT|0.75|70|Chicote CN2: X28 (pós-trincos pavimento, rede 133) → KY1/3||
+4|23|#095|—|MCTC-MCB-C3|CN2/4|Tubular|MCTC-KCB-B4A|KY1/2|Mini fit|PT|0.75|70|Chicote CN2: X27 (fechamento total portas, rede 134) → KY1/2||
+4|24|#096|BK-|MCTC-PCB-D1|J3/1|Mini fit|BY|1|Tubular|PT|0.75|64|Saída negativa freio (BK-) da PCB-D1 → Entrada contator BY/1||
+4|25|#097|BK1+|MCTC-PCB-D1|J3/2|Mini fit|SW|54|Tubular duplo|PT|0.75|98→110|Saída positiva freio 1 (BK1+) → SW/54; caneta: 'Dup' e 98→110 cm [Comprimento a conferir no papel: a transcrição diz 120 cm]||A
+4|26|#098|BK2+|MCTC-PCB-D1|J3/3|Mini fit|SW|74|Tubular duplo|PT|0.75|98→110|Saída positiva freio 2 (BK2+) → SW/74; caneta: 'Dup' e 98→110 cm [Comprimento a conferir no papel: a transcrição diz 120 cm]||A
+4|27|#110|—|SW|A1|Tubular|MCTC-KCB-B4A|KY2/1|Mini fit|PT|0.75|105|Comando bobina contator principal SW (saída relé Y1)||
+4|28|#120|—|TRF|125V(X2)|Tubular|QFB1|1|Tubular|PT|0.75|56|Secundário 125V/110V (borne físico X2 do TRF) → Disjuntor segurança QFB1/1||
+4|29|#121|—|TRF|0S(X1)|Tubular|QFB1|N|Tubular|PT|0.75|56|Secundário 0S (borne físico X1 do TRF) → Disjuntor segurança QFB1/N||
+5|1|#018|—|BC-1|11|Tubular|XB|1|Tubular|PT|0.75|25|Contato auxiliar BC-1 (11) → Régua XB/1 (novo na rev. 30/10; validar função no esquema)||A
+5|2|#019|—|BC-1|14|Tubular|XB|2|Tubular|PT|0.75|25|Contato auxiliar BC-1 (14) → Régua XB/2 (novo na rev. 30/10; validar função no esquema)||A
+5|3|#025|—|BY|11|Tubular|MCTC-KCB-B4A|KY2/8|Mini fit|PT|0.75|110|Feedback NF contator freio BY → X7 (conferir 11-12 ou 21-22 no bloco WEG)||
+5|4|#044|M|FX|14|Tubular duplo|SW|12|Tubular duplo|PT|0.75|35|Comum 24 VCC (301) entre contatos auxiliares FX 14 e SW 12||
+5|5|#045|M|FX|14|Tubular duplo|BY|22|Tubular|PT|0.75|24|Comum 24 VCC FX 14 → BY 22 (bloco WEG CAWB 32 usa 21-22 NF; esquema/17 cita 11-12)||A
+5|6|#047|—|FX|13|Tubular|MCTC-KCB-B4A|KY2/9|Mini fit|PT|0.75|110|Feedback NA contator curto do estator FX → entrada X8||
+5|7|#063|301|MCTC-KCB-B4A|KY3/1|Mini fit|MCTC-PCB-D1|J4/1|Mini fit|PT|0.75|54|Alimentação +24 VCC (301) da fonte PCB-D1 → KCB-B4A||
+5|8|#064|302|MCTC-KCB-B4A|KY3/2|Mini fit|MCTC-PCB-D1|J4/4|Mini fit|PT|0.75|54|Referência 0 VCC (302) da fonte PCB-D1 → KCB-B4A||
+5|9|#067|+CC-302|MCTC-KCB-B4A|KY10/3|Tubular|MCTC-ERB-A1|COM|Tubular|PT|0.75|90|Comum 0 VCC (302) direto da KCB KY10/3 → ERB-A1 COM||
+5|10|#068|+CC-302|MCTC-KCB-B4A|KY10/6|Tubular|MCTC-ERB-A1|MQ-|Tubular|PT|0.75|90|Referência zona de porta MQ- (302) → ERB-A1 MQ-||
+5|11|#070|+CC-FL1|MCTC-KCB-B4A|KY10/8|Tubular|MCTC-ERB-A1|MQ+|Tubular|PT|0.75|90|Sinal sensor zona de porta FL1 → ERB-A1 MQ+||
+5|12|#085|—|MCTC-KCB-B4A|KY2/6|Mini fit|SW|12|Tubular duplo|PT|0.75|130|Alimentação comum 24 VCC (301) para feedbacks dos contatores||
+5|13|#111|—|SW|11|Tubular|MCTC-KCB-B4A|KY2/7|Mini fit|PT|0.75|105|Feedback NF contator principal SW → entrada X6||
+6|1|#026|X11|CID E|4|Tubular|MCTC-KCB-B4A|KY4/2|Mini fit|PT|0.75|100→70|Corrigido: origem CID E é bloco WEG (Tubular, não Mini fit); 100→70 cm (W02 · CID1:4)||
+6|2|#027|—|CID E|3|Tubular|CIU E|3|Tubular duplo|PT|0.75|7→10|Jumper interno botoeira (sinal N); caneta: 7→10 cm (J03 · CID1:3)||
+6|3|#028|U|CIS|13|Tubular duplo|CID E|14|Tubular|PT|0.75|7|Jumper interno botoeira (sinal M); chicote WEG novo padroniza 10 cm (J05 · CID2:4)||
+6|4|#029|U|CIS|13|Tubular duplo|CIU E|14|Tubular|PT|0.75|7|Jumper interno botoeira (sinal M); chicote WEG novo padroniza 10 cm (J04 · CIU2:4)||
+6|5|#030|301|CIS|3|Tubular|CIS|1|Tubular duplo|PT|0.75|7|Jumper interno 24 VCC na chave CIS; chicote WEG novo padroniza 10 cm (J01 · CIS3:3)||
+6|6|#031|—|CIS|4|Tubular|CIU E|3|Tubular duplo|PT|0.75|7→15|Jumper interno botoeira (sinal N); caneta: 7→15 cm (J02 · CIS3:4)||
+6|7|#032|125|CIU E|13|Tubular duplo|MCTC-KCB-B4A|KY4/7|Mini fit|PT|0.75|100→70|Série segurança EEO (125); caneta: 100→70 cm (W05 · CIU2:3)||
+6|8|#033|T|CIU E|13|Tubular duplo|CID E|13|Tubular|PT|0.75|7|Jumper interno botoeira (sinal 125); chicote WEG novo padroniza 10 cm (J06 · CID2:3)||
+6|9|#035|101B|DQFB1|2|Tubular|SZ|1|Tubular|PT|0.75|70→80|Entrada cadeia 110 VCA na chave resgate; caneta: 70→80 cm (W16 · SZS1:1)||
+6|10|#038|201|DQFB2|2|Tubular|TIS|13|Tubular|PT|0.75|73|220 VCA para chave Limitador na botoeira (no chicote WEG: 70 cm → QFB2:3) (W17 · TIS1:3)||
+6|11|#055|110|MCTC-KCB-B4A|KY4/9|Mini fit|MES|1|Tubular|PT|0.75|105→70|Saída botão STOP na botoeira; caneta: 105→70 cm (W07 · MES1:1)||
+6|12|#056|118|MCTC-KCB-B4A|KY4/8|Mini fit|CIS|14|Tubular|PT|0.75|105→70|Saída EEO cadeia segurança; caneta: 105→70 cm (W06 · CIS4:4)||
+6|13|#057|123|MCTC-KCB-B4A|KY4/11|Mini fit|CIS|11|Tubular|PT|0.75|105→70|Série segurança normal CIS; caneta: 105→70 cm (W09 · CIS2:1)||
+6|14|#062|301|MCTC-KCB-B4A|KY4/1|Mini fit|CIS|1|Tubular duplo|PT|0.75|105→120|24 VCC para chave inspeção; caneta: 105→120 cm (W01 · CIS1:1)||
+6|15|#065|+CC-131|MCTC-KCB-B4A|KY11/6|Tubular|SZ|23|Tubular|PT|0.75|100→80|Sinal trinco 131 → Chave resgate (KY11= borne verde); caneta: 100→80 cm (W15 · SZS4:3)||
+6|16|#066|+CC-133|MCTC-KCB-B4A|KY11/5|Tubular|SZ|13|Tubular|PT|0.75|100→80|Sinal trinco 133 → Chave resgate (KY11= borne verde); caneta: 100→80 cm (W14 · SZS3:3)||
+6|17|#069|+CC-DC12|MCTC-KCB-B4A|KY10/9|Tubular|SZ|33|Tubular|PT|0.75|100|Alimentação emergência 12 V (DC12) → Chave resgate (chicote WEG: 70 cm) (W12 · SZS5:3)||
+6|18|#071|101A|MCTC-KCB-B4A|KY4/12|Mini fit|MES|2|Tubular|PT|0.75|105→70|Entrada botão STOP pós-fusível F3; caneta: 105→70 cm (W10 · MES1:2)||
+6|19|#072|122B|MCTC-KCB-B4A|KY4/10|Mini fit|CIS|12|Tubular|PT|0.75|105→70|Retorno cadeia segurança normal CIS → S1; caneta: 105→70 cm (W08 · CIS2:2)||
+6|20|#083|X10|MCTC-KCB-B4A|KY4/3|Mini fit|CIU E|4|Tubular|PT|0.75|100→70|Botão subir EEO (sinal 55 → X10); caneta: 100→70 cm (W03 · CIU1:4)||
+6|21|#084|X9|MCTC-KCB-B4A|KY4/4|Mini fit|CIS|2|Tubular|PT|0.75|105→70|Chave Normal/Inspeção (X9 NF); caneta: 105→70 cm (W04 · CIS1:2)||
+6|22|#108|—|S1|14|Tubular|XB|203|Tubular|PT|0.75|88|Acionamento remoto limitador (FREIO → RTD); chicote WEG novo: 70 cm (W18 · BRO1:3)||
+6|23|#109|—|S1|24|Tubular|XB|205|Tubular|PT|0.75|88|Rearme remoto limitador (REARME → RRD); chicote WEG novo: 70 cm (W19 · SR1:3)||
+6|24|#112|101|SZ|2|Tubular|MCTC-KCB-B4A|KY5/7|Mini fit|PT|0.75|65→110|Saída 101 da chave resgate → Fusível F3 KCB; caneta: 65→110 cm (W11 · SZS1:2)||
+6|25|#113|T02|SZ|34|Tubular|MCTC-KCB-B4A|KY10/10|Tubular|PT|0.75|100|Retorno +12V (T02) da chave resgate → KY10/10 (chicote WEG: 70 cm) (W13 · SZS5:4)||
+6|26|#114|ZQ1+|SZ|3|Tubular|SW|53|Tubular|PT|0.75|65|Saída freio resgate SZ/3 → SW/53 (ZQ1+); chicote WEG: 70 cm (W23 · SZS2:3)||
+6|27|#115|—|SZ|14|Tubular|MCTC-ERB-A1|MS+|Tubular|PT|0.75|85|Sinal trinco porta (MS+) da chave resgate → ERB-A1 MS+ (chicote: 70 cm) (W20 · SZS3:4)||
+6|28|#116|—|SZ|24|Tubular|MCTC-ERB-A1|MS-|Tubular|PT|0.75|85|Sinal trinco porta (MS-) da chave resgate → ERB-A1 MS- (chicote: 70 cm) (W21 · SZS4:4)||
+6|29|#117|Q|TIS|14|Tubular duplo|S1|13|Tubular|PT|0.75|7→20|Jumper interno botoeira Limitador→Freio (S1R); caneta: 7→20 cm (J07 · TIS1:4)||
+6|30|#118|Q|TIS|14|Tubular duplo|S1|23|Tubular|PT|0.75|7→20|Jumper interno botoeira Limitador→Rearme (S1R); caneta: 7→20 cm (J08 · BRO1:4)||
+7|1|#074|CAN-|MCTC-KCB-B4A|KY12/2|Mini fit|MCTC-PCB-D1|J4/5|Mini fit|PT|0.75|54|Comunicação CAN- (par trançado com #75; conferir ~60 Ω desligado)||
+7|2|#075|CAN+|MCTC-KCB-B4A|KY12/1|Mini fit|MCTC-PCB-D1|J4/2|Mini fit|PT|0.75|54|Comunicação CAN+ (par trançado com #74; conferir ~60 Ω desligado)||
+7|3|#076|jumper|MCTC-KCB-B4A|BA/8|Mini fit|MCTC-KCB-B4A|BA/9|Mini fit|PT|0.75|9|PERMANENTE (PORTA ÚNICA): une 132→133 (previsto no esquema/19)||
+7|4|#077|jumper|MCTC-KCB-B4A|BD/3|Mini fit|MCTC-KCB-B4A|BD/1|Mini fit|PT|0.75|9|🚨 SOMENTE BANCADA — REMOVER EM CAMPO! Ponteia limite ULS1 (X14) em 301|P|
+7|5|#078|jumper|MCTC-KCB-B4A|BD/3|Mini fit|MCTC-KCB-B4A|BE/3|Mini fit|PT|0.75|9|🚨 SOMENTE BANCADA — REMOVER EM CAMPO! Ponteia ULS1 (X14) com DLS1 (X15)|P|
+7|6|#079|jumper|MCTC-KCB-B4A|HW/3|Mini fit|MCTC-KCB-B4A|AA/4|Mini fit|PT|0.75|9|🚨 PERIGO — SOMENTE BANCADA! Ponteia cadeia de segurança 110→130 (X25). REMOVER!|P|
+7|7|#080|jumper|MCTC-KCB-B4A|AA/5|Mini fit|MCTC-KCB-B4A|AA/4|Mini fit|PT|0.75|9|🚨 PERIGO — SOMENTE BANCADA! Ponteia trinco cabina GS1 (130→131A). REMOVER!|P|
+7|8|#081|jumper|MCTC-KCB-B4A|AA/5|Mini fit|MCTC-KCB-B4A|AA/6|Mini fit|PT|0.75|9|🚨 PERIGO — SOMENTE BANCADA! Ponteia trincos pavimento (131A→133). REMOVER!|P|
+7|9|#082|jumper|MCTC-KCB-B4A|AA/14|Mini fit|MCTC-KCB-B4A|AA/6|Mini fit|PT|0.75|9|PERMANENTE (PORTA ÚNICA): une 133→134 (previsto no esquema/19)||

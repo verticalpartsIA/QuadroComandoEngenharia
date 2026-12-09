@@ -14,7 +14,8 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [pedido, setPedido] = useState<Pedido>(() => store.listar().find(p => p.id === aberto.id) ?? aberto)
   const todas = useMemo(() => montarEtiquetas(pedido, catalogo), [pedido, catalogo])
   const daLinha = useMemo(() => todas.filter(e => e.familia !== 'quadro'), [todas])
-  const [desmarcadas, setDesmarcadas] = useState<Set<string>>(new Set())
+  // Material de consumo (terminal, abraçadeira, metro de cabo) começa desmarcado para não gastar rolo à toa.
+  const [desmarcadas, setDesmarcadas] = useState<Set<string>>(() => new Set(daLinha.filter(e => e.bloco === 'material-sem-tag').map(e => e.id)))
   const [comQuadro, setComQuadro] = useState(true)
   const [tamanho, setTamanho] = useState<Tamanho>('100')
   const [outro, setOutro] = useState({ larguraMm: 100, alturaMm: 100 })
@@ -109,6 +110,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
             <label><input type="checkbox" checked={!desmarcadas.has(e.id)} onChange={ev => alternar([e.id], ev.target.checked)} />
               <b>{e.linhas[0]}</b> <span className="muted">{e.linhas.slice(1).join(' · ')}</span>{e.endereco && <span className="muted"> · {e.endereco}</span>}</label>
             {e.pendente && <span className="quadros-selo-pendente">PENDENTE</span>}
+            {e.aviso && <span className="quadros-selo-pendente" title={e.aviso}>CONFERIR</span>}
             {ex && <span className="quadros-selo-pendente">EXCEDE</span>}
             {e.editada && <span className="muted">editada</span>}
             <button className="quadros-link" onClick={() => setEditando({ itemId: e.itemId, texto: e.linhas.join('\n'), nota: '' })}>Editar</button>
