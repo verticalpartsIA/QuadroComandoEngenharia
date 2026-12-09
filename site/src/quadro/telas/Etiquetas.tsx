@@ -3,10 +3,13 @@ import { useQuadro } from '../app.tsx'
 import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar } from '../etiquetas.ts'
 import { enviarZpl, imprimirPlanoB, listarImpressoras } from '../impressao.ts'
 import type { Impressora } from '../impressao.ts'
+import { ROLOS, ROLO_PADRAO, acharRolo, zplConfigurarRolo } from '../rolos.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
 import { MINIMO_QUADRO_MM, componentesZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, paginasHtml } from '../zpl.ts'
 
-const TAMANHOS = { '150': { larguraMm: 150, alturaMm: 150 }, '100': { larguraMm: 100, alturaMm: 100 } } as const
+const TAMANHOS = { '150': acharRolo('quadro-150'), '100': acharRolo('quadro-100') } as const
+const CHAVE_ROLO = 'vp-zebra-rolo'
+const lerRolo = () => { try { return acharRolo(localStorage.getItem(CHAVE_ROLO) ?? ROLO_PADRAO).id } catch { return ROLO_PADRAO } }
 type Tamanho = keyof typeof TAMANHOS | 'outro'
 type Alvo = 'componentes' | 'fios' | 'quadro'
 
@@ -50,6 +53,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [desmarcadas, setDesmarcadas] = useState<Set<string>>(() => new Set(daLinha.map(e => e.id)))
   const [comQuadro, setComQuadro] = useState(false)
   const [tamanho, setTamanho] = useState<Tamanho>('100')
+  const [rolo, setRolo] = useState(lerRolo)
   const [outro, setOutro] = useState({ larguraMm: 100, alturaMm: 100 })
   const [impressoras, setImpressoras] = useState<Impressora[]>([])
   const [impressora, setImpressora] = useState('')
@@ -99,17 +103,36 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       if (!lista.length) setErro('O Browser Print respondeu, mas não achou nenhuma impressora. Use o plano B (diálogo do navegador). Sua seleção foi mantida.')
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
+  async function acharDestino(): Promise<Impressora | null> {
+    const alvo = impressoras.find(i => i.uid === impressora)
+    const lista = alvo ? [alvo] : await listarImpressoras()
+    if (!alvo) { setImpressoras(lista); setImpressora(lista[0]?.uid ?? '') }
+    const destino = lista[0]
+    if (!destino) setErro('Nenhuma impressora encontrada. Use o plano B (diálogo do navegador). Sua seleção foi mantida.')
+    return destino ?? null
+  }
   async function imprimir(grupo: Alvo) {
     setErro(null); setAviso(null)
-    const alvo = impressoras.find(i => i.uid === impressora)
     try {
-      const lista = alvo ? [alvo] : await listarImpressoras()
-      if (!alvo) { setImpressoras(lista); setImpressora(lista[0]?.uid ?? '') }
-      const destino = lista[0]
-      if (!destino) { setErro('Nenhuma impressora encontrada. Use o plano B (diálogo do navegador). Sua seleção foi mantida.'); return }
+      const destino = await acharDestino()
+      if (!destino) return
       await enviarZpl(zplDe(grupo), destino)
       setAviso(`Enviado para ${destino.nome}: ${NOME_ALVO[grupo]}. Antes do próximo trabalho, troque o rolo da Zebra.`)
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) } // a seleção continua marcada
+  }
+  async function prepararRolo() {
+    setErro(null); setAviso(null)
+    const escolhido = acharRolo(rolo)
+    try {
+      const destino = await acharDestino()
+      if (!destino) return
+      await enviarZpl(zplConfigurarRolo(escolhido), destino)
+      setAviso(`Ajuste do rolo ${escolhido.nome} enviado para ${destino.nome}. A impressora calibra o sensor: espere ela parar e imprima.`)
+    } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
+  }
+  const escolherRolo = (id: string) => {
+    setRolo(id)
+    try { localStorage.setItem(CHAVE_ROLO, id) } catch { /* sem armazenamento: vale só nesta tela */ }
   }
   const planoB = () => {
     try { imprimirPlanoB(paginasHtml(marcadas)); setErro(null) } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
@@ -185,6 +208,14 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
           {impressoras.map(i => <option key={i.uid} value={i.uid}>{i.nome}</option>)}
         </select></label>
       </div>
+      <div className="quadros-assinaturas">
+        <label>Rolo instalado na Zebra ZT230
+          <select value={rolo} onChange={e => escolherRolo(e.target.value)}>
+            {ROLOS.map(x => <option key={x.id} value={x.id}>{x.nome} · {x.uso}</option>)}
+          </select></label>
+        <button className="quadros-secundario" onClick={prepararRolo}>Preparar impressora para este rolo</button>
+      </div>
+      <p className="muted">Envia largura, comprimento, sensor de espaço entre etiquetas e ribbon, e calibra o sensor. Faça isso ao trocar de rolo.</p>
       <p className="muted">Componentes, fios e etiqueta do quadro usam rolos diferentes: imprima um grupo, troque o rolo e imprima o próximo.</p>
       <div className="quadros-assinaturas">
         <button className="quadros-primario" disabled={!marcadasComp.length} onClick={() => imprimir('componentes')}>Imprimir componentes · rolo 20 × 30 ({marcadasComp.length})</button>
