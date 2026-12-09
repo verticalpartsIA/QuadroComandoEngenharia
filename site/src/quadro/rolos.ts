@@ -15,7 +15,7 @@ export type MedidaRolo = { largura: number; comprimento: number }
 export const ROLOS: Rolo[] = [
   { id: 'quadro-150', nome: '150 × 150 mm', uso: 'Etiqueta do quadro (grande)', larguraMm: 150, alturaMm: 150 },
   { id: 'quadro-100', nome: '100 × 100 mm', uso: 'Etiqueta do quadro (padrão)', larguraMm: 100, alturaMm: 100 },
-  { id: 'componentes-20x30', nome: '20 × 30 mm (altura × largura), 2 por linha', uso: 'Componentes e blocos WEG', larguraMm: LARGURA_LINHA_COMP / PONTOS_POR_MM, alturaMm: ALTURA_COMP / PONTOS_POR_MM },
+  { id: 'componentes-30x50', nome: '30 × 50 mm (altura × largura), 2 por linha', uso: 'Componentes e blocos WEG', larguraMm: LARGURA_LINHA_COMP / PONTOS_POR_MM, alturaMm: ALTURA_COMP / PONTOS_POR_MM },
   { id: 'fios-25x15', nome: '15 × 25 mm (altura × largura), 4 por linha', uso: 'Bandeiras de fio', larguraMm: LARGURA_LINHA / PONTOS_POR_MM, alturaMm: ALTURA / PONTOS_POR_MM }
 ]
 

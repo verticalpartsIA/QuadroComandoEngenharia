@@ -32,7 +32,7 @@ test('I1: etiqueta de fio editada imprime o texto editado (ZPL e plano B)', () =
 })
 
 test('I2/I3: o plano B reduz a fonte como o ZPL e não depende de estilo embutido (CSP style-src self)', () => {
-  const html = paginasHtml([comp(['MCTC-KCB-B4A', 'PLACA'])])
+  const html = paginasHtml([comp(['MCTC-KCB-B4A-OVP-EXTRA-GRANDE-DEMAIS', 'PLACA'])])
   assert.ok(!html.includes('<style') && !/ style=/.test(html), 'estilo embutido é bloqueado pelo CSP')
   assert.ok(html.includes('href="/etiquetas-impressao.css"'))
   const classe = html.match(/<b class="(fs\d+)"/)?.[1]
