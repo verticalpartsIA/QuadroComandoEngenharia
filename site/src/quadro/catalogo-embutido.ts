@@ -1,13 +1,14 @@
 // Catálogo que vai dentro do site: o catálogo real do quadro 7,5 kW / 220 V (gerado por `npm run catalogo`).
 // Os itens sem código de peça aparecem como PENDENTE e travam a folha final até a Engenharia conferir
 // (site/catalogo/relatorio-pendencias.md). Depois que um pedido nasce, a revisão não muda: mudança nova vira revisão nova.
-// r1: catálogo de 09/12 (fios e componentes). r2: botoeira de inspeção com 17 blocos WEG, 34 bandeiras de terminal e 34 de destino. r3: códigos de peça de 16 componentes. r4: os 4 fusíveis/proteção da KCB-B4A vêm com a placa. r5: cabos PP (30 × 50) e conectores da caixa de inspeção do poço (15 × 25).
+// r1: catálogo de 09/12 (fios e componentes). r2: botoeira de inspeção com 17 blocos WEG, 34 bandeiras de terminal e 34 de destino. r3: códigos de peça de 16 componentes. r4: os 4 fusíveis/proteção da KCB-B4A vêm com a placa. r5: cabos PP (30 × 50) e conectores da caixa de inspeção do poço (15 × 25). r6: cabos do topo da cabina e os que saem da caixa do poço.
 import r1 from '../../catalogo/mrl-220v-7.5kw.r1.json'
 import r2 from '../../catalogo/mrl-220v-7.5kw.r2.json'
 import r3 from '../../catalogo/mrl-220v-7.5kw.r3.json'
 import r4 from '../../catalogo/mrl-220v-7.5kw.r4.json'
 import r5 from '../../catalogo/mrl-220v-7.5kw.r5.json'
+import r6 from '../../catalogo/mrl-220v-7.5kw.r6.json'
 import { validarCatalogo } from './catalogo.ts'
 import type { Catalogo } from './tipos.ts'
 
-export const catalogoEmbutido: Catalogo = validarCatalogo({ revisoes: [...r1.revisoes, ...r2.revisoes, ...r3.revisoes, ...r4.revisoes, ...r5.revisoes] })
+export const catalogoEmbutido: Catalogo = validarCatalogo({ revisoes: [...r1.revisoes, ...r2.revisoes, ...r3.revisoes, ...r4.revisoes, ...r5.revisoes, ...r6.revisoes] })

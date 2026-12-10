@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs'
 import { validarCatalogo } from '../src/quadro/catalogo.ts'
 import { criarPedido, progresso } from '../src/quadro/pedido.ts'
 import { editarEtiqueta, montarEtiquetas, removerEtiqueta } from '../src/quadro/etiquetas.ts'
-import { componentesZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeComponentes } from '../src/quadro/zpl.ts'
+import { cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeCabos } from '../src/quadro/zpl.ts'
 import { dadosFolha } from '../src/quadro/folha.ts'
 
-const r5 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r5.json', import.meta.url), 'utf8')).revisoes
-const catalogo = validarCatalogo({ revisoes: r5 })
+const r6 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r6.json', import.meta.url), 'utf8')).revisoes
+const catalogo = validarCatalogo({ revisoes: r6 })
 const dados = { numero: '001', cliente: 'Cliente X', obra: 'Obra Y', destino: 'Rua Z, 1', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
 const pedido = criarPedido(catalogo, { ...dados, paradas: 5 }, [])
 const todas = montarEtiquetas(pedido, catalogo)
@@ -37,9 +37,9 @@ test('paradas fora de 2 a 30 são recusadas', () => {
 test('cabo vai no rolo 30 × 50 e pino do poço no 15 × 25, sem texto que não caiba', () => {
   const pinos = todas.filter(e => e.bloco === 'conectores-poco')
   assert.equal(pinos.length, 37)
-  assert.ok(cabos.every(vaiNoRoloDeComponentes) && !pinos.some(vaiNoRoloDeComponentes))
+  assert.ok(cabos.every(vaiNoRoloDeCabos) && !pinos.some(vaiNoRoloDeCabos))
   assert.deepEqual([...cabos, ...pinos].filter(e => etiquetaZpl(e, 0).excede).map(e => e.id), [])
-  assert.ok(componentesZpl(cabos).includes('^PW1212^LL360'))
+  assert.ok(cabosZpl(cabos).includes('^PW1212^LL360'))
   assert.ok(fiosZpl(pinos).includes('^PW1236^LL180'))
 })
 
@@ -50,11 +50,17 @@ test('editar um cabo de pavimento mantém o número de cada andar; remover tira 
 })
 
 test('cabos e pinos do poço ficam só nas etiquetas: fora do progresso e da folha', () => {
-  const campo = r5[0].itens.filter(i => i.soEtiqueta)
-  assert.equal(campo.length, 48)
-  assert.equal(progresso(pedido).total, r5[0].itens.length - 48)
+  const campo = r6[0].itens.filter(i => i.soEtiqueta)
+  assert.equal(campo.length, 68)
+  assert.equal(progresso(pedido).total, r6[0].itens.length - 68)
   const folha = JSON.stringify(dadosFolha(pedido, catalogo))
   assert.ok(!folha.includes('CABO trinco') && !folha.includes('Poço DA:1'))
+})
+
+test('r6: cabos do topo da cabina e os que saem da caixa do poço', () => {
+  for (const id of ['porta-forca', 'barreira', 'GS1', 'SOS', 'DZU', 'COB1', 'GTS', 'BFS1', 'BFS2', 'RSW']) assert.equal(doItem(`cabo-${id}`).length, 2, id)
+  assert.equal(cabos.filter(e => e.bloco === 'cabos-cabina').length, 28)
+  assert.equal(cabos.filter(e => e.bloco === 'cabos-caixa-poco').length, 12)
 })
 
 test('DA 122A e 123 pedem conferência', () => {

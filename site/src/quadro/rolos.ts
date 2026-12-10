@@ -1,5 +1,5 @@
 // Rolos de etiqueta da Zebra ZT230 (300 dpi, 12 pontos por mm) e o ajuste que a impressora recebe para cada um.
-import { ALTURA, ALTURA_COMP, LARGURA_LINHA, LARGURA_LINHA_COMP, PONTOS_POR_MM } from './zpl.ts'
+import { ALTURA, ALTURA_CABO, LARGURA_LINHA, LARGURA_LINHA_CABO, PONTOS_POR_MM } from './zpl.ts'
 
 export type Rolo = {
   id: string
@@ -15,8 +15,8 @@ export type MedidaRolo = { largura: number; comprimento: number }
 export const ROLOS: Rolo[] = [
   { id: 'quadro-150', nome: '150 × 150 mm', uso: 'Etiqueta do quadro (grande)', larguraMm: 150, alturaMm: 150 },
   { id: 'quadro-100', nome: '100 × 100 mm', uso: 'Etiqueta do quadro (padrão)', larguraMm: 100, alturaMm: 100 },
-  { id: 'componentes-30x50', nome: '30 × 50 mm (altura × largura), 2 por linha', uso: 'Componentes', larguraMm: LARGURA_LINHA_COMP / PONTOS_POR_MM, alturaMm: ALTURA_COMP / PONTOS_POR_MM },
-  { id: 'fios-25x15', nome: '15 × 25 mm (altura × largura), 4 por linha', uso: 'Bandeiras de fio e blocos WEG', larguraMm: LARGURA_LINHA / PONTOS_POR_MM, alturaMm: ALTURA / PONTOS_POR_MM }
+  { id: 'cabos-30x50', nome: '30 × 50 mm (altura × largura), 2 por linha', uso: 'Cabos PP', larguraMm: LARGURA_LINHA_CABO / PONTOS_POR_MM, alturaMm: ALTURA_CABO / PONTOS_POR_MM },
+  { id: 'fios-25x15', nome: '15 × 25 mm (altura × largura), 4 por linha', uso: 'Fios, componentes e pinos', larguraMm: LARGURA_LINHA / PONTOS_POR_MM, alturaMm: ALTURA / PONTOS_POR_MM }
 ]
 
 export const ROLO_PADRAO = 'quadro-100'
