@@ -7,8 +7,8 @@ import { editarEtiqueta, montarEtiquetas, removerEtiqueta } from '../src/quadro/
 import { cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeCabos } from '../src/quadro/zpl.ts'
 import { dadosFolha } from '../src/quadro/folha.ts'
 
-const r6 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r6.json', import.meta.url), 'utf8')).revisoes
-const catalogo = validarCatalogo({ revisoes: r6 })
+const r7 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r7.json', import.meta.url), 'utf8')).revisoes
+const catalogo = validarCatalogo({ revisoes: r7 })
 const dados = { numero: '001', cliente: 'Cliente X', obra: 'Obra Y', destino: 'Rua Z, 1', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
 const pedido = criarPedido(catalogo, { ...dados, paradas: 5 }, [])
 const todas = montarEtiquetas(pedido, catalogo)
@@ -50,17 +50,18 @@ test('editar um cabo de pavimento mantém o número de cada andar; remover tira 
 })
 
 test('cabos e pinos do poço ficam só nas etiquetas: fora do progresso e da folha', () => {
-  const campo = r6[0].itens.filter(i => i.soEtiqueta)
-  assert.equal(campo.length, 68)
-  assert.equal(progresso(pedido).total, r6[0].itens.length - 68)
+  const campo = r7[0].itens.filter(i => i.soEtiqueta)
+  assert.equal(campo.length, 95)
+  assert.equal(progresso(pedido).total, r7[0].itens.length - 95)
   const folha = JSON.stringify(dadosFolha(pedido, catalogo))
   assert.ok(!folha.includes('CABO trinco') && !folha.includes('Poço DA:1'))
 })
 
-test('r6: cabos do topo da cabina e os que saem da caixa do poço', () => {
-  for (const id of ['porta-forca', 'barreira', 'GS1', 'SOS', 'DZU', 'COB1', 'GTS', 'BFS1', 'BFS2', 'RSW']) assert.equal(doItem(`cabo-${id}`).length, 2, id)
-  assert.equal(cabos.filter(e => e.bloco === 'cabos-cabina').length, 28)
-  assert.equal(cabos.filter(e => e.bloco === 'cabos-caixa-poco').length, 12)
+test('r7: cabos agrupados nos quatro endereços, na ordem da obra', () => {
+  for (const id of ['motor', 'freio1', 'encoder', 'DBR', 'manobra-AA', 'trinco', 'GTS', 'barreira', 'inspecao-teto', 'MSC']) assert.ok(doItem(`cabo-${id}`).length >= 2, id)
+  assert.deepEqual([...new Set(cabos.map(e => e.bloco))], ['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'])
+  const quantos = bloco => cabos.filter(e => e.bloco === bloco).length
+  assert.deepEqual(['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'].map(quantos), [28, 46, 12, 46])
 })
 
 test('DA 122A e 123 pedem conferência', () => {

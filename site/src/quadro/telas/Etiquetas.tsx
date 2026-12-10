@@ -8,7 +8,9 @@ import type { Impressora } from '../impressao.ts'
 import { acharRolo, zplConfigurarRolo } from '../rolos.ts'
 import type { Rolo } from '../rolos.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
-import { MINIMO_QUADRO_MM, cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, paginasHtml, vaiNoRoloDeCabos } from '../zpl.ts'
+import { MINIMO_QUADRO_MM, cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, paginasHtml, testeZpl, vaiNoRoloDeCabos } from '../zpl.ts'
+import { gravarAjustes, lerAjustes, limparAjuste } from '../ajuste.ts'
+import type { Ajuste } from '../ajuste.ts'
 
 const TAMANHOS = { '150': acharRolo('quadro-150'), '100': acharRolo('quadro-100') } as const
 type Tamanho = keyof typeof TAMANHOS | 'outro'
@@ -38,6 +40,11 @@ const TITULO_BLOCO: Record<string, string> = {
   'fios-5-24vcc': 'Fios 5 · 24 VCC',
   'fios-6-botoeira': 'Fios 6 · botoeira',
   'fios-7-can-jumpers': 'Fios 7 · CAN e jumpers',
+  'cabos-1-ultima-altura': '1 · Última altura (máquina)',
+  'cabos-2-caixa-de-corrida': '2 · Caixa de corrida',
+  'cabos-3-poco': '3 · Poço',
+  'cabos-4-cabina': '4 · Cabina',
+  // Blocos das revisões 5 e 6: pedidos que ainda não foram atualizados.
   'cabos-pavimento': 'Portas e botoeiras de pavimento',
   'cabos-fim-de-curso': 'Desaceleração e limites',
   'cabos-poco': 'Do quadro à caixa de inspeção do poço',
@@ -63,6 +70,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [paradas, setParadas] = useState(String(pedido.paradas ?? ''))
   const [erroParadas, setErroParadas] = useState<string | null>(null)
   const [tamanho, setTamanho] = useState<Tamanho>('150')
+  const [ajustes, setAjustes] = useState(lerAjustes)
   const [status, setStatus] = useState<{ linhas: string[]; bruto: string } | null>(null)
   const [outro, setOutro] = useState({ larguraMm: 100, alturaMm: 100 })
   const [impressoras, setImpressoras] = useState<Impressora[]>([])
@@ -110,7 +118,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const quadro = todas.find(e => e.familia === 'quadro')
   const zplQuadro = () => etiquetaQuadroZpl({ numero: pedido.numero, cliente: pedido.cliente, obra: pedido.obra, destino: pedido.destino, tensao: pedido.variante.tensao, potenciaKw: pedido.variante.potenciaKw, paradas: pedido.paradas }, medida)
   // Componentes (30 × 50 mm), fios (15 × 25 mm) e quadro usam rolos diferentes: cada um é um trabalho de impressão.
-  const zplDe = (alvo: Alvo) => alvo === 'cabos' ? cabosZpl(marcadasCabos) : alvo === 'fios' ? fiosZpl(marcadasFios) : zplQuadro()
+  const zplDe = (alvo: Alvo) => alvo === 'cabos' ? cabosZpl(marcadasCabos, ajustes.cabos) : alvo === 'fios' ? fiosZpl(marcadasFios, ajustes.fios) : zplQuadro()
 
   async function detectar() {
     setErro(null); setAviso(null); setOnde('impressora')
@@ -163,6 +171,20 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
         : { linhas: ['A impressora não respondeu ao status. Confira o cabo e o Browser Print.'], bruto })
     } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
+  const ajustar = (alvo: 'fios' | 'cabos', campo: keyof Ajuste, texto: string) => {
+    if (texto.trim() === '' || !Number.isFinite(Number(texto))) return
+    const novo = { ...ajustes, [alvo]: limparAjuste(alvo, { ...ajustes[alvo], [campo]: Number(texto) }) }
+    setAjustes(novo); gravarAjustes(novo)
+  }
+  async function imprimirTeste(alvo: 'fios' | 'cabos') {
+    setErro(null); setAviso(null); setOnde(alvo)
+    try {
+      const destino = await acharDestino()
+      if (!destino) return
+      await enviarZpl(testeZpl(alvo === 'cabos', ajustes[alvo]), destino)
+      setAviso(`Linha de teste enviada para ${destino.nome}. Os contornos devem cair em cima das etiquetas.`)
+    } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
+  }
   const planoB = () => {
     try { imprimirPlanoB(paginasHtml(marcadas)); setErro(null) } catch (e) { setErro(e instanceof Error ? e.message : String(e)) }
   }
@@ -193,6 +215,15 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
         <button className="quadros-secundario" onClick={() => prepararRolo(alvo, rolo)}>Preparar impressora para este rolo</button>
         <button className="quadros-primario" disabled={!marcadasDoRolo.length} onClick={() => imprimir(alvo)}>Imprimir ({marcadasDoRolo.length})</button>
       </div>
+      <details>
+        <summary>Texto fora do centro? Ajuste este rolo</summary>
+        <div className="quadros-assinaturas">
+          <label>Mover para a direita (mm)<input type="number" step="0.5" key={`d${ajustes[alvo].deslocamentoMm}`} defaultValue={ajustes[alvo].deslocamentoMm} onBlur={e => ajustar(alvo, 'deslocamentoMm', e.target.value)} /></label>
+          <label>Distância entre colunas (mm)<input type="number" step="0.5" key={`p${ajustes[alvo].passoMm}`} defaultValue={ajustes[alvo].passoMm} onBlur={e => ajustar(alvo, 'passoMm', e.target.value)} /></label>
+          <button className="quadros-secundario" onClick={() => imprimirTeste(alvo)}>Imprimir linha de teste</button>
+        </div>
+        <p className="muted">Contorno à esquerda da etiqueta: aumente “Mover para a direita”. Erro que cresce da 1ª para a última coluna: mude a distância entre colunas.</p>
+      </details>
       {mensagens(alvo)}
     </section>
   }
