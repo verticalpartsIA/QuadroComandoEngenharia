@@ -38,6 +38,11 @@ const TITULO_BLOCO: Record<string, string> = {
   'fios-5-24vcc': 'Fios 5 · 24 VCC',
   'fios-6-botoeira': 'Fios 6 · botoeira',
   'fios-7-can-jumpers': 'Fios 7 · CAN e jumpers',
+  'cabos-1-ultima-altura': '1 · Última altura (máquina)',
+  'cabos-2-caixa-de-corrida': '2 · Caixa de corrida',
+  'cabos-3-poco': '3 · Poço',
+  'cabos-4-cabina': '4 · Cabina',
+  // Blocos das revisões 5 e 6: pedidos que ainda não foram atualizados.
   'cabos-pavimento': 'Portas e botoeiras de pavimento',
   'cabos-fim-de-curso': 'Desaceleração e limites',
   'cabos-poco': 'Do quadro à caixa de inspeção do poço',

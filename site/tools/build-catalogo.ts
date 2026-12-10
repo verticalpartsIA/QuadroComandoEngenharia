@@ -152,9 +152,14 @@ export function lerConectoresPoco(texto: string): PinoPoco[] {
   })
 }
 
+// Os quatro endereços da obra onde os cabos são instalados.
+const LOCAL_DO_CABO: Record<string, string> = {
+  'cabos-1-ultima-altura': 'Última altura', 'cabos-2-caixa-de-corrida': 'Caixa de corrida', 'cabos-3-poco': 'Poço', 'cabos-4-cabina': 'Cabina'
+}
+
 function itemDoCabo(c: CaboPP): ItemCatalogo {
   return {
-    id: `cabo-${c.id}`, tag: `CABO ${c.id}`, descricao: c.descricao, bloco: c.bloco, local: c.bloco === 'cabos-cabina' ? 'Cabina' : c.bloco.includes('poco') ? 'Poço' : 'Caixa de corrida', soEtiqueta: true, codigoPeca: null, quantidade: 1,
+    id: `cabo-${c.id}`, tag: `CABO ${c.id}`, descricao: c.descricao, bloco: c.bloco, local: LOCAL_DO_CABO[c.bloco] ?? 'Caixa de corrida', soEtiqueta: true, codigoPeca: null, quantidade: 1,
     tipo: c.porParada ? 'variavel' : 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null, ...(c.aviso ? { aviso: c.aviso } : {}),
     etiqueta: { familia: 'cabo', linhas: c.linhas, ...(c.porParada ? { porParada: true } : {}) }
   }
@@ -313,7 +318,7 @@ function principal() {
   const arquivoPoco = resolve(saida, 'fontes/conectores-poco.txt')
   const conectoresPoco = existsSync(arquivoPoco) ? lerConectoresPoco(readFileSync(arquivoPoco, 'utf8')) : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, revisao: Number(opcao('revisao', '6')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, revisao: Number(opcao('revisao', '7')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
