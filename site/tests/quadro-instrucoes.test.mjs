@@ -1,0 +1,22 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { validarCatalogo } from '../src/quadro/catalogo.ts'
+import { criarPedido } from '../src/quadro/pedido.ts'
+import { montarEtiquetas } from '../src/quadro/etiquetas.ts'
+import { cabosDaMaquina } from '../src/quadro/instrucoes.ts'
+
+const catalogo = validarCatalogo(JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r10.json', import.meta.url), 'utf8')))
+const dados = { numero: '001', cliente: 'C', obra: 'O', destino: 'D', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
+const cabos = cabosDaMaquina(montarEtiquetas(criarPedido(catalogo, dados, []), catalogo))
+
+test('a folha de instruções traz os cabos da máquina com as vias de cada um', () => {
+  assert.deepEqual(cabos.map(c => [c.id, c.vias.length]), [['motor', 4], ['freio1', 2], ['freio2', 2], ['sinais', 6], ['encoder', 0]])
+  for (const c of cabos) assert.ok(c.quadro && c.maquina, c.id)
+})
+
+test('cada via mostra a ponta do quadro e a da máquina, com o de/para invertido', () => {
+  const vias = cabos.flatMap(c => c.vias)
+  for (const v of vias) assert.deepEqual([v.quadro.de, v.quadro.para], [v.maquina.para, v.maquina.de])
+  assert.deepEqual(vias.filter(v => v.quadro.sinal === '301').map(v => `${v.quadro.de}>${v.maquina.de}`), ['MT 7>COM2', 'MT 8>COM3', 'MT 9>COM1'])
+})

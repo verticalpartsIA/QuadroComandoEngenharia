@@ -7,6 +7,7 @@ import { Entrevista } from './telas/Entrevista.tsx'
 import { Pedidos } from './telas/Pedidos.tsx'
 import { Checklist } from './telas/Checklist.tsx'
 import { Folha } from './telas/Folha.tsx'
+import { Instrucoes } from './telas/Instrucoes.tsx'
 import { Etiquetas } from './telas/Etiquetas.tsx'
 import { Calculadora } from './telas/Calculadora.tsx'
 import { AtualizarCatalogo } from './telas/AtualizarCatalogo.tsx'
@@ -34,7 +35,7 @@ export function QuadrosApp({ onVoltar }: { onVoltar?: () => void } = {}) {
   const [aba, setAba] = useState<Aba>('pedidos')
   const [modo, setModo] = useState<'lista' | 'novo' | 'aberto'>('lista')
   const [aberto, setAberto] = useState<Pedido | null>(null)
-  const [vista, setVista] = useState<'checklist' | 'etiquetas' | 'folha'>('checklist')
+  const [vista, setVista] = useState<'checklist' | 'etiquetas' | 'instrucoes' | 'folha'>('checklist')
   const titulo = aba !== 'pedidos' ? ABAS.find(item => item.id === aba)!.titulo
     : modo === 'novo' ? 'Novo pedido' : modo === 'aberto' && aberto ? `Pedido ${aberto.numero}` : 'Pedidos'
   const etapa = aba === 'pedidos' ? (modo === 'novo' ? 0 : modo === 'aberto' ? (vista === 'folha' ? 4 : 1) : -1) : -1
@@ -73,10 +74,11 @@ export function QuadrosApp({ onVoltar }: { onVoltar?: () => void } = {}) {
               <div className="quadros-abas" role="tablist">
                 <button aria-current={vista === 'checklist' ? 'page' : undefined} onClick={() => setVista('checklist')}>Checklist</button>
                 <button aria-current={vista === 'etiquetas' ? 'page' : undefined} onClick={() => setVista('etiquetas')}>Etiquetas</button>
+                <button aria-current={vista === 'instrucoes' ? 'page' : undefined} onClick={() => setVista('instrucoes')}>Instruções</button>
                 <button aria-current={vista === 'folha' ? 'page' : undefined} onClick={() => setVista('folha')}>Folha final</button>
               </div>
               <AtualizarCatalogo pedido={aberto} onAtualizado={setAberto} />
-              {vista === 'checklist' ? <Checklist key={`${aberto.id}-${aberto.revisao}`} pedido={aberto} /> : vista === 'etiquetas' ? <Etiquetas key={`${aberto.id}-${aberto.revisao}`} pedido={aberto} /> : <Folha pedido={aberto} />}
+              {vista === 'checklist' ? <Checklist key={`${aberto.id}-${aberto.revisao}`} pedido={aberto} /> : vista === 'etiquetas' ? <Etiquetas key={`${aberto.id}-${aberto.revisao}`} pedido={aberto} /> : vista === 'instrucoes' ? <Instrucoes pedido={aberto} /> : <Folha pedido={aberto} />}
             </>}
           </section>}
           {aba === 'cabos' && <Calculadora />}
