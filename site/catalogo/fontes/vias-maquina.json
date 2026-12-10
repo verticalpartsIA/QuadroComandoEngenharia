@@ -1,0 +1,12 @@
+[
+  { "sinal": "ZQ1+", "quadro": "MT 5", "maquina": "BK1+" },
+  { "sinal": "ZQ1-", "quadro": "MT 11", "maquina": "BK1-" },
+  { "sinal": "ZQ2+", "quadro": "MT 6", "maquina": "BK2+" },
+  { "sinal": "ZQ2-", "quadro": "MT 12", "maquina": "BK2-" },
+  { "sinal": "301", "quadro": "MT 7", "maquina": "COM2" },
+  { "sinal": "X18", "quadro": "MT 1", "maquina": "NC1" },
+  { "sinal": "301", "quadro": "MT 8", "maquina": "COM3" },
+  { "sinal": "X22", "quadro": "MT 2", "maquina": "NC2" },
+  { "sinal": "301", "quadro": "MT 9", "maquina": "COM1" },
+  { "sinal": "X20", "quadro": "MT 3", "maquina": "PT1" }
+]
