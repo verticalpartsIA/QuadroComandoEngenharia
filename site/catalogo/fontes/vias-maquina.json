@@ -1,4 +1,8 @@
 [
+  { "sinal": "U", "quadro": "QC U", "maquina": "MÁQ. U" },
+  { "sinal": "V", "quadro": "QC V", "maquina": "MÁQ. V" },
+  { "sinal": "W", "quadro": "QC W", "maquina": "MÁQ. W" },
+  { "sinal": "PE", "quadro": "QC PE", "maquina": "MÁQ. PE" },
   { "sinal": "ZQ1+", "quadro": "MT 5", "maquina": "BK1+" },
   { "sinal": "ZQ1-", "quadro": "MT 11", "maquina": "BK1-" },
   { "sinal": "ZQ2+", "quadro": "MT 6", "maquina": "BK2+" },

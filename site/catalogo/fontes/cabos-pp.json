@@ -1,6 +1,8 @@
 [
-  { "id": "motor", "bloco": "cabos-1-ultima-altura", "descricao": "Cabo de força do motor de tração",
-    "linhas": ["MOTOR DE TRAÇÃO", "DE: QUADRO U V W PE", "PARA: MÁQUINA M1"] },
+  { "id": "motor-qc", "bloco": "cabos-1-ultima-altura", "descricao": "Cabo de força do motor de tração: ponta no quadro", "umaPonta": true,
+    "linhas": ["MOTOR", "DE: QC U V W PE", "PARA: MÁQUINA U V W PE"] },
+  { "id": "motor-maquina", "bloco": "cabos-1-ultima-altura", "descricao": "Cabo de força do motor de tração: ponta na máquina", "umaPonta": true,
+    "linhas": ["MOTOR", "DE: MÁQUINA U V W PE", "PARA: QC U V W PE"] },
   { "id": "freio1-qc", "bloco": "cabos-1-ultima-altura", "descricao": "Cabo PP 2 × 0,75 mm² da bobina do freio 1 (ZQ1+, ZQ1-): ponta no quadro", "umaPonta": true,
     "linhas": ["FREIO 1", "DE: KCB-B4A MT", "PARA: BOBINA BK1"] },
   { "id": "freio1-maquina", "bloco": "cabos-1-ultima-altura", "descricao": "Cabo PP 2 × 0,75 mm² da bobina do freio 1 (ZQ1+, ZQ1-): ponta na máquina", "umaPonta": true,
