@@ -9,10 +9,11 @@ export type PontaFio = { borne: string; componente: string }
 export type EtiquetaCatalogo =
   | { familia: 'componente'; linhas: string[] }
   // umaPonta: só a pontaA vira etiqueta (bandeira de destino, uma por terminal).
-  | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio; umaPonta?: boolean }
+  // dePara: em vez de bandeira, sai o sinal e "DE: / PARA:" (pontaA é o lado da etiqueta).
+  | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio; umaPonta?: boolean; dePara?: boolean }
   | { familia: 'quadro' }
   // Cabo PP: uma etiqueta em cada ponta. porParada repete o par por pavimento; {n} vira o número do pavimento.
-  | { familia: 'cabo'; linhas: string[]; porParada?: boolean }
+  | { familia: 'cabo'; linhas: string[]; porParada?: boolean; umaPonta?: boolean }
 
 export type ItemCatalogo = {
   id: string
@@ -85,6 +86,7 @@ export type Etiqueta = {
   linhas: string[]
   pontaA?: PontaFio
   pontaB?: PontaFio
+  dePara?: boolean
   pendente: boolean
   excede: boolean
   editada: boolean

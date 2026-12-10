@@ -137,9 +137,33 @@ function cabo(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
   return { zpl, excede }
 }
 
+/** Via com de/para em 15 × 25 mm: o sinal maior e as duas linhas centradas. */
+function linhasDePara(e: Etiqueta): { linhas: { texto: string; altura: number }[]; excede: boolean } {
+  let excede = false
+  const linhas = e.linhas.map(limpar).filter(Boolean).map((texto, i) => {
+    const a = ajustar(texto, i === 0 ? 56 : 36, LARGURA - 2 * MARGEM)
+    if (!a.cabe) excede = true
+    return { texto, altura: a.altura }
+  })
+  const total = linhas.reduce((soma, l) => soma + Math.round(l.altura * ENTRELINHA), 0)
+  return { linhas, excede: excede || total > ALTURA - 2 * MARGEM }
+}
+
+function dePara(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
+  const { linhas, excede } = linhasDePara(e)
+  let y = Math.max(0, Math.round((ALTURA - linhas.reduce((soma, l) => soma + Math.round(l.altura * ENTRELINHA), 0)) / 2))
+  let zpl = ''
+  for (const l of linhas) {
+    zpl += `^FO${x + MARGEM},${y}${fonte('N', l.altura)}^FB${LARGURA - 2 * MARGEM},1,0,C,0^FD${l.texto}^FS`
+    y += Math.round(l.altura * ENTRELINHA)
+  }
+  return { zpl, excede }
+}
+
 /** Conteúdo de uma etiqueta deslocada `x` pontos: cabo em 30 × 50 mm (altura × largura), fio e componente em 15 × 25 mm. A do quadro usa `etiquetaQuadroZpl`. */
 export function etiquetaZpl(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
   if (e.familia === 'quadro') throw new Error('A etiqueta do quadro tem tamanho próprio: use etiquetaQuadroZpl.')
+  if (e.dePara) return dePara(e, x)
   if (e.familia === 'fio') return bandeira(e, x)
   if (e.familia === 'cabo') return cabo(e, x)
   return textoCentral(e, x)
@@ -247,6 +271,10 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const classeFonte = (pontos: number) => `fs${Math.max(20, Math.min(70, Math.floor((pontos / PONTOS_POR_MM) * 10 / 2) * 2))}`
 
 function celula(e: Etiqueta): string {
+  if (e.dePara) {
+    const linhas = linhasDePara(e).linhas.map((l, i) => { const m = i === 0 ? 'b' : 'small'; return `<${m} class="${classeFonte(l.altura)}">${esc(l.texto)}</${m}>` })
+    return `<div class="et t">${linhas.join('')}</div>`
+  }
   if (e.familia === 'fio') {
     const { borne, nome } = textosFio(e)
     const b = ajustar(limpar(borne), 44, ALTURA - 2 * MARGEM)

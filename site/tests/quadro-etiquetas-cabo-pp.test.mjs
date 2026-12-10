@@ -7,8 +7,8 @@ import { editarEtiqueta, montarEtiquetas, removerEtiqueta } from '../src/quadro/
 import { cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeCabos } from '../src/quadro/zpl.ts'
 import { dadosFolha } from '../src/quadro/folha.ts'
 
-const r7 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r7.json', import.meta.url), 'utf8')).revisoes
-const catalogo = validarCatalogo({ revisoes: r7 })
+const r8 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r8.json', import.meta.url), 'utf8')).revisoes
+const catalogo = validarCatalogo({ revisoes: r8 })
 const dados = { numero: '001', cliente: 'Cliente X', obra: 'Obra Y', destino: 'Rua Z, 1', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
 const pedido = criarPedido(catalogo, { ...dados, paradas: 5 }, [])
 const todas = montarEtiquetas(pedido, catalogo)
@@ -50,18 +50,19 @@ test('editar um cabo de pavimento mantém o número de cada andar; remover tira 
 })
 
 test('cabos e pinos do poço ficam só nas etiquetas: fora do progresso e da folha', () => {
-  const campo = r7[0].itens.filter(i => i.soEtiqueta)
-  assert.equal(campo.length, 95)
-  assert.equal(progresso(pedido).total, r7[0].itens.length - 95)
+  const campo = r8[0].itens.filter(i => i.soEtiqueta)
+  assert.equal(campo.length, 116)
+  assert.equal(progresso(pedido).total, r8[0].itens.length - 116)
   const folha = JSON.stringify(dadosFolha(pedido, catalogo))
   assert.ok(!folha.includes('CABO trinco') && !folha.includes('Poço DA:1'))
 })
 
-test('r7: cabos agrupados nos quatro endereços, na ordem da obra', () => {
-  for (const id of ['motor', 'freio1', 'encoder', 'DBR', 'manobra-AA', 'trinco', 'GTS', 'barreira', 'inspecao-teto', 'MSC']) assert.ok(doItem(`cabo-${id}`).length >= 2, id)
+test('r8: cabos agrupados nos quatro endereços, na ordem da obra', () => {
+  for (const id of ['motor', 'encoder', 'DBR', 'manobra-AA', 'trinco', 'GTS', 'barreira', 'inspecao-teto', 'MSC']) assert.ok(doItem(`cabo-${id}`).length >= 2, id)
+  for (const id of ['freio1', 'freio2', 'sinais']) for (const lado of ['qc', 'maquina']) assert.equal(doItem(`cabo-${id}-${lado}`).length, 1, id)
   assert.deepEqual([...new Set(cabos.map(e => e.bloco))], ['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'])
   const quantos = bloco => cabos.filter(e => e.bloco === bloco).length
-  assert.deepEqual(['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'].map(quantos), [28, 46, 12, 46])
+  assert.deepEqual(['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'].map(quantos), [24, 46, 12, 46])
 })
 
 test('DA 122A e 123 pedem conferência', () => {
@@ -75,4 +76,14 @@ test('etiqueta do quadro leva cliente, obra, tensão, potência e paradas, dentr
     const campos = [...zpl.matchAll(/\^FO\d+,(\d+)\^A0N,(\d+),/g)].map(m => ({ y: +m[1], h: +m[2] }))
     campos.forEach((c, i) => assert.ok(c.y + c.h <= (campos[i + 1]?.y ?? lado * 12), `sobreposição em ${lado} mm, campo ${i}`))
   }
+})
+
+test('freio: cada ponta do cabo e de cada via traz o de/para do seu lado', () => {
+  assert.deepEqual(doItem('cabo-freio1-qc')[0].linhas.slice(0, 3), ['FREIO 1', 'DE: KCB-B4A MT', 'PARA: BOBINA BK1'])
+  assert.deepEqual(doItem('cabo-freio1-maquina')[0].linhas.slice(0, 3), ['FREIO 1', 'DE: BOBINA BK1', 'PARA: QC KCB-B4A MT'])
+  assert.deepEqual(todas.find(e => e.itemId === 'via-mt-5-qc').linhas, ['ZQ1+', 'DE: MT 5', 'PARA: BK1+'])
+  assert.deepEqual(todas.find(e => e.itemId === 'via-mt-5-maquina').linhas, ['ZQ1+', 'DE: BK1+', 'PARA: MT 5'])
+  const vias = todas.filter(e => e.bloco === 'vias-maquina')
+  assert.equal(vias.length, 20)
+  for (const e of vias) assert.equal(etiquetaZpl(e, 0).excede, false, e.id)
 })

@@ -28,6 +28,9 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
     const modelo = item.etiqueta
     if (modelo.familia === 'componente') {
       for (let n = 1; n <= item.quantidade; n++) todas.push(base(item, `${item.id}#${n}`, editado, modelo.linhas))
+    } else if (modelo.familia === 'fio' && modelo.dePara) {
+      const { pontaA, pontaB } = modelo
+      todas.push(base(item, `${item.id}#A`, editado, [pontaA.componente, `DE: ${pontaA.borne}`, `PARA: ${pontaB.borne}`], { dePara: true }))
     } else if (modelo.familia === 'fio') {
       todas.push(base(item, `${item.id}#A`, editado, bandeira(modelo.pontaA), { pontaA: modelo.pontaA, pontaB: modelo.pontaB }))
       if (!modelo.umaPonta) todas.push(base(item, `${item.id}#B`, editado, bandeira(modelo.pontaB), { pontaA: modelo.pontaB, pontaB: modelo.pontaA }))
@@ -37,7 +40,7 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
       const texto = editado?.linhas ?? modelo.linhas
       for (const n of pavimentos) {
         const linhas = [...texto.map(l => l.replaceAll('{n}', n)), `Pedido ${pedido.numero}`]
-        for (const ponta of ['A', 'B']) todas.push({ ...base(item, `${item.id}#${n}${ponta}`, editado, linhas), linhas, modelo: texto })
+        for (const ponta of modelo.umaPonta ? ['A'] : ['A', 'B']) todas.push({ ...base(item, `${item.id}#${n}${ponta}`, editado, linhas), linhas, modelo: texto })
       }
     } else {
       const { numero, cliente, obra, destino, variante, paradas } = pedido
