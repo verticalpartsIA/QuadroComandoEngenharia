@@ -47,12 +47,12 @@ test('tag longa encolhe a fonte em vez de excedir', () => {
 })
 
 test('etiquetaQuadroZpl calcula largura e altura por tamanho × 12', () => {
-  const d = { numero: 'DEMO-001', destino: 'Rua Exemplo, 100', tensao: 220, potenciaKw: 7.5 }
+  const d = { numero: 'DEMO-001', cliente: 'Cliente', obra: 'Obra', destino: 'Rua Exemplo, 100', tensao: 220, potenciaKw: 7.5 }
   const pequena = etiquetaQuadroZpl(d, { larguraMm: 100, alturaMm: 100 })
   assert.ok(pequena.includes('^PW1200') && pequena.includes('^LL1200'))
   assert.ok(etiquetaQuadroZpl(d, { larguraMm: 150, alturaMm: 150 }).includes('^PW1800'))
   const textos = fds(pequena)
-  assert.ok(textos.includes('DEMO-001') && textos.includes('Rua Exemplo, 100') && textos.some(t => t.includes('220 V') && t.includes('7,5 kW')))
+  assert.ok(textos.includes('PEDIDO DEMO-001') && textos.includes('DESTINO: Rua Exemplo, 100') && textos.some(t => t.includes('220 V') && t.includes('7,5 kW')))
 })
 
 test('caracteres de controle do ZPL não entram no texto', () => {

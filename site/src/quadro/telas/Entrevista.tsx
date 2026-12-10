@@ -13,6 +13,7 @@ export function Entrevista({ onCriado }: { onCriado: (p: Pedido) => void }) {
   const [cliente, setCliente] = useState('')
   const [obra, setObra] = useState('')
   const [destino, setDestino] = useState('')
+  const [paradas, setParadas] = useState('')
   const [casaMaquinas, setCasaMaquinas] = useState(false)
   const [tensao, setTensao] = useState<220 | 380 | 440>(220)
   const [potencia, setPotencia] = useState<typeof POTENCIAS[number]>('7.5')
@@ -31,7 +32,7 @@ export function Entrevista({ onCriado }: { onCriado: (p: Pedido) => void }) {
     evento.preventDefault()
     setErro('')
     try {
-      const pedido = criarPedido(catalogo, { numero, cliente, obra, destino, variante }, store.listar())
+      const pedido = criarPedido(catalogo, { numero, cliente, obra, destino, variante, paradas: Number(paradas) }, store.listar())
       store.salvar(pedido)
       onCriado(pedido)
     } catch (falha) {
@@ -45,6 +46,7 @@ export function Entrevista({ onCriado }: { onCriado: (p: Pedido) => void }) {
     <label>Cliente<input value={cliente} onChange={e => setCliente(e.target.value)} autoComplete="off" /></label>
     <label>Obra<input value={obra} onChange={e => setObra(e.target.value)} autoComplete="off" /></label>
     <label>Destino<input value={destino} onChange={e => setDestino(e.target.value)} autoComplete="off" /></label>
+    <label>Quantidade de paradas<input type="number" min="2" max="30" value={paradas} onChange={e => setParadas(e.target.value)} /></label>
     <label>Casa de máquinas
       <select value={casaMaquinas ? 'sim' : 'nao'} onChange={e => setCasaMaquinas(e.target.value === 'sim')}>
         <option value="nao">Sem casa de máquinas (MRL)</option>

@@ -31,9 +31,17 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
     } else if (modelo.familia === 'fio') {
       todas.push(base(item, `${item.id}#A`, editado, bandeira(modelo.pontaA), { pontaA: modelo.pontaA, pontaB: modelo.pontaB }))
       if (!modelo.umaPonta) todas.push(base(item, `${item.id}#B`, editado, bandeira(modelo.pontaB), { pontaA: modelo.pontaB, pontaB: modelo.pontaA }))
+    } else if (modelo.familia === 'cabo') {
+      // Sem a quantidade de paradas não há como saber quantos cabos de pavimento existem: nada é inventado.
+      const pavimentos = modelo.porParada ? Array.from({ length: pedido.paradas ?? 0 }, (_, i) => String(i + 1)) : ['']
+      const texto = editado?.linhas ?? modelo.linhas
+      for (const n of pavimentos) {
+        const linhas = [...texto.map(l => l.replaceAll('{n}', n)), `Pedido ${pedido.numero}`]
+        for (const ponta of ['A', 'B']) todas.push({ ...base(item, `${item.id}#${n}${ponta}`, editado, linhas), linhas, modelo: texto })
+      }
     } else {
-      const { numero, cliente, destino, variante } = pedido
-      todas.push(base(item, `${item.id}#1`, editado, [numero, cliente, destino, `${variante.tensao} V · ${variante.potenciaKw} kW`]))
+      const { numero, cliente, obra, destino, variante, paradas } = pedido
+      todas.push(base(item, `${item.id}#1`, editado, [numero, cliente, obra, destino, `${variante.tensao} V · ${variante.potenciaKw} kW`, ...(paradas ? [`${paradas} paradas`] : [])]))
     }
   }
   return todas

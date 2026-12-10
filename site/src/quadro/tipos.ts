@@ -2,7 +2,7 @@
 
 export type Variante = { casaMaquinas: boolean; tensao: 220 | 380 | 440; potenciaKw: number }
 
-export type FamiliaEtiqueta = 'componente' | 'fio' | 'quadro'
+export type FamiliaEtiqueta = 'componente' | 'fio' | 'quadro' | 'cabo'
 
 export type PontaFio = { borne: string; componente: string }
 
@@ -11,6 +11,8 @@ export type EtiquetaCatalogo =
   // umaPonta: só a pontaA vira etiqueta (bandeira de destino, uma por terminal).
   | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio; umaPonta?: boolean }
   | { familia: 'quadro' }
+  // Cabo PP: uma etiqueta em cada ponta. porParada repete o par por pavimento; {n} vira o número do pavimento.
+  | { familia: 'cabo'; linhas: string[]; porParada?: boolean }
 
 export type ItemCatalogo = {
   id: string
@@ -57,6 +59,8 @@ export type Pedido = {
   cliente: string
   obra: string
   destino: string
+  // Quantidade de paradas; pedidos antigos não têm.
+  paradas?: number
   variante: Variante
   revisao: number
   chave: string
@@ -68,6 +72,8 @@ export type Pedido = {
 
 export type Etiqueta = {
   id: string
+  // Texto editável quando as linhas impressas são geradas a partir dele (cabos).
+  modelo?: string[]
   itemId: string
   familia: FamiliaEtiqueta
   bloco: string

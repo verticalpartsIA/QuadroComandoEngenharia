@@ -4,7 +4,17 @@ import type { Catalogo, Pedido, Variante } from './tipos.ts'
 const agoraPadrao = () => new Date().toISOString()
 const normalizar = (texto: string) => texto.trim().toUpperCase()
 
-export type DadosPedido = { numero: string; cliente: string; obra: string; destino: string; variante: Variante }
+export type DadosPedido = { numero: string; cliente: string; obra: string; destino: string; variante: Variante; paradas?: number }
+
+export const MINIMO_PARADAS = 2
+export const MAXIMO_PARADAS = 30
+
+export function validarParadas(paradas: number): number {
+  if (!Number.isInteger(paradas) || paradas < MINIMO_PARADAS || paradas > MAXIMO_PARADAS) {
+    throw new Error(`Informe a quantidade de paradas (de ${MINIMO_PARADAS} a ${MAXIMO_PARADAS}).`)
+  }
+  return paradas
+}
 
 export function criarPedido(catalogo: Catalogo, dados: DadosPedido, existentes: Pedido[], agora: () => string = agoraPadrao): Pedido {
   const numero = dados.numero.trim()
@@ -18,10 +28,11 @@ export function criarPedido(catalogo: Catalogo, dados: DadosPedido, existentes: 
   if (existentes.some(p => normalizar(p.numero) === normalizar(numero))) {
     throw new Error(`Já existe um pedido com o número ${numero}.`)
   }
+  const paradas = dados.paradas === undefined ? undefined : validarParadas(dados.paradas)
   const revisao = acharRevisao(catalogo, dados.variante)
   return {
     id: `pedido-${crypto.randomUUID()}`,
-    numero, cliente, obra, destino,
+    numero, cliente, obra, destino, ...(paradas === undefined ? {} : { paradas }),
     variante: dados.variante,
     revisao: revisao.revisao,
     chave: chaveVariante(dados.variante),

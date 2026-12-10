@@ -1,7 +1,7 @@
 import type { Catalogo, ItemCatalogo, Revisao, Variante } from './tipos.ts'
 
 const TENSOES = [220, 380, 440]
-const FAMILIAS = ['componente', 'fio', 'quadro']
+const FAMILIAS = ['componente', 'fio', 'quadro', 'cabo']
 
 export const SEM_LISTA = 'Esta variante ainda não tem lista de peças. Peça à Engenharia para montá-la a partir da variante mais próxima.'
 
