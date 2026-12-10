@@ -1,5 +1,6 @@
 // Geração de ZPL para a Zebra ZT230 (300 dpi, 12 pontos por mm) e plano B em HTML.
 // Constantes de medida ficam aqui para ajuste depois do teste na impressora real.
+import type { Ajuste } from './ajuste.ts'
 import type { Etiqueta } from './tipos.ts'
 
 export const PONTOS_POR_MM = 12
@@ -144,17 +145,41 @@ export function etiquetaZpl(e: Etiqueta, x: number): { zpl: string; excede: bool
   return textoCentral(e, x)
 }
 
+/** Largura da cabeça de impressão da ZT230 (104 mm). Nada sai além dela. */
+const LARGURA_CABECA = 104 * PONTOS_POR_MM
+
+/** Onde cada coluna começa. Sem ajuste, vale a medida teórica do rolo. */
+function geometria(cabo: boolean, ajuste?: Ajuste): { passo: number; inicio: number; largura: number } {
+  const teorica = cabo ? LARGURA_LINHA_CABO : LARGURA_LINHA
+  const passo = ajuste ? Math.round(ajuste.passoMm * PONTOS_POR_MM) : cabo ? LARGURA_CABO + VAO_CABO : LARGURA + VAO
+  const inicio = ajuste ? Math.round(ajuste.deslocamentoMm * PONTOS_POR_MM) : 0
+  const fim = inicio + ((cabo ? COLUNAS_CABO : COLUNAS) - 1) * passo + (cabo ? LARGURA_CABO : LARGURA)
+  return { passo, inicio, largura: ajuste ? Math.min(LARGURA_CABECA, Math.max(teorica, fim)) : teorica }
+}
+
+/** Uma linha de teste: o contorno e o número de cada etiqueta, para conferir o ajuste no rolo. */
+export function testeZpl(cabo: boolean, ajuste: Ajuste): string {
+  const { passo, inicio, largura } = geometria(cabo, ajuste)
+  const [w, h, colunas] = cabo ? [LARGURA_CABO, ALTURA_CABO, COLUNAS_CABO] : [LARGURA, ALTURA, COLUNAS]
+  let corpo = ''
+  for (let i = 0; i < colunas; i++) {
+    const x = inicio + i * passo
+    corpo += `^FO${Math.max(0, x)},0^GB${w},${h},3^FS^FO${Math.max(0, x)},${Math.round(h / 2) - 30}${fonte('N', 60)}^FB${w},1,0,C,0^FD${i + 1}^FS`
+  }
+  return `^XA^MTT^CI28^PW${largura}^LL${h}^LH0,0${corpo}^PQ1,0,1,Y^XZ`
+}
+
 /** Uma linha do rolo: 2 cabos de 30 × 50 mm ou 4 etiquetas de 15 × 25 mm (decide pela primeira etiqueta). */
-export function linhaZpl(grupo: (Etiqueta | null)[]): string {
+export function linhaZpl(grupo: (Etiqueta | null)[], ajuste?: Ajuste): string {
   const primeira = grupo.find(e => e)
   const comp = primeira ? vaiNoRoloDeCabos(primeira) : false
   const colunas = comp ? COLUNAS_CABO : COLUNAS
-  const passo = comp ? LARGURA_CABO + VAO_CABO : LARGURA + VAO
+  const { passo, inicio, largura } = geometria(comp, ajuste)
   let corpo = ''
   grupo.slice(0, colunas).forEach((e, coluna) => {
-    if (e) corpo += etiquetaZpl(e, coluna * passo).zpl
+    if (e) corpo += etiquetaZpl(e, inicio + coluna * passo).zpl
   })
-  return `^XA^MTT^CI28^PW${comp ? LARGURA_LINHA_CABO : LARGURA_LINHA}^LL${comp ? ALTURA_CABO : ALTURA}^LH0,0${corpo}^PQ1,0,1,Y^XZ`
+  return `^XA^MTT^CI28^PW${largura}^LL${comp ? ALTURA_CABO : ALTURA}^LH0,0${corpo}^PQ1,0,1,Y^XZ`
 }
 
 const dasLinhas = (todas: Etiqueta[]) => todas.filter(e => e.familia !== 'quadro')
@@ -171,13 +196,13 @@ function agrupar(todas: Etiqueta[]): { cabos: Etiqueta[][]; fios: Etiqueta[][] }
   return { cabos: emGrupos(lista.filter(vaiNoRoloDeCabos), COLUNAS_CABO), fios: emGrupos(lista.filter(e => !vaiNoRoloDeCabos(e)), COLUNAS) }
 }
 
-const zplDosGrupos = (grupos: Etiqueta[][], colunas: number) =>
-  grupos.map(grupo => linhaZpl([...grupo, ...Array(colunas - grupo.length).fill(null)])).join('\n')
+const zplDosGrupos = (grupos: Etiqueta[][], colunas: number, ajuste?: Ajuste) =>
+  grupos.map(grupo => linhaZpl([...grupo, ...Array(colunas - grupo.length).fill(null)], ajuste)).join('\n')
 
 /** ZPL dos cabos PP, 2 por linha em rolo de 30 × 50 mm (altura × largura). */
-export const cabosZpl = (todas: Etiqueta[]) => zplDosGrupos(agrupar(todas).cabos, COLUNAS_CABO)
+export const cabosZpl = (todas: Etiqueta[], ajuste?: Ajuste) => zplDosGrupos(agrupar(todas).cabos, COLUNAS_CABO, ajuste)
 /** ZPL de fios, componentes e pinos, 4 por linha em rolo de 15 × 25 mm (altura × largura). */
-export const fiosZpl = (todas: Etiqueta[]) => zplDosGrupos(agrupar(todas).fios, COLUNAS)
+export const fiosZpl = (todas: Etiqueta[], ajuste?: Ajuste) => zplDosGrupos(agrupar(todas).fios, COLUNAS, ajuste)
 export const linhasZpl = (todas: Etiqueta[]) => [cabosZpl(todas), fiosZpl(todas)].filter(Boolean).join('\n')
 
 export const MINIMO_QUADRO_MM = 40
