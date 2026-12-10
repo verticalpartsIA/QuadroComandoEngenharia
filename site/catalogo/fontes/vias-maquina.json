@@ -19,5 +19,9 @@
   { "sinal": "203", "quadro": "XB 203", "maquina": "RTD" },
   { "sinal": "202", "quadro": "XB 202", "maquina": "RTD", "id": "xb-202-rtd" },
   { "sinal": "205", "quadro": "XB 205", "maquina": "RRD" },
-  { "sinal": "202", "quadro": "XB 202", "maquina": "RRD", "id": "xb-202-rrd" }
+  { "sinal": "202", "quadro": "XB 202", "maquina": "RRD", "id": "xb-202-rrd" },
+  { "sinal": "301", "quadro": "KCB BD 1", "maquina": "ULS1", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "ULS1", "quadro": "KCB BD 3", "maquina": "ULS1", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "301", "quadro": "KCB BE 1", "maquina": "DLS1", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "DLS1", "quadro": "KCB BE 3", "maquina": "DLS1", "bloco": "vias-caixa-de-corrida" }
 ]

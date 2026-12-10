@@ -7,8 +7,8 @@ import { editarEtiqueta, montarEtiquetas, removerEtiqueta } from '../src/quadro/
 import { cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeCabos } from '../src/quadro/zpl.ts'
 import { dadosFolha } from '../src/quadro/folha.ts'
 
-const r11 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r11.json', import.meta.url), 'utf8')).revisoes
-const catalogo = validarCatalogo({ revisoes: r11 })
+const r12 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r12.json', import.meta.url), 'utf8')).revisoes
+const catalogo = validarCatalogo({ revisoes: r12 })
 const dados = { numero: '001', cliente: 'Cliente X', obra: 'Obra Y', destino: 'Rua Z, 1', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
 const pedido = criarPedido(catalogo, { ...dados, paradas: 5 }, [])
 const todas = montarEtiquetas(pedido, catalogo)
@@ -21,7 +21,7 @@ test('cabos de pavimento: um par de etiquetas (duas pontas) por parada', () => {
 })
 
 test('cabos fixos saem uma vez em cada ponta', () => {
-  for (const id of ['ULS1', 'ULS2', 'DLS1', 'DLS2', 'FLSU', 'FLSD', 'poco-DA', 'poco-DB', 'poco-DC']) assert.equal(doItem(`cabo-${id}`).length, 2, id)
+  for (const id of ['ULS2', 'DLS2', 'FLSU', 'FLSD', 'poco-DA', 'poco-DB', 'poco-DC']) assert.equal(doItem(`cabo-${id}`).length, 2, id)
 })
 
 test('pedido sem paradas não inventa cabos de pavimento', () => {
@@ -50,16 +50,16 @@ test('editar um cabo de pavimento mantém o número de cada andar; remover tira 
 })
 
 test('cabos e pinos do poço ficam só nas etiquetas: fora do progresso e da folha', () => {
-  const campo = r11[0].itens.filter(i => i.soEtiqueta)
-  assert.equal(campo.length, 141)
-  assert.equal(progresso(pedido).total, r11[0].itens.length - 141)
+  const campo = r12[0].itens.filter(i => i.soEtiqueta)
+  assert.equal(campo.length, 151)
+  assert.equal(progresso(pedido).total, r12[0].itens.length - 151)
   const folha = JSON.stringify(dadosFolha(pedido, catalogo))
   assert.ok(!folha.includes('CABO trinco') && !folha.includes('Poço DA:1'))
 })
 
-test('r11: cabos agrupados nos quatro endereços, na ordem da obra', () => {
+test('r12: cabos agrupados nos quatro endereços, na ordem da obra', () => {
   for (const id of ['DBR', 'manobra-AA', 'trinco', 'GTS', 'barreira', 'inspecao-teto', 'MSC']) assert.ok(doItem(`cabo-${id}`).length >= 2, id)
-  for (const id of ['motor', 'encoder', 'freio1', 'freio2', 'sinais', 'limitador-chave', 'limitador-bobinas']) for (const lado of ['qc', 'maquina']) assert.equal(doItem(`cabo-${id}-${lado}`).length, 1, id)
+  for (const id of ['motor', 'encoder', 'freio1', 'freio2', 'sinais', 'limitador-chave', 'limitador-bobinas', 'ULS1', 'DLS1']) for (const lado of ['qc', 'maquina']) assert.equal(doItem(`cabo-${id}-${lado}`).length, 1, id)
   assert.deepEqual([...new Set(cabos.map(e => e.bloco))], ['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'])
   const quantos = bloco => cabos.filter(e => e.bloco === bloco).length
   assert.deepEqual(['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'].map(quantos), [22, 46, 12, 46])
