@@ -43,12 +43,13 @@ export function Instrucoes({ pedido: aberto }: { pedido: Pedido }) {
       </section>
 
       <section>
-        <h2>Máquina de tração: o que vai em cada ponta</h2>
-        {!temVias && <p><strong>Este pedido está numa revisão antiga do catálogo.</strong> Use o botão de atualizar o pedido para ver as vias da máquina.</p>}
+        <h2>Máquina de tração e limitador: o que vai em cada ponta</h2>
+        {!temVias && <p><strong>Este pedido está numa revisão antiga do catálogo.</strong> Use o botão de atualizar o pedido para ver as vias da última altura.</p>}
         <p>Atenção: o fio <b>301</b> aparece três vezes. Não troque um pelo outro: confira o número que vem em <b>DE:</b>.</p>
+        <p>No limitador há dois fios <b>202</b>: um vai à bobina RTD e o outro à RRD. Confira o <b>PARA:</b> (no quadro) ou o <b>DE:</b> (no limitador).</p>
         {cabos.map(c => <table key={c.id}>
           <caption><b>{c.titulo}</b> · {c.explicacao}</caption>
-          <thead><tr><th>Etiqueta</th><th>Cole no lado do QUADRO</th><th>Cole no lado da MÁQUINA</th></tr></thead>
+          <thead><tr><th>Etiqueta</th><th>Cole no lado do QUADRO</th><th>Cole na outra ponta (máquina ou limitador)</th></tr></thead>
           <tbody>
             <tr><th scope="row">Do cabo (30 × 50)</th>
               <td>{c.quadro && <Etiqueta linhas={c.quadro} />}</td>

@@ -12,5 +12,12 @@
   { "sinal": "301", "quadro": "MT 8", "maquina": "COM3" },
   { "sinal": "X22", "quadro": "MT 2", "maquina": "NC2" },
   { "sinal": "301", "quadro": "MT 9", "maquina": "COM1" },
-  { "sinal": "X20", "quadro": "MT 3", "maquina": "PT1" }
+  { "sinal": "X20", "quadro": "MT 3", "maquina": "PT1" },
+  { "sinal": "121", "quadro": "KCB OS 3", "maquina": "CHAVE 1" },
+  { "sinal": "121A", "quadro": "KCB OS 2", "maquina": "CHAVE 2" },
+  { "sinal": "PE", "quadro": "KCB OS 1", "maquina": "CHAVE PE" },
+  { "sinal": "203", "quadro": "XB 203", "maquina": "RTD" },
+  { "sinal": "202", "quadro": "XB 202", "maquina": "RTD", "id": "xb-202-rtd" },
+  { "sinal": "205", "quadro": "XB 205", "maquina": "RRD" },
+  { "sinal": "202", "quadro": "XB 202", "maquina": "RRD", "id": "xb-202-rrd" }
 ]
