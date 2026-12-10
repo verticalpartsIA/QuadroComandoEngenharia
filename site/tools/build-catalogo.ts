@@ -330,7 +330,7 @@ function principal() {
   const arquivoVias = resolve(saida, 'fontes/vias-maquina.json')
   const viasMaquina = existsSync(arquivoVias) ? JSON.parse(readFileSync(arquivoVias, 'utf8')) as ViaMaquina[] : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, revisao: Number(opcao('revisao', '8')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, revisao: Number(opcao('revisao', '9')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
