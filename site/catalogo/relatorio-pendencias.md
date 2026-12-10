@@ -1,10 +1,10 @@
-# Relatório de conferência do catálogo mrl-220v-7.5kw r11
+# Relatório de conferência do catálogo mrl-220v-7.5kw r12
 
 Gerado por `npm run catalogo`. A Engenharia confere item a item antes de o catálogo valer.
 
 ## Resumo
-- Itens no catálogo: 416
-- Itens sem código de peça: 323
+- Itens no catálogo: 426
+- Itens sem código de peça: 333
 - Pendências: 69
 
 ## Como resolver

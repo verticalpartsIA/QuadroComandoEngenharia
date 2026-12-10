@@ -51,6 +51,7 @@ const TITULO_BLOCO: Record<string, string> = {
   'cabos-cabina': 'Topo da cabina (da caixa de inspeção do carro)',
   'cabos-caixa-poco': 'Da caixa de inspeção do poço aos dispositivos',
   'vias-maquina': 'Última altura · vias da máquina e do limitador',
+  'vias-caixa-de-corrida': 'Caixa de corrida · vias da desaceleração',
   'conectores-poco': 'Caixa de inspeção do poço · pinos dos conectores',
   'material-sem-tag': 'VPMP · material por código (nem sempre se imprime)'
 }

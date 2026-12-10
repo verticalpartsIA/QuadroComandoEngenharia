@@ -1,4 +1,4 @@
-// Dados da folha "Como colar as etiquetas": o que vai em cada ponta dos cabos da máquina de tração.
+// Dados da folha "Como colar as etiquetas": o que vai em cada ponta dos cabos com identificação por ponta.
 // Sai das próprias etiquetas do pedido, para a folha nunca divergir do que é impresso.
 import type { Etiqueta } from './tipos.ts'
 
@@ -14,7 +14,9 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'sinais', titulo: 'Micros e térmico', explicacao: 'Micros dos freios e térmico do motor: cabo de 6 vias.', pertence: p => p.de.startsWith('MT ') && !p.sinal.startsWith('ZQ') },
   { id: 'encoder', titulo: 'Encoder', explicacao: 'O cabo vem pronto da máquina: só as etiquetas do cabo, sem etiquetas de via.', pertence: () => false },
   { id: 'limitador-chave', titulo: 'Limitador · chave', explicacao: 'Chave elétrica do limitador de velocidade: cabo de 3 vias.', pertence: p => p.de.startsWith('KCB OS') },
-  { id: 'limitador-bobinas', titulo: 'Limitador · bobinas', explicacao: 'Bobinas de atuação (RTD) e rearme (RRD): cabo de 4 vias.', pertence: p => p.de.startsWith('XB ') }
+  { id: 'limitador-bobinas', titulo: 'Limitador · bobinas', explicacao: 'Bobinas de atuação (RTD) e rearme (RRD): cabo de 4 vias.', pertence: p => p.de.startsWith('XB ') },
+  { id: 'ULS1', titulo: 'Desaceleração de subida', explicacao: 'Micro ULS1, na última parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BD') },
+  { id: 'DLS1', titulo: 'Desaceleração de descida', explicacao: 'Micro DLS1, na primeira parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BE') }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()
@@ -23,7 +25,7 @@ const ponta = (e: Etiqueta): PontaVia => ({ sinal: e.linhas[0] ?? '', de: semPre
 export function cabosDaMaquina(todas: Etiqueta[]): CaboDaMaquina[] {
   // Cada via tem dois itens, "…-qc" e "…-maquina"; o par é o mesmo fio.
   const pares = new Map<string, Partial<Via>>()
-  for (const e of todas.filter(x => x.bloco === 'vias-maquina')) {
+  for (const e of todas.filter(x => x.bloco.startsWith('vias-'))) {
     const achado = e.itemId.match(/^(.*)-(qc|maquina)$/)
     if (!achado) continue
     pares.set(achado[1], { ...pares.get(achado[1]), [achado[2] === 'qc' ? 'quadro' : 'maquina']: ponta(e) })

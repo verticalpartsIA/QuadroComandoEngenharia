@@ -135,7 +135,7 @@ const CODIGO_BLOCO = { NF: 'VPMP-862', NA: 'VPMP-861' } as const
 
 export type CaboPP = { id: string; bloco: string; descricao: string; linhas: string[]; porParada?: boolean; umaPonta?: boolean; aviso?: string }
 // id: só quando o mesmo borne do quadro tem dois fios (os dois 202 do limitador).
-export type ViaMaquina = { sinal: string; quadro: string; maquina: string; id?: string }
+export type ViaMaquina = { sinal: string; quadro: string; maquina: string; id?: string; bloco?: 'vias-caixa-de-corrida' }
 export type PinoPoco = { conector: string; pino: string; sinal: string }
 
 // O desenho de chicote VPB-221 usa o DA com 4 vias; a caixa do poço tem 6 (inclui 122A e 123).
@@ -171,7 +171,7 @@ function itemDoCabo(c: CaboPP): ItemCatalogo {
 function itensDaVia(v: ViaMaquina): ItemCatalogo[] {
   return ([['qc', 'no quadro', v.quadro, v.maquina], ['maquina', 'na máquina', v.maquina, v.quadro]] as const).map(([lado, onde, de, para]) => ({
     id: `via-${v.id ?? slug(v.quadro)}-${lado}`, tag: `Via ${v.sinal} ${de} > ${para}`, descricao: `Via ${v.sinal}, ponta ${onde}: de ${de} para ${para}`,
-    bloco: 'vias-maquina', local: 'Última altura', soEtiqueta: true, codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
+    bloco: v.bloco ?? 'vias-maquina', local: v.bloco ? 'Caixa de corrida' : 'Última altura', soEtiqueta: true, codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
     etiqueta: { familia: 'fio', pontaA: { borne: de, componente: v.sinal }, pontaB: { borne: para, componente: v.sinal }, umaPonta: true, dePara: true }
   }))
 }
@@ -331,7 +331,7 @@ function principal() {
   const arquivoVias = resolve(saida, 'fontes/vias-maquina.json')
   const viasMaquina = existsSync(arquivoVias) ? JSON.parse(readFileSync(arquivoVias, 'utf8')) as ViaMaquina[] : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, revisao: Number(opcao('revisao', '11')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, revisao: Number(opcao('revisao', '12')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
