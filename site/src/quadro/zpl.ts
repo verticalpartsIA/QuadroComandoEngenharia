@@ -20,8 +20,8 @@ const ENTRELINHA = 1.15
 export const ehBlocoWeg = (e: Etiqueta) => e.familia === 'componente' && e.bloco === 'comp-d-botoeira-inspecao'
 /** Altura da letra do tipo (NF/NA) nos blocos WEG: 2,0 mm. A tag do contato chega a 6 mm. */
 const ALTURA_TIPO_WEG = 2 * PONTOS_POR_MM
-/** Etiqueta que vai no rolo de 30 × 50 mm: componente que não é bloco WEG. */
-export const vaiNoRoloDeComponentes = (e: Etiqueta) => e.familia === 'componente' && !ehBlocoWeg(e)
+/** Etiqueta que vai no rolo de 30 × 50 mm: cabo PP ou componente que não é bloco WEG. */
+export const vaiNoRoloDeComponentes = (e: Etiqueta) => e.familia === 'cabo' || (e.familia === 'componente' && !ehBlocoWeg(e))
 const VAO_ENTRE_TEXTOS = 12
 const MARGEM = 6
 const FAIXA_BORNE = 5 * PONTOS_POR_MM // 60
@@ -144,10 +144,34 @@ function textoCentral(e: Etiqueta, x: number): { zpl: string; excede: boolean } 
   return { zpl, excede: !t.cabe || !d.cabe || total() > alto }
 }
 
+/** Linhas de um cabo PP em 30 × 50 mm: a primeira (o que é o cabo) maior, as demais iguais, cada uma na sua linha. */
+function alturasCabo(e: Etiqueta): { linhas: { texto: string; altura: number }[]; excede: boolean } {
+  let excede = false
+  const linhas = e.linhas.map(limpar).filter(Boolean).map((texto, i) => {
+    const a = ajustar(texto, i === 0 ? 60 : 40, LARGURA_COMP - 2 * MARGEM)
+    if (!a.cabe) excede = true
+    return { texto, altura: a.altura }
+  })
+  const total = linhas.reduce((soma, l) => soma + Math.round(l.altura * ENTRELINHA), 0)
+  return { linhas, excede: excede || total > ALTURA_COMP - 2 * MARGEM }
+}
+
+function cabo(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
+  const { linhas, excede } = alturasCabo(e)
+  let y = Math.max(0, Math.round((ALTURA_COMP - linhas.reduce((soma, l) => soma + Math.round(l.altura * ENTRELINHA), 0)) / 2))
+  let zpl = ''
+  for (const l of linhas) {
+    zpl += `^FO${x},${y}${fonte('N', l.altura)}^FB${LARGURA_COMP},1,0,C,0^FD${l.texto}^FS`
+    y += Math.round(l.altura * ENTRELINHA)
+  }
+  return { zpl, excede }
+}
+
 /** Conteúdo de uma etiqueta deslocada `x` pontos: componente em 30 × 50 mm (altura × largura), fio em 15 × 25 mm. A do quadro usa `etiquetaQuadroZpl`. */
 export function etiquetaZpl(e: Etiqueta, x: number): { zpl: string; excede: boolean } {
   if (e.familia === 'quadro') throw new Error('A etiqueta do quadro tem tamanho próprio: use etiquetaQuadroZpl.')
   if (e.familia === 'fio') return bandeira(e, x)
+  if (e.familia === 'cabo') return cabo(e, x)
   if (ehBlocoWeg(e)) return textoCentral(e, x)
   return componente(e, x)
 }
@@ -191,7 +215,9 @@ export const linhasZpl = (todas: Etiqueta[]) => [componentesZpl(todas), fiosZpl(
 
 export const MINIMO_QUADRO_MM = 40
 
-export function etiquetaQuadroZpl(d: { numero: string; destino: string; tensao: number; potenciaKw: number }, tam: { larguraMm: number; alturaMm: number }): string {
+export type DadosQuadro = { numero: string; cliente: string; obra: string; destino: string; tensao: number; potenciaKw: number; paradas?: number }
+
+export function etiquetaQuadroZpl(d: DadosQuadro, tam: { larguraMm: number; alturaMm: number }): string {
   const larguraMm = Math.max(MINIMO_QUADRO_MM, tam.larguraMm)
   const alturaMm = Math.max(MINIMO_QUADRO_MM, tam.alturaMm)
   const w = Math.round(larguraMm * PONTOS_POR_MM)
@@ -201,19 +227,20 @@ export function etiquetaQuadroZpl(d: { numero: string; destino: string; tensao: 
   const f = (pontos: number) => Math.max(FONTE_MINIMA, Math.round(pontos * kf))
   const margem = Math.round(60 * (larguraMm / 100))
   const util = w - 2 * margem
-  const numero = limpar(d.numero)
-  const destino = limpar(d.destino)
   const potencia = String(d.potenciaKw).replace('.', ',')
-  const n = ajustarGrande(numero, f(200), util)
-  const dest = ajustarGrande(destino, f(64), util)
-  const campo = (y: number, altura: number, texto: string) => `^FO${margem},${Math.min(y, h - altura)}${fonte('N', altura)}^FB${util},1,0,L,0^FD${texto}^FS`
+  const campo = (y: number, maxima: number, texto: string) => {
+    const altura = ajustarGrande(texto, f(maxima), util)
+    return `^FO${margem},${Math.min(Math.round(y * ky), h - altura)}${fonte('N', altura)}^FB${util},1,0,L,0^FD${texto}^FS`
+  }
   return `^XA^MTT^CI28^PW${w}^LL${h}^LH0,0`
-    + campo(Math.round(60 * ky), f(70), 'VERTICALPARTS')
-    + campo(Math.round(300 * ky), f(36), 'PEDIDO')
-    + campo(Math.round(350 * ky), n, numero)
-    + campo(Math.round(650 * ky), f(36), 'DESTINO')
-    + campo(Math.round(700 * ky), dest, destino)
-    + campo(Math.round(950 * ky), f(72), `${d.tensao} V · ${potencia} kW`)
+    + campo(60, 70, 'VERTICALPARTS')
+    + campo(190, 130, `PEDIDO ${limpar(d.numero)}`)
+    + campo(400, 56, `CLIENTE: ${limpar(d.cliente)}`)
+    + campo(500, 56, `OBRA: ${limpar(d.obra)}`)
+    + campo(600, 56, `DESTINO: ${limpar(d.destino)}`)
+    + campo(680, 36, 'QUADRO DE COMANDO')
+    + campo(760, 80, `${d.tensao} V · ${potencia} kW`)
+    + campo(880, 80, d.paradas ? `${d.paradas} PARADAS` : 'PARADAS: ____')
     + '^PQ1,0,1,Y^XZ'
 }
 
@@ -233,6 +260,10 @@ function celula(e: Etiqueta): string {
     const b = ajustar(limpar(borne), 44, ALTURA - 2 * MARGEM)
     const c = ajustar(limpar(nome), 48, LARGURA - 2 * FAIXA_BORNE - 2 * MARGEM)
     return `<div class="et f"><span class="borne ${classeFonte(b.altura)}">${esc(borne)}</span><span class="meio ${classeFonte(c.altura)}">${esc(nome)}</span><span class="borne d ${classeFonte(b.altura)}">${esc(borne)}</span></div>`
+  }
+  if (e.familia === 'cabo') {
+    const linhas = alturasCabo(e).linhas.map((l, i) => { const m = i === 0 ? 'b' : 'small'; return `<${m} class="${classeFonte(l.altura)}">${esc(l.texto)}</${m}>` })
+    return `<div class="et c">${linhas.join('')}</div>`
   }
   if (ehBlocoWeg(e)) {
     const [tag = '', ...resto] = e.linhas.map(limpar).filter(Boolean)

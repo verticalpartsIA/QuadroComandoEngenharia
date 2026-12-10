@@ -46,7 +46,7 @@ test('I3: o CSS publicado é exatamente o que o plano B referencia', () => {
 })
 
 test('I5: etiqueta do quadro personalizada cabe na altura e nunca passa de 2 mm', () => {
-  const d = { numero: 'DEMO-001', destino: 'Rua Exemplo, 100', tensao: 220, potenciaKw: 7.5 }
+  const d = { numero: 'DEMO-001', cliente: 'Cliente', obra: 'Obra', destino: 'Rua Exemplo, 100', tensao: 220, potenciaKw: 7.5 }
   for (const [w, h] of [[100, 50], [60, 60], [150, 150], [100, 100]]) {
     const zpl = etiquetaQuadroZpl(d, { larguraMm: w, alturaMm: h })
     const altura = h * 12

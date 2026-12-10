@@ -40,7 +40,7 @@ test('o fio KY4:12 gera duas etiquetas-bandeira, uma por ponta, com o componente
 test('a etiqueta do quadro traz pedido, cliente, destino, tensão e potência', () => {
   const c = catalogo()
   const quadro = montarEtiquetas(novoPedido(c), c).find(e => e.familia === 'quadro')
-  assert.deepEqual(quadro.linhas, ['DEMO-001', 'Cliente de teste', 'Rua Exemplo, 100', '220 V · 7.5 kW'])
+  assert.deepEqual(quadro.linhas, ['DEMO-001', 'Cliente de teste', 'Obra de teste', 'Rua Exemplo, 100', '220 V · 7.5 kW'])
 })
 
 test('quantidade 3 de um componente gera 3 etiquetas com ids diferentes', () => {

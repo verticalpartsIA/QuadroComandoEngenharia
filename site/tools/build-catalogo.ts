@@ -133,9 +133,47 @@ const VEM_COM_A_PLACA: Record<string, string> = {
 const ATUADORES_SUBSTITUIDOS = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
 const CODIGO_BLOCO = { NF: 'VPMP-862', NA: 'VPMP-861' } as const
 
-type Entrada = { destinosBotoeira?: DestinoBotoeira[]; blocosBotoeira?: BlocoBotoeira[]; variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; revisao: number; agora?: () => string }
+export type CaboPP = { id: string; bloco: string; descricao: string; linhas: string[]; porParada?: boolean; aviso?: string }
+export type PinoPoco = { conector: string; pino: string; sinal: string }
 
-export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fios = [], blocosBotoeira = [], destinosBotoeira = [], revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
+// O desenho de chicote VPB-221 usa o DA com 4 vias; a caixa do poço tem 6 (inclui 122A e 123).
+const AVISO_PINO: Record<string, string> = {
+  'DA:3': 'A caixa do poço usa DA de 6 vias; o chicote VPB-221 foi desenhado com 4, sem o 122A. Confira antes de ligar.',
+  'DA:5': 'A caixa do poço usa DA de 6 vias; o chicote VPB-221 foi desenhado com 4, sem o 123. Confira antes de ligar.',
+  'PT3:11': 'Opcional.', 'PT3:12': 'Opcional.'
+}
+
+/** Uma linha por pino ligado: conector|pino|sinal. Cavidade vazia não entra. */
+export function lerConectoresPoco(texto: string): PinoPoco[] {
+  return texto.split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).map(l => {
+    const [conector, pino, sinal] = l.split('|').map(c => c.trim())
+    if (!conector || !pino || !sinal) throw new Error(`Linha de conector do poço incompleta: ${l}`)
+    return { conector, pino, sinal }
+  })
+}
+
+function itemDoCabo(c: CaboPP): ItemCatalogo {
+  return {
+    id: `cabo-${c.id}`, tag: `CABO ${c.id}`, descricao: c.descricao, bloco: c.bloco, local: c.bloco === 'cabos-poco' ? 'Poço' : 'Caixa de corrida', soEtiqueta: true, codigoPeca: null, quantidade: 1,
+    tipo: c.porParada ? 'variavel' : 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null, ...(c.aviso ? { aviso: c.aviso } : {}),
+    etiqueta: { familia: 'cabo', linhas: c.linhas, ...(c.porParada ? { porParada: true } : {}) }
+  }
+}
+
+function itemDoPino(p: PinoPoco): ItemCatalogo {
+  const borne = `${p.conector}:${p.pino}`
+  const ponta = { borne, componente: p.sinal }
+  const aviso = AVISO_PINO[borne]
+  return {
+    id: `poco-${slug(p.conector)}-${p.pino}`, tag: `Poço ${borne}`, descricao: `Caixa de inspeção do poço, conector ${p.conector} pino ${p.pino}: ${p.sinal}`,
+    bloco: 'conectores-poco', local: 'Poço', soEtiqueta: true, codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
+    ...(aviso ? { aviso } : {}), etiqueta: { familia: 'fio', pontaA: ponta, pontaB: ponta, umaPonta: true }
+  }
+}
+
+type Entrada = { destinosBotoeira?: DestinoBotoeira[]; blocosBotoeira?: BlocoBotoeira[]; variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; cabos?: CaboPP[]; conectoresPoco?: PinoPoco[]; revisao: number; agora?: () => string }
+
+export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fios = [], blocosBotoeira = [], destinosBotoeira = [], cabos = [], conectoresPoco = [], revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
   const pendencias: string[] = []
   const porCodigo = new Map<string, Material>()
   for (const m of materiais) {
@@ -149,7 +187,7 @@ export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fi
   }
   const reivindicados = new Set<string>()
   const itens: ItemCatalogo[] = [{
-    id: 'quadro', tag: 'QDC', descricao: 'Etiqueta do quadro (pedido, destino, tensão e potência)', bloco: 'quadro', local: 'Quadro',
+    id: 'quadro', tag: 'QDC', descricao: 'Etiqueta do quadro (pedido, cliente, obra, destino, tensão, potência e paradas)', bloco: 'quadro', local: 'Quadro',
     codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'csv', conferidoPor: null, conferidoEm: null, etiqueta: { familia: 'quadro' }
   }]
   for (const parte of partes.filter(p => p.local === 'Control cabinat' && !(blocosBotoeira.length && ATUADORES_SUBSTITUIDOS.has(p.tag)))) {
@@ -209,6 +247,7 @@ export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fi
     })
   }
   itens.push(...fios.map(itemDoFio))
+  itens.push(...cabos.map(itemDoCabo), ...conectoresPoco.map(itemDoPino))
   return { revisao: { chave: chaveVariante(variante), variante, revisao, diagrama: 'ZL', publicadaEm: agora(), itens }, pendencias }
 }
 
@@ -269,8 +308,12 @@ function principal() {
   const blocosBotoeira = existsSync(arquivoBlocos) ? lerBlocosBotoeira(readFileSync(arquivoBlocos, 'utf8')) : []
   const arquivoDestinos = resolve(saida, 'fontes/botoeira-inspecao-destinos.txt')
   const destinosBotoeira = existsSync(arquivoDestinos) ? lerDestinosBotoeira(readFileSync(arquivoDestinos, 'utf8'), blocosBotoeira) : []
+  const arquivoCabos = resolve(saida, 'fontes/cabos-pp.json')
+  const cabos = existsSync(arquivoCabos) ? JSON.parse(readFileSync(arquivoCabos, 'utf8')) as CaboPP[] : []
+  const arquivoPoco = resolve(saida, 'fontes/conectores-poco.txt')
+  const conectoresPoco = existsSync(arquivoPoco) ? lerConectoresPoco(readFileSync(arquivoPoco, 'utf8')) : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, revisao: Number(opcao('revisao', '4')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, revisao: Number(opcao('revisao', '5')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')

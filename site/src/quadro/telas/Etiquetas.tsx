@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuadro } from '../app.tsx'
+import { MAXIMO_PARADAS, MINIMO_PARADAS, validarParadas } from '../pedido.ts'
 import { blocosDe, editarEtiqueta, montarEtiquetas, removerEtiqueta, selecionar } from '../etiquetas.ts'
 import { enviarZpl, escolherParaStatus, imprimirPlanoB, listarImpressoras, pedirStatus } from '../impressao.ts'
 import { explicarStatus, lerStatusHS, medidaEtiqueta } from '../status-zebra.ts'
@@ -14,7 +15,7 @@ const lerRolo = () => { try { return acharRolo(localStorage.getItem(CHAVE_ROLO) 
 type Tamanho = keyof typeof TAMANHOS | 'outro'
 type Alvo = 'componentes' | 'fios' | 'quadro'
 
-const NOME_ALVO: Record<Alvo, string> = { componentes: 'componentes (rolo 30 × 50 mm)', fios: 'fios (rolo 15 × 25 mm)', quadro: 'etiqueta do quadro' }
+const NOME_ALVO: Record<Alvo, string> = { componentes: 'componentes e cabos (rolo 30 × 50 mm)', fios: 'fios (rolo 15 × 25 mm)', quadro: 'etiqueta do quadro' }
 
 const TITULO_BLOCO: Record<string, string> = {
   quadro: 'Etiqueta do quadro',
@@ -36,6 +37,10 @@ const TITULO_BLOCO: Record<string, string> = {
   'fios-5-24vcc': 'Fios 5 · 24 VCC',
   'fios-6-botoeira': 'Fios 6 · botoeira',
   'fios-7-can-jumpers': 'Fios 7 · CAN e jumpers',
+  'cabos-pavimento': 'Cabos PP · portas e botoeiras de pavimento (30 × 50)',
+  'cabos-fim-de-curso': 'Cabos PP · desaceleração e limites (30 × 50)',
+  'cabos-poco': 'Cabos PP · quadro → caixa de inspeção do poço (30 × 50)',
+  'conectores-poco': 'Caixa de inspeção do poço · pinos dos conectores (15 × 25)',
   'material-sem-tag': 'VPMP · material por código (nem sempre se imprime)'
 }
 
@@ -50,10 +55,12 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [pedido, setPedido] = useState<Pedido>(() => store.listar().find(p => p.id === aberto.id) ?? aberto)
   const todas = useMemo(() => montarEtiquetas(pedido, catalogo), [pedido, catalogo])
   const daLinha = useMemo(() => todas.filter(e => e.familia !== 'quadro'), [todas])
-  // Material de consumo (terminal, abraçadeira, metro de cabo) começa desmarcado para não gastar rolo à toa.
-  const [desmarcadas, setDesmarcadas] = useState<Set<string>>(() => new Set(daLinha.map(e => e.id)))
+  // Tudo começa desmarcado para não gastar rolo à toa, inclusive o que surgir ao informar as paradas.
+  const [selecionadas, setSelecionadas] = useState<Set<string>>(() => new Set())
+  const [paradas, setParadas] = useState(String(pedido.paradas ?? ''))
+  const [erroParadas, setErroParadas] = useState<string | null>(null)
   const [comQuadro, setComQuadro] = useState(false)
-  const [tamanho, setTamanho] = useState<Tamanho>('100')
+  const [tamanho, setTamanho] = useState<Tamanho>('150')
   const [rolo, setRolo] = useState(lerRolo)
   const [status, setStatus] = useState<{ linhas: string[]; bruto: string } | null>(null)
   const [outro, setOutro] = useState({ larguraMm: 100, alturaMm: 100 })
@@ -63,7 +70,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [aviso, setAviso] = useState<string | null>(null)
   const [editando, setEditando] = useState<{ itemId: string; texto: string; nota: string } | null>(null)
 
-  const marcadas = daLinha.filter(e => !desmarcadas.has(e.id))
+  const marcadas = daLinha.filter(e => selecionadas.has(e.id))
   const marcadasComp = marcadas.filter(vaiNoRoloDeComponentes)
   const marcadasFios = marcadas.filter(e => !vaiNoRoloDeComponentes(e))
   const medida = tamanho === 'outro' ? outro : TAMANHOS[tamanho]
@@ -71,9 +78,9 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const pendentes = marcadas.filter(e => e.pendente)
   const blocos = blocosDe(daLinha)
 
-  const alternar = (ids: string[], ligar: boolean) => setDesmarcadas(atual => {
+  const alternar = (ids: string[], ligar: boolean) => setSelecionadas(atual => {
     const novo = new Set(atual)
-    for (const id of ids) ligar ? novo.delete(id) : novo.add(id)
+    for (const id of ids) ligar ? novo.add(id) : novo.delete(id)
     return novo
   })
   const gravar = (novo: Pedido, itemId: string, nota: string, o: string) => {
@@ -89,10 +96,16 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
     gravar(editarEtiqueta(pedido, editando.itemId, linhas), editando.itemId, editando.nota, 'Etiqueta editada')
     setEditando(null)
   }
+  const salvarParadas = () => {
+    try {
+      const novo = { ...pedido, paradas: validarParadas(Number(paradas)) }
+      store.salvar(novo); setPedido(novo); setErroParadas(null)
+    } catch (e) { setErroParadas(e instanceof Error ? e.message : String(e)) }
+  }
   const remover = (e: Etiqueta) => gravar(removerEtiqueta(pedido, e.itemId), e.itemId, 'etiqueta removida da impressão', 'Removida')
 
   const quadro = todas.find(e => e.familia === 'quadro')
-  const zplQuadro = () => etiquetaQuadroZpl({ numero: pedido.numero, destino: pedido.destino, tensao: pedido.variante.tensao, potenciaKw: pedido.variante.potenciaKw }, medida)
+  const zplQuadro = () => etiquetaQuadroZpl({ numero: pedido.numero, cliente: pedido.cliente, obra: pedido.obra, destino: pedido.destino, tensao: pedido.variante.tensao, potenciaKw: pedido.variante.potenciaKw, paradas: pedido.paradas }, medida)
   // Componentes (30 × 50 mm), fios (15 × 25 mm) e quadro usam rolos diferentes: cada um é um trabalho de impressão.
   const zplDe = (alvo: Alvo) => alvo === 'componentes' ? componentesZpl(marcadasComp) : alvo === 'fios' ? fiosZpl(marcadasFios) : zplQuadro()
 
@@ -157,6 +170,15 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   }
 
   return <div className="quadros-etiquetas">
+    <section className="quadros-cartao">
+      <div className="quadros-assinaturas">
+        <label>Quantidade de paradas<input type="number" min={MINIMO_PARADAS} max={MAXIMO_PARADAS} value={paradas} onChange={e => setParadas(e.target.value)} /></label>
+        <button className="quadros-secundario" onClick={salvarParadas}>Salvar paradas</button>
+      </div>
+      {!pedido.paradas && <p className="quadros-aviso" role="status">Informe as paradas: sem elas os cabos das portas e botoeiras de pavimento não aparecem.</p>}
+      {erroParadas && <p className="quadros-erro" role="alert">{erroParadas}</p>}
+    </section>
+
     <section className="quadros-cartao quadros-selecao-fixa">
       <span className="quadros-eyebrow">Seleção</span><h2>O que imprimir</h2>
       <p className="muted">Marque os blocos que quer imprimir. Selecionadas: {marcadas.length + (comQuadro && quadro ? 1 : 0)} etiqueta(s).</p>
@@ -167,7 +189,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       <div className="quadros-grade-blocos">
         {blocos.map(b => {
           const ids = daLinha.filter(e => e.bloco === b.bloco).map(e => e.id)
-          const ligadas = ids.filter(id => !desmarcadas.has(id)).length
+          const ligadas = ids.filter(id => selecionadas.has(id)).length
           return <MarcaBloco key={b.bloco} titulo={TITULO_BLOCO[b.bloco] ?? b.bloco} ligadas={ligadas} total={b.total} onChange={ligar => alternar(ids, ligar)} />
         })}
         {quadro && <label className="quadros-marca"><input type="checkbox" checked={comQuadro} onChange={e => setComQuadro(e.target.checked)} /> Etiqueta do quadro (1)</label>}
@@ -176,19 +198,19 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
 
     <section className="quadros-cartao">
       <span className="quadros-eyebrow">Etiquetas</span><h2>{marcadas.length} de {daLinha.length} marcadas</h2>
-      {blocos.filter(b => daLinha.some(e => e.bloco === b.bloco && !desmarcadas.has(e.id))).map(b => <div key={b.bloco}>
+      {blocos.filter(b => daLinha.some(e => e.bloco === b.bloco && selecionadas.has(e.id))).map(b => <div key={b.bloco}>
         <h3 className="quadros-titulo-bloco">{TITULO_BLOCO[b.bloco] ?? b.bloco}</h3>
       <ul className="quadros-lista-etiquetas">
         {daLinha.filter(e => e.bloco === b.bloco).map(e => {
           const ex = etiquetaZpl(e, 0).excede
           return <li key={e.id}>
-            <label><input type="checkbox" checked={!desmarcadas.has(e.id)} onChange={ev => alternar([e.id], ev.target.checked)} />
+            <label><input type="checkbox" checked={selecionadas.has(e.id)} onChange={ev => alternar([e.id], ev.target.checked)} />
               <b>{e.linhas[0]}</b> <span className="muted">{e.linhas.slice(1).join(' · ')}</span>{e.endereco && <span className="muted"> · {e.endereco}</span>}</label>
             {e.pendente && <span className="quadros-selo-pendente">PENDENTE</span>}
             {e.aviso && <span className="quadros-selo-pendente" title={e.aviso}>CONFERIR</span>}
             {ex && <span className="quadros-selo-pendente">EXCEDE</span>}
             {e.editada && <span className="muted">editada</span>}
-            <button className="quadros-link" onClick={() => setEditando({ itemId: e.itemId, texto: e.linhas.join('\n'), nota: '' })}>Editar</button>
+            <button className="quadros-link" onClick={() => setEditando({ itemId: e.itemId, texto: (e.modelo ?? e.linhas).join('\n'), nota: '' })}>Editar</button>
             <button className="quadros-link" onClick={() => remover(e)}>Remover</button>
           </li>
         })}
@@ -196,6 +218,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       {!marcadas.length && <p className="muted">Marque um ou mais blocos acima para ver as etiquetas.</p>}
       {editando && <div className="quadros-cartao" role="group" aria-label="Editar etiqueta">
         <label>Texto (uma linha por linha da etiqueta)<textarea rows={4} value={editando.texto} onChange={e => setEditando({ ...editando, texto: e.target.value })} /></label>
+        {editando.texto.includes('{n}') && <p className="muted">Deixe o {'{n}'} no texto: ele vira o número de cada pavimento.</p>}
         <label>Por que mudou? (vira observação para a Engenharia)<input value={editando.nota} onChange={e => setEditando({ ...editando, nota: e.target.value })} /></label>
         <button className="quadros-primario" onClick={salvarEdicao}>Salvar etiqueta</button>{' '}
         <button className="quadros-link" onClick={() => setEditando(null)}>Cancelar</button>
@@ -203,7 +226,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
     </section>
 
     <section className="quadros-cartao">
-      <span className="quadros-eyebrow">Pré-visualização</span><h2>Como sai no rolo (componentes 30 × 50 mm, 2 por linha · fios 15 × 25 mm, 4 por linha; altura × largura)</h2>
+      <span className="quadros-eyebrow">Pré-visualização</span><h2>Como sai no rolo (componentes e cabos 30 × 50 mm, 2 por linha · fios 15 × 25 mm, 4 por linha; altura × largura)</h2>
       <iframe title="Pré-visualização das etiquetas" className="quadros-previa" srcDoc={paginasHtml(marcadas)} />
     </section>
 
@@ -241,7 +264,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       <p className="muted">Envia largura, comprimento, sensor de espaço entre etiquetas e ribbon, e calibra o sensor. Faça isso ao trocar de rolo.</p>
       <p className="muted">Componentes, fios e etiqueta do quadro usam rolos diferentes: imprima um grupo, troque o rolo e imprima o próximo.</p>
       <div className="quadros-assinaturas">
-        <button className="quadros-primario" disabled={!marcadasComp.length} onClick={() => imprimir('componentes')}>Imprimir componentes · rolo 30 × 50 ({marcadasComp.length})</button>
+        <button className="quadros-primario" disabled={!marcadasComp.length} onClick={() => imprimir('componentes')}>Imprimir componentes e cabos · rolo 30 × 50 ({marcadasComp.length})</button>
         <button className="quadros-primario" disabled={!marcadasFios.length} onClick={() => imprimir('fios')}>Imprimir fios · rolo 15 × 25 ({marcadasFios.length})</button>
         {quadro && comQuadro && <button className="quadros-primario" onClick={() => imprimir('quadro')}>Imprimir etiqueta do quadro (1)</button>}
       </div>

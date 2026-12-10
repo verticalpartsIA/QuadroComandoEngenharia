@@ -1,0 +1,71 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { validarCatalogo } from '../src/quadro/catalogo.ts'
+import { criarPedido, progresso } from '../src/quadro/pedido.ts'
+import { editarEtiqueta, montarEtiquetas, removerEtiqueta } from '../src/quadro/etiquetas.ts'
+import { componentesZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeComponentes } from '../src/quadro/zpl.ts'
+import { dadosFolha } from '../src/quadro/folha.ts'
+
+const r5 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r5.json', import.meta.url), 'utf8')).revisoes
+const catalogo = validarCatalogo({ revisoes: r5 })
+const dados = { numero: '001', cliente: 'Cliente X', obra: 'Obra Y', destino: 'Rua Z, 1', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
+const pedido = criarPedido(catalogo, { ...dados, paradas: 5 }, [])
+const todas = montarEtiquetas(pedido, catalogo)
+const cabos = todas.filter(e => e.familia === 'cabo')
+const doItem = id => cabos.filter(e => e.itemId === id)
+
+test('cabos de pavimento: um par de etiquetas (duas pontas) por parada', () => {
+  for (const id of ['cabo-trinco', 'cabo-botoeira']) assert.equal(doItem(id).length, 10, id)
+  assert.deepEqual(doItem('cabo-trinco')[4].linhas, ['TRINCO · PAVIMENTO 3', 'PP 3 × 0,75 mm²', 'DE: QUADRO BA', 'PARA: PORTA 3DS', 'Pedido 001'])
+})
+
+test('cabos fixos saem uma vez em cada ponta', () => {
+  for (const id of ['ULS1', 'ULS2', 'DLS1', 'DLS2', 'FLSU', 'FLSD', 'poco-DA', 'poco-DB', 'poco-DC']) assert.equal(doItem(`cabo-${id}`).length, 2, id)
+})
+
+test('pedido sem paradas não inventa cabos de pavimento', () => {
+  const sem = montarEtiquetas(criarPedido(catalogo, dados, []), catalogo)
+  assert.equal(sem.filter(e => e.itemId === 'cabo-trinco').length, 0)
+  assert.equal(sem.filter(e => e.itemId === 'cabo-FLSU').length, 2)
+})
+
+test('paradas fora de 2 a 30 são recusadas', () => {
+  for (const paradas of [0, 1, 31, 2.5, NaN]) assert.throws(() => criarPedido(catalogo, { ...dados, paradas }, []), /paradas/)
+})
+
+test('cabo vai no rolo 30 × 50 e pino do poço no 15 × 25, sem texto que não caiba', () => {
+  const pinos = todas.filter(e => e.bloco === 'conectores-poco')
+  assert.equal(pinos.length, 37)
+  assert.ok(cabos.every(vaiNoRoloDeComponentes) && !pinos.some(vaiNoRoloDeComponentes))
+  assert.deepEqual([...cabos, ...pinos].filter(e => etiquetaZpl(e, 0).excede).map(e => e.id), [])
+  assert.ok(componentesZpl(cabos).includes('^PW1212^LL360'))
+  assert.ok(fiosZpl(pinos).includes('^PW1236^LL180'))
+})
+
+test('editar um cabo de pavimento mantém o número de cada andar; remover tira o item', () => {
+  const editado = montarEtiquetas(editarEtiqueta(pedido, 'cabo-trinco', ['PORTA {n}']), catalogo).filter(e => e.itemId === 'cabo-trinco')
+  assert.deepEqual([editado[0].linhas[0], editado[9].linhas[0]], ['PORTA 1', 'PORTA 5'])
+  assert.equal(montarEtiquetas(removerEtiqueta(pedido, 'cabo-trinco'), catalogo).filter(e => e.itemId === 'cabo-trinco').length, 0)
+})
+
+test('cabos e pinos do poço ficam só nas etiquetas: fora do progresso e da folha', () => {
+  const campo = r5[0].itens.filter(i => i.soEtiqueta)
+  assert.equal(campo.length, 48)
+  assert.equal(progresso(pedido).total, r5[0].itens.length - 48)
+  const folha = JSON.stringify(dadosFolha(pedido, catalogo))
+  assert.ok(!folha.includes('CABO trinco') && !folha.includes('Poço DA:1'))
+})
+
+test('DA 122A e 123 pedem conferência', () => {
+  assert.deepEqual(todas.filter(e => /^poco-da-/.test(e.itemId) && e.aviso).map(e => e.itemId), ['poco-da-3', 'poco-da-5'])
+})
+
+test('etiqueta do quadro leva cliente, obra, tensão, potência e paradas, dentro da etiqueta em qualquer tamanho', () => {
+  for (const lado of [40, 100, 150]) {
+    const zpl = etiquetaQuadroZpl({ ...dados, tensao: 220, potenciaKw: 7.5, paradas: 5 }, { larguraMm: lado, alturaMm: lado })
+    for (const texto of ['CLIENTE: Cliente X', 'OBRA: Obra Y', '220 V · 7,5 kW', '5 PARADAS']) assert.ok(zpl.includes(texto), texto)
+    const campos = [...zpl.matchAll(/\^FO\d+,(\d+)\^A0N,(\d+),/g)].map(m => ({ y: +m[1], h: +m[2] }))
+    campos.forEach((c, i) => assert.ok(c.y + c.h <= (campos[i + 1]?.y ?? lado * 12), `sobreposição em ${lado} mm, campo ${i}`))
+  }
+})

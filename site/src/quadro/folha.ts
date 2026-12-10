@@ -9,7 +9,7 @@ export type DadosFolha = { bloqueada: boolean; motivos: string[]; linhas: LinhaF
 export function dadosFolha(pedido: Pedido, catalogo: Catalogo): DadosFolha {
   const revisao = acharRevisao(catalogo, pedido.variante, pedido.revisao)
   const motivos = pendencias(pedido, catalogo)
-  const linhas = revisao.itens.map(item => {
+  const linhas = revisao.itens.filter(item => !item.soEtiqueta).map(item => {
     const doPedido = pedido.itens.find(i => i.itemId === item.id)
     const codigo = item.codigoPeca ?? (item.etiqueta.familia === 'componente' ? 'PENDENTE' : '—')
     return { feito: doPedido?.feito ?? false, tag: item.tag, descricao: item.descricao, endereco: item.endereco ?? '—', codigoPeca: codigo, observacao: doPedido?.observacao ?? '' }
