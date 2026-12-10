@@ -218,6 +218,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       {!marcadas.length && <p className="muted">Marque um ou mais blocos acima para ver as etiquetas.</p>}
       {editando && <div className="quadros-cartao" role="group" aria-label="Editar etiqueta">
         <label>Texto (uma linha por linha da etiqueta)<textarea rows={4} value={editando.texto} onChange={e => setEditando({ ...editando, texto: e.target.value })} /></label>
+        {editando.texto.includes('{n}') && <p className="muted">Deixe o {'{n}'} no texto: ele vira o número de cada pavimento.</p>}
         <label>Por que mudou? (vira observação para a Engenharia)<input value={editando.nota} onChange={e => setEditando({ ...editando, nota: e.target.value })} /></label>
         <button className="quadros-primario" onClick={salvarEdicao}>Salvar etiqueta</button>{' '}
         <button className="quadros-link" onClick={() => setEditando(null)}>Cancelar</button>

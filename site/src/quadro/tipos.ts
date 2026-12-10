@@ -31,6 +31,8 @@ export type ItemCatalogo = {
   fonte: 'zl' | 'jh' | 'csv' | 'conexoes' | 'botoeira'
   conferidoPor: string | null
   conferidoEm: string | null
+  // Material de campo (cabo PP, pino da caixa do poço): só vira etiqueta; fica fora do checklist, do progresso e da folha.
+  soEtiqueta?: boolean
   etiqueta: EtiquetaCatalogo
 }
 
@@ -51,6 +53,7 @@ export type ItemPedido = {
   feitoEm: string | null
   observacao: string
   etiquetaEditada: { linhas: string[] | null; removida: boolean }
+  soEtiqueta?: boolean
 }
 
 export type Pedido = {

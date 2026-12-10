@@ -2,9 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { validarCatalogo } from '../src/quadro/catalogo.ts'
-import { criarPedido } from '../src/quadro/pedido.ts'
+import { criarPedido, progresso } from '../src/quadro/pedido.ts'
 import { editarEtiqueta, montarEtiquetas, removerEtiqueta } from '../src/quadro/etiquetas.ts'
 import { componentesZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeComponentes } from '../src/quadro/zpl.ts'
+import { dadosFolha } from '../src/quadro/folha.ts'
 
 const r5 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r5.json', import.meta.url), 'utf8')).revisoes
 const catalogo = validarCatalogo({ revisoes: r5 })
@@ -46,6 +47,14 @@ test('editar um cabo de pavimento mantém o número de cada andar; remover tira 
   const editado = montarEtiquetas(editarEtiqueta(pedido, 'cabo-trinco', ['PORTA {n}']), catalogo).filter(e => e.itemId === 'cabo-trinco')
   assert.deepEqual([editado[0].linhas[0], editado[9].linhas[0]], ['PORTA 1', 'PORTA 5'])
   assert.equal(montarEtiquetas(removerEtiqueta(pedido, 'cabo-trinco'), catalogo).filter(e => e.itemId === 'cabo-trinco').length, 0)
+})
+
+test('cabos e pinos do poço ficam só nas etiquetas: fora do progresso e da folha', () => {
+  const campo = r5[0].itens.filter(i => i.soEtiqueta)
+  assert.equal(campo.length, 48)
+  assert.equal(progresso(pedido).total, r5[0].itens.length - 48)
+  const folha = JSON.stringify(dadosFolha(pedido, catalogo))
+  assert.ok(!folha.includes('CABO trinco') && !folha.includes('Poço DA:1'))
 })
 
 test('DA 122A e 123 pedem conferência', () => {

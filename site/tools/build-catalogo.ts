@@ -154,7 +154,7 @@ export function lerConectoresPoco(texto: string): PinoPoco[] {
 
 function itemDoCabo(c: CaboPP): ItemCatalogo {
   return {
-    id: `cabo-${c.id}`, tag: `CABO ${c.id}`, descricao: c.descricao, bloco: c.bloco, local: 'Poço', codigoPeca: null, quantidade: 1,
+    id: `cabo-${c.id}`, tag: `CABO ${c.id}`, descricao: c.descricao, bloco: c.bloco, local: c.bloco === 'cabos-poco' ? 'Poço' : 'Caixa de corrida', soEtiqueta: true, codigoPeca: null, quantidade: 1,
     tipo: c.porParada ? 'variavel' : 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null, ...(c.aviso ? { aviso: c.aviso } : {}),
     etiqueta: { familia: 'cabo', linhas: c.linhas, ...(c.porParada ? { porParada: true } : {}) }
   }
@@ -166,7 +166,7 @@ function itemDoPino(p: PinoPoco): ItemCatalogo {
   const aviso = AVISO_PINO[borne]
   return {
     id: `poco-${slug(p.conector)}-${p.pino}`, tag: `Poço ${borne}`, descricao: `Caixa de inspeção do poço, conector ${p.conector} pino ${p.pino}: ${p.sinal}`,
-    bloco: 'conectores-poco', local: 'Poço', codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
+    bloco: 'conectores-poco', local: 'Poço', soEtiqueta: true, codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
     ...(aviso ? { aviso } : {}), etiqueta: { familia: 'fio', pontaA: ponta, pontaB: ponta, umaPonta: true }
   }
 }

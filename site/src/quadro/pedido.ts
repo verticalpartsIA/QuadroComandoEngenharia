@@ -1,5 +1,5 @@
 import { acharRevisao, chaveVariante } from './catalogo.ts'
-import type { Catalogo, Pedido, Variante } from './tipos.ts'
+import type { Catalogo, ItemCatalogo, ItemPedido, Pedido, Variante } from './tipos.ts'
 
 const agoraPadrao = () => new Date().toISOString()
 const normalizar = (texto: string) => texto.trim().toUpperCase()
@@ -15,6 +15,11 @@ export function validarParadas(paradas: number): number {
   }
   return paradas
 }
+
+const itemNovo = (item: ItemCatalogo): ItemPedido => ({
+  itemId: item.id, feito: false, feitoEm: null, observacao: '', etiquetaEditada: { linhas: null, removida: false },
+  ...(item.soEtiqueta ? { soEtiqueta: true } : {})
+})
 
 export function criarPedido(catalogo: Catalogo, dados: DadosPedido, existentes: Pedido[], agora: () => string = agoraPadrao): Pedido {
   const numero = dados.numero.trim()
@@ -37,9 +42,7 @@ export function criarPedido(catalogo: Catalogo, dados: DadosPedido, existentes: 
     revisao: revisao.revisao,
     chave: chaveVariante(dados.variante),
     criadoEm: agora(),
-    itens: revisao.itens.map(item => ({
-      itemId: item.id, feito: false, feitoEm: null, observacao: '', etiquetaEditada: { linhas: null, removida: false }
-    })),
+    itens: revisao.itens.map(itemNovo),
     observacaoGeral: '',
     demo: true
   }
@@ -60,7 +63,8 @@ export function observar(pedido: Pedido, itemId: string | null, texto: string): 
 }
 
 export function progresso(pedido: Pedido): { feitos: number; total: number } {
-  return { feitos: pedido.itens.filter(item => item.feito).length, total: pedido.itens.length }
+  const daBancada = pedido.itens.filter(item => !item.soEtiqueta)
+  return { feitos: daBancada.filter(item => item.feito).length, total: daBancada.length }
 }
 
 export function pendencias(pedido: Pedido, catalogo: Catalogo): string[] {
@@ -91,9 +95,7 @@ export function atualizarRevisao(pedido: Pedido, catalogo: Catalogo): Atualizaca
   const idsNovos = new Set(nova.itens.map(i => i.id))
   const antiga = acharRevisao(catalogo, pedido.variante, pedido.revisao)
   const tagDe = new Map(antiga.itens.map(i => [i.id, i.tag]))
-  const itens = nova.itens.map(item => antigos.get(item.id) ?? {
-    itemId: item.id, feito: false, feitoEm: null, observacao: '', etiquetaEditada: { linhas: null, removida: false }
-  })
+  const itens = nova.itens.map(item => antigos.get(item.id) ?? itemNovo(item))
   const saem = pedido.itens.filter(i => !idsNovos.has(i.itemId)).map(i => ({
     tag: tagDe.get(i.itemId) ?? i.itemId,
     feito: i.feito,

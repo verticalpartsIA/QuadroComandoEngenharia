@@ -40,7 +40,7 @@ export function Checklist({ pedido: inicial }: { pedido: Pedido }) {
   }
 
   const { feitos, total } = progresso(pedido)
-  const blocos = [...new Set(revisao.itens.map(i => i.bloco))]
+  const blocos = [...new Set(revisao.itens.filter(i => !i.soEtiqueta).map(i => i.bloco))]
   const alertas = avisos(store.observacoes()).map(a => ({ ...a, tag: revisao.itens.find(i => i.id === a.itemId)?.tag })).filter(a => a.tag)
 
   return <div className="quadros-checklist">
