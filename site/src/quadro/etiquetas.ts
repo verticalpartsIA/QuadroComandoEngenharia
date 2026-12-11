@@ -19,6 +19,21 @@ function base(item: ItemCatalogo, id: string, editado: ItemPedido['etiquetaEdita
 
 const bandeira = (ponta: PontaFio): string[] => [ponta.borne, ponta.componente, ponta.borne]
 
+// Cabo de andar em andar: o trecho 1 vai do quadro ao último pavimento; os seguintes descem um a um.
+// Em cada ponta, {de} é o lado onde a etiqueta é colada. Sem as paradas não há trechos.
+function deAndarEmAndar(paradas: number, quadro: string, andar: string, texto: string[], fio: (i: number) => string) {
+  return Array.from({ length: paradas }, (_, i) => {
+    const cima = i ? `${andar} ${paradas - i + 1}` : quadro
+    const baixo = `${andar} ${paradas - i}`
+    return ([['A', cima, baixo], ['B', baixo, cima]] as const).map(([ponta, de, para]) => ({
+      trecho: i + 1, ponta, linhas: texto.map(l => l.replaceAll('{fio}', fio(i)).replaceAll('{de}', de).replaceAll('{para}', para))
+    }))
+  }).flat()
+}
+
+// O fio dos contatos em série ganha uma letra por trecho (131, 131B, 131C…), pulando o A, que é outro fio.
+const letraDoTrecho = (i: number) => (i === 0 ? '' : i < 26 ? String.fromCharCode(65 + i) : `A${String.fromCharCode(65 + i - 26)}`)
+
 export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] {
   const revisao = acharRevisao(catalogo, pedido.variante, pedido.revisao)
   const todas: Etiqueta[] = []
@@ -28,6 +43,17 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
     const modelo = item.etiqueta
     if (modelo.familia === 'componente') {
       for (let n = 1; n <= item.quantidade; n++) todas.push(base(item, `${item.id}#${n}`, editado, modelo.linhas))
+    } else if (modelo.familia === 'fio' && modelo.porTrecho) {
+      const texto = editado?.linhas ?? ['{fio}', 'DE: {de}', 'PARA: {para}']
+      const sinal = modelo.pontaA.componente
+      for (const t of deAndarEmAndar(pedido.paradas ?? 0, modelo.pontaA.borne, 'PAV', texto, i => sinal + (modelo.serie ? letraDoTrecho(i) : '')))
+        todas.push({ ...base(item, `${item.id}#${t.trecho}${t.ponta}`, editado, t.linhas, { dePara: true, trecho: t.trecho }), linhas: t.linhas, modelo: texto })
+    } else if (modelo.familia === 'cabo' && modelo.porTrecho) {
+      const texto = editado?.linhas ?? modelo.linhas
+      for (const t of deAndarEmAndar(pedido.paradas ?? 0, modelo.porTrecho, 'PAVIMENTO', texto, () => '')) {
+        const linhas = [...t.linhas, `Pedido ${pedido.numero}`]
+        todas.push({ ...base(item, `${item.id}#${t.trecho}${t.ponta}`, editado, linhas, { trecho: t.trecho }), linhas, modelo: texto })
+      }
     } else if (modelo.familia === 'fio' && modelo.dePara) {
       const { pontaA, pontaB } = modelo
       todas.push(base(item, `${item.id}#A`, editado, [pontaA.componente, `DE: ${pontaA.borne}`, `PARA: ${pontaB.borne}`], { dePara: true }))
@@ -47,7 +73,12 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
       todas.push(base(item, `${item.id}#1`, editado, [numero, cliente, obra, destino, `${variante.tensao} V · ${variante.potenciaKw} kW`, ...(paradas ? [`${paradas} paradas`] : [])]))
     }
   }
-  return todas
+  // As vias de pavimento saem juntas por trecho, na ordem em que o técnico monta.
+  const porTrecho = (e: Etiqueta) => e.familia === 'fio' && e.trecho !== undefined
+  const andares = todas.filter(porTrecho)
+  const blocos = [...new Set(andares.map(e => e.bloco))]
+  andares.sort((a, b) => blocos.indexOf(a.bloco) - blocos.indexOf(b.bloco) || a.trecho! - b.trecho!)
+  return [...todas.filter(e => !porTrecho(e)), ...andares]
 }
 
 export function selecionar(todas: Etiqueta[], filtro: { blocos?: string[]; ids?: string[] }): Etiqueta[] {

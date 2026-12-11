@@ -133,9 +133,10 @@ const VEM_COM_A_PLACA: Record<string, string> = {
 const ATUADORES_SUBSTITUIDOS = new Set(['CIS', 'CIU', 'CID', 'MES', 'S1', 'TIS'])
 const CODIGO_BLOCO = { NF: 'VPMP-862', NA: 'VPMP-861' } as const
 
-export type CaboPP = { id: string; bloco: string; descricao: string; linhas: string[]; porParada?: boolean; umaPonta?: boolean; aviso?: string }
+export type CaboPP = { id: string; bloco: string; descricao: string; linhas: string[]; porParada?: boolean; umaPonta?: boolean; porTrecho?: string; aviso?: string }
 // id: só quando o mesmo borne do quadro tem dois fios (os dois 202 do limitador).
 export type ViaMaquina = { sinal: string; quadro: string; maquina: string; id?: string; bloco?: 'vias-caixa-de-corrida'; soOutraPonta?: boolean }
+export type ViaPavimento = { id: string; bloco: string; sinal: string; quadro: string; serie?: boolean }
 export type PinoPoco = { conector: string; pino: string; sinal: string }
 
 // O desenho de chicote VPB-221 usa o DA com 4 vias; a caixa do poço tem 6 (inclui 122A e 123).
@@ -162,8 +163,8 @@ const LOCAL_DO_CABO: Record<string, string> = {
 function itemDoCabo(c: CaboPP): ItemCatalogo {
   return {
     id: `cabo-${c.id}`, tag: `CABO ${c.id}`, descricao: c.descricao, bloco: c.bloco, local: LOCAL_DO_CABO[c.bloco] ?? 'Caixa de corrida', soEtiqueta: true, codigoPeca: null, quantidade: 1,
-    tipo: c.porParada ? 'variavel' : 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null, ...(c.aviso ? { aviso: c.aviso } : {}),
-    etiqueta: { familia: 'cabo', linhas: c.linhas, ...(c.porParada ? { porParada: true } : {}), ...(c.umaPonta ? { umaPonta: true } : {}) }
+    tipo: c.porParada || c.porTrecho ? 'variavel' : 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null, ...(c.aviso ? { aviso: c.aviso } : {}),
+    etiqueta: { familia: 'cabo', linhas: c.linhas, ...(c.porParada ? { porParada: true } : {}), ...(c.umaPonta ? { umaPonta: true } : {}), ...(c.porTrecho ? { porTrecho: c.porTrecho } : {}) }
   }
 }
 
@@ -174,6 +175,15 @@ function itensDaVia(v: ViaMaquina): ItemCatalogo[] {
     bloco: v.bloco ?? 'vias-maquina', local: v.bloco ? 'Caixa de corrida' : 'Última altura', soEtiqueta: true, codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
     etiqueta: { familia: 'fio', pontaA: { borne: de, componente: v.sinal }, pontaB: { borne: para, componente: v.sinal }, umaPonta: true, dePara: true }
   }))
+}
+
+/** Fio dos cabos de andar em andar: as etiquetas de cada trecho saem das paradas do pedido. */
+function itemDaViaPavimento(v: ViaPavimento): ItemCatalogo {
+  return {
+    id: `via-${v.id}`, tag: `Via ${v.sinal} ${v.quadro} > pavimentos`, descricao: `Via ${v.sinal} do cabo de andar em andar, a partir de ${v.quadro}`,
+    bloco: v.bloco, local: 'Caixa de corrida', soEtiqueta: true, codigoPeca: null, quantidade: 1, tipo: 'variavel', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
+    etiqueta: { familia: 'fio', pontaA: { borne: v.quadro, componente: v.sinal }, pontaB: { borne: 'PAV', componente: v.sinal }, dePara: true, porTrecho: true, ...(v.serie ? { serie: true } : {}) }
+  }
 }
 
 function itemDoPino(p: PinoPoco): ItemCatalogo {
@@ -187,9 +197,9 @@ function itemDoPino(p: PinoPoco): ItemCatalogo {
   }
 }
 
-type Entrada = { destinosBotoeira?: DestinoBotoeira[]; blocosBotoeira?: BlocoBotoeira[]; variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; cabos?: CaboPP[]; conectoresPoco?: PinoPoco[]; viasMaquina?: ViaMaquina[]; revisao: number; agora?: () => string }
+type Entrada = { destinosBotoeira?: DestinoBotoeira[]; blocosBotoeira?: BlocoBotoeira[]; variante: Variante; materiais: Material[]; partes: ItemPartsList[]; mapa: Record<string, string>; enderecos?: Record<string, string>; fios?: Fio[]; cabos?: CaboPP[]; conectoresPoco?: PinoPoco[]; viasMaquina?: ViaMaquina[]; viasPavimento?: ViaPavimento[]; revisao: number; agora?: () => string }
 
-export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fios = [], blocosBotoeira = [], destinosBotoeira = [], cabos = [], conectoresPoco = [], viasMaquina = [], revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
+export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fios = [], blocosBotoeira = [], destinosBotoeira = [], cabos = [], conectoresPoco = [], viasMaquina = [], viasPavimento = [], revisao, agora = () => new Date().toISOString() }: Entrada): { revisao: Revisao; pendencias: string[] } {
   const pendencias: string[] = []
   const porCodigo = new Map<string, Material>()
   for (const m of materiais) {
@@ -263,7 +273,7 @@ export function montarRevisao({ variante, materiais, partes, mapa, enderecos, fi
     })
   }
   itens.push(...fios.map(itemDoFio))
-  itens.push(...cabos.map(itemDoCabo), ...conectoresPoco.map(itemDoPino), ...viasMaquina.flatMap(itensDaVia))
+  itens.push(...cabos.map(itemDoCabo), ...conectoresPoco.map(itemDoPino), ...viasMaquina.flatMap(itensDaVia), ...viasPavimento.map(itemDaViaPavimento))
   return { revisao: { chave: chaveVariante(variante), variante, revisao, diagrama: 'ZL', publicadaEm: agora(), itens }, pendencias }
 }
 
@@ -330,8 +340,10 @@ function principal() {
   const conectoresPoco = existsSync(arquivoPoco) ? lerConectoresPoco(readFileSync(arquivoPoco, 'utf8')) : []
   const arquivoVias = resolve(saida, 'fontes/vias-maquina.json')
   const viasMaquina = existsSync(arquivoVias) ? JSON.parse(readFileSync(arquivoVias, 'utf8')) as ViaMaquina[] : []
+  const arquivoPavimento = resolve(saida, 'fontes/vias-pavimento.json')
+  const viasPavimento = existsSync(arquivoPavimento) ? JSON.parse(readFileSync(arquivoPavimento, 'utf8')) as ViaPavimento[] : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, revisao: Number(opcao('revisao', '13')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, viasPavimento, revisao: Number(opcao('revisao', '14')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')

@@ -52,6 +52,8 @@ const TITULO_BLOCO: Record<string, string> = {
   'cabos-caixa-poco': 'Da caixa de inspeção do poço aos dispositivos',
   'vias-maquina': 'Última altura · vias da máquina e do limitador',
   'vias-caixa-de-corrida': 'Caixa de corrida · vias dos micros',
+  'vias-portas': 'Pavimentos · vias das portas',
+  'vias-displays': 'Pavimentos · vias dos displays e botoeiras',
   'conectores-poco': 'Caixa de inspeção do poço · pinos dos conectores',
   'material-sem-tag': 'VPMP · material por código (nem sempre se imprime)'
 }
@@ -237,7 +239,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
         <label>Quantidade de paradas<input type="number" min={MINIMO_PARADAS} max={MAXIMO_PARADAS} value={paradas} onChange={e => setParadas(e.target.value)} /></label>
         <button className="quadros-secundario" onClick={salvarParadas}>Salvar paradas</button>
       </div>
-      {!pedido.paradas && <p className="quadros-aviso" role="status">Informe as paradas: sem elas os cabos das portas e botoeiras de pavimento não aparecem.</p>}
+      {!pedido.paradas && <p className="quadros-aviso" role="status">Informe as paradas: sem elas os cabos e as vias das portas e displays de pavimento não aparecem.</p>}
       {erroParadas && <p className="quadros-erro" role="alert">{erroParadas}</p>}
       <div className="quadros-assinaturas">
         <button className="quadros-secundario" onClick={detectar}>Procurar impressoras</button>
@@ -300,6 +302,7 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       {editando && <div className="quadros-cartao" role="group" aria-label="Editar etiqueta">
         <label>Texto (uma linha por linha da etiqueta)<textarea rows={4} value={editando.texto} onChange={e => setEditando({ ...editando, texto: e.target.value })} /></label>
         {editando.texto.includes('{n}') && <p className="muted">Deixe o {'{n}'} no texto: ele vira o número de cada pavimento.</p>}
+        {editando.texto.includes('{de}') && <p className="muted">Deixe {'{de}'} e {'{para}'} no texto: viram os dois pontos de cada trecho. {editando.texto.includes('{fio}') && <>O {'{fio}'} vira o nome do fio.</>}</p>}
         <label>Por que mudou? (vira observação para a Engenharia)<input value={editando.nota} onChange={e => setEditando({ ...editando, nota: e.target.value })} /></label>
         <button className="quadros-primario" onClick={salvarEdicao}>Salvar etiqueta</button>{' '}
         <button className="quadros-link" onClick={() => setEditando(null)}>Cancelar</button>
