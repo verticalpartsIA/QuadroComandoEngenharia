@@ -135,7 +135,7 @@ const CODIGO_BLOCO = { NF: 'VPMP-862', NA: 'VPMP-861' } as const
 
 export type CaboPP = { id: string; bloco: string; descricao: string; linhas: string[]; porParada?: boolean; umaPonta?: boolean; porTrecho?: string; aviso?: string }
 // id: só quando o mesmo borne do quadro tem dois fios (os dois 202 do limitador).
-export type ViaMaquina = { sinal: string; quadro: string; maquina: string; id?: string; bloco?: 'vias-caixa-de-corrida'; soOutraPonta?: boolean }
+export type ViaMaquina = { sinal: string; quadro: string; maquina: string; id?: string; bloco?: 'vias-caixa-de-corrida' | 'vias-manobra'; soOutraPonta?: boolean; aviso?: string }
 export type ViaPavimento = { id: string; bloco: string; sinal: string; quadro: string; serie?: boolean }
 export type PinoPoco = { conector: string; pino: string; sinal: string }
 
@@ -173,7 +173,7 @@ function itensDaVia(v: ViaMaquina): ItemCatalogo[] {
   return ([['qc', 'no quadro', v.quadro, v.maquina], ['maquina', 'na máquina', v.maquina, v.quadro]] as const).filter(([lado]) => !v.soOutraPonta || lado === 'maquina').map(([lado, onde, de, para]) => ({
     id: `via-${v.id ?? slug(v.quadro)}-${lado}`, tag: `Via ${v.sinal} ${de} > ${para}`, descricao: `Via ${v.sinal}${v.bloco ? '' : `, ponta ${onde}`}: de ${de} para ${para}`,
     bloco: v.bloco ?? 'vias-maquina', local: v.bloco ? 'Caixa de corrida' : 'Última altura', soEtiqueta: true, codigoPeca: null, quantidade: 1, tipo: 'fixo', folhaEsquema: null, fonte: 'conexoes', conferidoPor: null, conferidoEm: null,
-    etiqueta: { familia: 'fio', pontaA: { borne: de, componente: v.sinal }, pontaB: { borne: para, componente: v.sinal }, umaPonta: true, dePara: true }
+    ...(v.aviso ? { aviso: v.aviso } : {}), etiqueta: { familia: 'fio', pontaA: { borne: de, componente: v.sinal }, pontaB: { borne: para, componente: v.sinal }, umaPonta: true, dePara: true }
   }))
 }
 
@@ -343,7 +343,7 @@ function principal() {
   const arquivoPavimento = resolve(saida, 'fontes/vias-pavimento.json')
   const viasPavimento = existsSync(arquivoPavimento) ? JSON.parse(readFileSync(arquivoPavimento, 'utf8')) as ViaPavimento[] : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, viasPavimento, revisao: Number(opcao('revisao', '14')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, viasPavimento, revisao: Number(opcao('revisao', '15')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')

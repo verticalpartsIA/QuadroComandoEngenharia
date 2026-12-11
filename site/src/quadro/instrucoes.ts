@@ -19,7 +19,13 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'ULS1', titulo: 'Desaceleração de subida', explicacao: 'Micro ULS1, na última parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BD') },
   { id: 'DLS1', titulo: 'Desaceleração de descida', explicacao: 'Micro DLS1, na primeira parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BE') },
   { id: 'poco-DA', titulo: 'Fim de curso e caixa do poço', explicacao: 'Cabo PP de 6 vias do quadro à caixa do poço, com uma derivação (2 vias e terra) para cada fim de curso.',
-    pertence: (_, via) => via.startsWith('via-poco-'), colunas: ['Cole em uma ponta', 'Cole na outra ponta'], ramais: ['FLSU', 'FLSD'] }
+    pertence: (_, via) => via.startsWith('via-poco-'), colunas: ['Cole em uma ponta', 'Cole na outra ponta'], ramais: ['FLSU', 'FLSD'] },
+  { id: 'manobra-AA', titulo: 'Cabo de manobra AA', explicacao: 'Do quadro (AA) ao topo da cabina (CA), pino a pino.',
+    pertence: (_, via) => via.startsWith('via-manobra-aa-'), colunas: ['Cole no lado do QUADRO', 'Cole no topo da cabina'] },
+  { id: 'manobra-AB', titulo: 'Cabo de manobra AB', explicacao: 'Do quadro (AB) ao topo da cabina (CB), pino a pino.',
+    pertence: (_, via) => via.startsWith('via-manobra-ab-'), colunas: ['Cole no lado do QUADRO', 'Cole no topo da cabina'] },
+  { id: 'manobra-AC', titulo: 'Cabo de manobra AC', explicacao: 'Do quadro (AC) ao topo da cabina (CC), pino a pino.',
+    pertence: (_, via) => via.startsWith('via-manobra-ac-'), colunas: ['Cole no lado do QUADRO', 'Cole no topo da cabina'] }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()
