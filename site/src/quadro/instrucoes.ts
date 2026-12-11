@@ -57,7 +57,15 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'COB2', titulo: 'Segunda botoeira (opcional)', explicacao: 'Cabo pronto: só a etiqueta do cabo, nas duas pontas.',
     pertence: () => false, colunas: ['Cole na caixa de teto', 'Cole no componente'] },
   { id: 'interfone-teto', titulo: 'Interfone', explicacao: 'Cabo pronto: só a etiqueta do cabo, nas duas pontas.',
-    pertence: () => false, colunas: ['Cole na caixa de teto', 'Cole no componente'] }
+    pertence: () => false, colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'DBR', titulo: 'Resistor de frenagem', explicacao: 'Do inversor ao resistor, dentro da caixa de corrida.',
+    pertence: (_, via) => via.startsWith('via-ua-res-'), colunas: ['Cole no quadro', 'Cole no resistor'] },
+  { id: 'entrada', titulo: 'Alimentação geral', explicacao: 'A obra entrega os 5 fios no quadro: etiquetas só no quadro.',
+    pertence: (_, via) => via.startsWith('via-ua-xa-'), colunas: ['Cole no quadro', 'Obra'] },
+  { id: 'luz-poco', titulo: 'Luz do poço', explicacao: 'Instalada na caixa de corrida, com sobra até o quadro de força da obra.',
+    pertence: () => false, colunas: ['Cole na sobra', 'Cole na lâmpada'] },
+  { id: 'interfone', titulo: 'Interfone até a portaria', explicacao: 'O fio fica no quadro; a obra leva até a portaria.',
+    pertence: (_, via) => via.startsWith('via-ua-int-'), colunas: ['Cole no quadro', 'Cole na sobra'] }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()
