@@ -6,14 +6,19 @@ export type FamiliaEtiqueta = 'componente' | 'fio' | 'quadro' | 'cabo'
 
 export type PontaFio = { borne: string; componente: string }
 
+// Comprimento do cabo, em metros: fixo, por parada (paradas × fator + mais) ou o cabo de manobra pela Calculadora de cabos.
+export type Metragem = { fixo: number } | { porParada: number; mais: number } | { manobra: true }
+
 export type EtiquetaCatalogo =
   | { familia: 'componente'; linhas: string[] }
   // umaPonta: só a pontaA vira etiqueta (bandeira de destino, uma por terminal).
   // dePara: em vez de bandeira, sai o sinal e "DE: / PARA:" (pontaA é o lado da etiqueta).
-  | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio; umaPonta?: boolean; dePara?: boolean; porTrecho?: boolean; serie?: boolean }
+  | { familia: 'fio'; pontaA: PontaFio; pontaB: PontaFio; umaPonta?: boolean; dePara?: boolean; porTrecho?: boolean; serie?: boolean
+      // Fio da derivação de cada pavimento: uma etiqueta por andar, em cada ponta ("PPP" ↔ "2DS"). papel: o fio da série dos contatos de porta (131, 131B…), que muda de andar para andar.
+      porAndar?: { sufixo: string; papel?: 'entrada' | 'saida' } }
   | { familia: 'quadro' }
   // Cabo PP: uma etiqueta em cada ponta. porParada repete o par por pavimento; {n} vira o número do pavimento.
-  | { familia: 'cabo'; linhas: string[]; porParada?: boolean; umaPonta?: boolean; porTrecho?: string }
+  | { familia: 'cabo'; linhas: string[]; porParada?: boolean; umaPonta?: boolean; porTrecho?: string; vias?: string; metros?: Metragem }
 
 export type ItemCatalogo = {
   id: string

@@ -114,11 +114,11 @@ function textoCentral(e: Etiqueta, x: number): { zpl: string; excede: boolean } 
   return { zpl, excede: l.excede }
 }
 
-/** Linhas de um cabo PP em 30 × 50 mm: a primeira (o que é o cabo) maior, as demais iguais, cada uma na sua linha. */
+/** Linhas de um cabo PP em 30 × 50 mm: a primeira (o que é o cabo) um pouco maior, as demais iguais, cada uma na sua linha. */
 function alturasCabo(e: Etiqueta): { linhas: { texto: string; altura: number }[]; excede: boolean } {
   let excede = false
   const linhas = e.linhas.map(limpar).filter(Boolean).map((texto, i) => {
-    const a = ajustar(texto, i === 0 ? 60 : 40, LARGURA_CABO - 2 * MARGEM)
+    const a = ajustar(texto, i === 0 ? 44 : 40, LARGURA_CABO - 2 * MARGEM)
     if (!a.cabe) excede = true
     return { texto, altura: a.altura }
   })
