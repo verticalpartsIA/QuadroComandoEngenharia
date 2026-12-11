@@ -6,7 +6,7 @@ import { criarPedido } from '../src/quadro/pedido.ts'
 import { montarEtiquetas } from '../src/quadro/etiquetas.ts'
 import { cabosDaMaquina } from '../src/quadro/instrucoes.ts'
 
-const catalogo = validarCatalogo(JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r13.json', import.meta.url), 'utf8')))
+const catalogo = validarCatalogo(JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r14.json', import.meta.url), 'utf8')))
 const dados = { numero: '001', cliente: 'C', obra: 'O', destino: 'D', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
 const cabos = cabosDaMaquina(montarEtiquetas(criarPedido(catalogo, dados, []), catalogo))
 
@@ -30,4 +30,11 @@ test('a tabela do poço traz as duas derivações e o terra só no micro', () =>
   const poco = cabos.find(c => c.id === 'poco-DA')
   assert.deepEqual(poco.derivacoes.map(d => d[2]), ['PARA: MICRO FLSU', 'PARA: MICRO FLSD'])
   assert.deepEqual(poco.vias.filter(v => !v.quadro).map(v => v.maquina.de), ['FLSU', 'FLSD'])
+})
+
+test('com paradas, a folha mostra os dois primeiros trechos das portas e dos displays', () => {
+  const pav = cabosDaMaquina(montarEtiquetas(criarPedido(catalogo, { ...dados, paradas: 5 }, []), catalogo)).filter(c => c.id.startsWith('vias-'))
+  assert.deepEqual(pav.map(c => [c.id, c.vias.length]), [['vias-portas-1', 3], ['vias-portas-2', 3], ['vias-displays-1', 4], ['vias-displays-2', 4]])
+  assert.deepEqual(pav[1].vias[0].quadro, { sinal: '131B', de: 'PAV 5', para: 'PAV 4' })
+  for (const c of pav) assert.ok(c.quadro && c.maquina, c.id)
 })

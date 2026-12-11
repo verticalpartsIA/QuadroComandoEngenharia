@@ -25,6 +25,22 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()
 const ponta = (e: Etiqueta): PontaVia => ({ sinal: e.linhas[0] ?? '', de: semPrefixo(e.linhas[1], 'DE:'), para: semPrefixo(e.linhas[2], 'PARA:') })
 
+// Cabos de andar em andar: bastam os dois primeiros trechos para mostrar o padrão.
+const PAVIMENTOS = [{ cabo: 'cabo-portas-pavimento', bloco: 'vias-portas', titulo: 'Portas de pavimento' }, { cabo: 'cabo-displays-pavimento', bloco: 'vias-displays', titulo: 'Displays e botoeiras' }]
+
+function trechosDePavimento(todas: Etiqueta[]): CaboDaMaquina[] {
+  return PAVIMENTOS.flatMap(p => [1, 2].map(trecho => {
+    const cabo = (ponta: string) => todas.find(e => e.itemId === p.cabo && e.id.endsWith(`#${trecho}${ponta}`))?.linhas.slice(0, 3) ?? null
+    const fios = todas.filter(e => e.bloco === p.bloco && e.trecho === trecho)
+    const vias = fios.filter(e => e.id.endsWith('A')).map(a => ({ quadro: ponta(a), maquina: ponta(fios.find(b => b.id === `${a.id.slice(0, -1)}B`)!) }))
+    return {
+      id: `${p.bloco}-${trecho}`, titulo: `${p.titulo} · trecho ${trecho}`, vias, derivacoes: [], quadro: cabo('A'), maquina: cabo('B'),
+      explicacao: trecho === 1 ? 'Do quadro ao último pavimento.' : 'Do último pavimento ao de baixo. Os trechos seguintes repetem o padrão, descendo.',
+      colunas: ['Cole na ponta de cima', 'Cole na ponta de baixo'] as [string, string]
+    }
+  })).filter(c => c.quadro || c.vias.length)
+}
+
 export function cabosDaMaquina(todas: Etiqueta[]): CaboDaMaquina[] {
   // Cada via tem dois itens, "…-qc" e "…-maquina"; o par é o mesmo fio.
   const pares = new Map<string, Partial<Via>>()
@@ -39,5 +55,5 @@ export function cabosDaMaquina(todas: Etiqueta[]): CaboDaMaquina[] {
     ...c, quadro: doCabo(`cabo-${c.id}-qc`), maquina: doCabo(`cabo-${c.id}-maquina`),
     vias: vias.filter(([id, v]) => pertence(v.quadro ?? { ...v.maquina, de: v.maquina.para, para: v.maquina.de }, id)).map(([, v]) => ({ quadro: v.quadro ?? null, maquina: v.maquina })),
     derivacoes: ramais.map(r => doCabo(`cabo-${r}-maquina`)).filter(l => l !== null)
-  })).filter(c => c.quadro || c.maquina || c.vias.length)
+  })).filter(c => c.quadro || c.maquina || c.vias.length).concat(trechosDePavimento(todas))
 }
