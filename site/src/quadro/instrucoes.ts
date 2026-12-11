@@ -3,11 +3,12 @@
 import type { Etiqueta } from './tipos.ts'
 
 export type PontaVia = { sinal: string; de: string; para: string }
-export type Via = { quadro: PontaVia; maquina: PontaVia }
-export type CaboDaMaquina = { id: string; titulo: string; explicacao: string; quadro: string[] | null; maquina: string[] | null; vias: Via[] }
+// quadro nulo: o fio só leva etiqueta na outra ponta (terra dos fins de curso).
+export type Via = { quadro: PontaVia | null; maquina: PontaVia }
+export type CaboDaMaquina = { id: string; titulo: string; explicacao: string; quadro: string[] | null; maquina: string[] | null; vias: Via[]; colunas?: [string, string]; derivacoes: string[][] }
 
 // pertence: diz, pela ponta do quadro, se a via é daquele cabo (o PE do motor e o do limitador têm o mesmo nome).
-const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: PontaVia) => boolean }[] = [
+const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: PontaVia, via: string) => boolean; colunas?: [string, string]; ramais?: string[] }[] = [
   { id: 'motor', titulo: 'Motor', explicacao: 'Força do motor de tração.', pertence: p => p.de.startsWith('QC ') },
   { id: 'freio1', titulo: 'Freio 1', explicacao: 'Bobina do freio 1: cabo PP 2 × 0,75 mm².', pertence: p => p.sinal.startsWith('ZQ1') },
   { id: 'freio2', titulo: 'Freio 2', explicacao: 'Bobina do freio 2: cabo PP 2 × 0,75 mm².', pertence: p => p.sinal.startsWith('ZQ2') },
@@ -16,7 +17,9 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'limitador-chave', titulo: 'Limitador · chave', explicacao: 'Chave elétrica do limitador de velocidade: cabo de 3 vias.', pertence: p => p.de.startsWith('KCB OS') },
   { id: 'limitador-bobinas', titulo: 'Limitador · bobinas', explicacao: 'Bobinas de atuação (RTD) e rearme (RRD): cabo de 4 vias.', pertence: p => p.de.startsWith('XB ') },
   { id: 'ULS1', titulo: 'Desaceleração de subida', explicacao: 'Micro ULS1, na última parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BD') },
-  { id: 'DLS1', titulo: 'Desaceleração de descida', explicacao: 'Micro DLS1, na primeira parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BE') }
+  { id: 'DLS1', titulo: 'Desaceleração de descida', explicacao: 'Micro DLS1, na primeira parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BE') },
+  { id: 'poco-DA', titulo: 'Fim de curso e caixa do poço', explicacao: 'Cabo PP de 6 vias do quadro à caixa do poço, com uma derivação (2 vias e terra) para cada fim de curso.',
+    pertence: (_, via) => via.startsWith('via-poco-'), colunas: ['Cole em uma ponta', 'Cole na outra ponta'], ramais: ['FLSU', 'FLSD'] }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()
@@ -30,9 +33,11 @@ export function cabosDaMaquina(todas: Etiqueta[]): CaboDaMaquina[] {
     if (!achado) continue
     pares.set(achado[1], { ...pares.get(achado[1]), [achado[2] === 'qc' ? 'quadro' : 'maquina']: ponta(e) })
   }
-  const vias = [...pares.values()].filter((v): v is Via => !!v.quadro && !!v.maquina)
+  const vias = [...pares].filter((p): p is [string, Via] => !!p[1].maquina)
   const doCabo = (itemId: string) => todas.find(e => e.itemId === itemId)?.linhas.slice(0, 3) ?? null
-  return CABOS.map(({ pertence, ...c }) => ({
-    ...c, quadro: doCabo(`cabo-${c.id}-qc`), maquina: doCabo(`cabo-${c.id}-maquina`), vias: vias.filter(v => pertence(v.quadro))
+  return CABOS.map(({ pertence, ramais = [], ...c }) => ({
+    ...c, quadro: doCabo(`cabo-${c.id}-qc`), maquina: doCabo(`cabo-${c.id}-maquina`),
+    vias: vias.filter(([id, v]) => pertence(v.quadro ?? { ...v.maquina, de: v.maquina.para, para: v.maquina.de }, id)).map(([, v]) => ({ quadro: v.quadro ?? null, maquina: v.maquina })),
+    derivacoes: ramais.map(r => doCabo(`cabo-${r}-maquina`)).filter(l => l !== null)
   })).filter(c => c.quadro || c.maquina || c.vias.length)
 }
