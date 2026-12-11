@@ -59,5 +59,21 @@
   { "sinal": "R", "quadro": "AB 13", "maquina": "CB 13", "id": "manobra-ab-13", "bloco": "vias-manobra" },
   { "sinal": "DZI", "quadro": "AB 14", "maquina": "CB 14", "id": "manobra-ab-14", "bloco": "vias-manobra" },
   { "sinal": "SGC2", "quadro": "AC 2", "maquina": "CC 2", "id": "manobra-ac-2", "bloco": "vias-manobra", "aviso": "Só existe com fechadura auxiliar SGC. Confira na obra." },
-  { "sinal": "SGC1", "quadro": "AC 6", "maquina": "CC 6", "id": "manobra-ac-6", "bloco": "vias-manobra", "aviso": "Só existe com fechadura auxiliar SGC. Confira na obra." }
+  { "sinal": "SGC1", "quadro": "AC 6", "maquina": "CC 6", "id": "manobra-ac-6", "bloco": "vias-manobra", "aviso": "Só existe com fechadura auxiliar SGC. Confira na obra." },
+  { "sinal": "207", "quadro": "DC1 6", "maquina": "OPER. L", "id": "cab-forca-6", "bloco": "vias-cabina" },
+  { "sinal": "208", "quadro": "DC1 3", "maquina": "OPER. N", "id": "cab-forca-3", "bloco": "vias-cabina" },
+  { "sinal": "PE", "quadro": "DC1 4", "maquina": "OPER. PE", "id": "cab-forca-4", "bloco": "vias-cabina" },
+  { "sinal": "BM", "quadro": "DEN1 2", "maquina": "OPER. COM", "id": "cab-sinais-2", "bloco": "vias-cabina" },
+  { "sinal": "B2", "quadro": "DEN1 4", "maquina": "OPER. DI6", "id": "cab-sinais-4", "bloco": "vias-cabina" },
+  { "sinal": "B1", "quadro": "DEN1 5", "maquina": "OPER. DI5", "id": "cab-sinais-5", "bloco": "vias-cabina" },
+  { "sinal": "301", "quadro": "DEN1 6", "maquina": "OPER. TA1", "id": "cab-sinais-6", "bloco": "vias-cabina" },
+  { "sinal": "HX5", "quadro": "DEN1 7", "maquina": "OPER. TB1", "id": "cab-sinais-7", "bloco": "vias-cabina" },
+  { "sinal": "HX3", "quadro": "DEN1 8", "maquina": "OPER. TB3", "id": "cab-sinais-8", "bloco": "vias-cabina" },
+  { "sinal": "207", "quadro": "EDP1 7", "maquina": "BARR. L", "id": "cab-barreira-7", "bloco": "vias-cabina" },
+  { "sinal": "208", "quadro": "EDP1 1", "maquina": "BARR. N", "id": "cab-barreira-1", "bloco": "vias-cabina" },
+  { "sinal": "PE", "quadro": "EDP1 3", "maquina": "BARR. PE", "id": "cab-barreira-3", "bloco": "vias-cabina" },
+  { "sinal": "301", "quadro": "EDP1 4", "maquina": "BARR. COM", "id": "cab-barreira-4", "bloco": "vias-cabina" },
+  { "sinal": "HX1", "quadro": "EDP1 10", "maquina": "BARR. EDP", "id": "cab-barreira-10", "bloco": "vias-cabina" },
+  { "sinal": "130", "quadro": "CX GS1 2", "maquina": "CONTATO 2", "id": "cab-gs1-2", "bloco": "vias-cabina" },
+  { "sinal": "131A", "quadro": "CX GS1 1", "maquina": "CONTATO 1", "id": "cab-gs1-1", "bloco": "vias-cabina" }
 ]
