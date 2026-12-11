@@ -47,7 +47,17 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'alarme', titulo: 'Alarme de carga', explicacao: 'Da caixa de teto (SL) ao sinalizador.',
     pertence: (_, via) => via.startsWith('via-cab-sl-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
   { id: 'pesagem', titulo: 'Pesagem digital', explicacao: 'Da caixa de teto (WT1) à pesagem.',
-    pertence: (_, via) => via.startsWith('via-cab-wt1-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] }
+    pertence: (_, via) => via.startsWith('via-cab-wt1-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'ventilador', titulo: 'Ventilador da cabina', explicacao: 'Da caixa de teto (conector FAN) ao ventilador.',
+    pertence: (_, via) => via.startsWith('via-cab-vent-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'luz', titulo: 'Iluminação da cabina', explicacao: 'Dos bornes 510 e 508 da caixa de teto à luz.',
+    pertence: (_, via) => via.startsWith('via-cab-luz-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'COB1', titulo: 'Botoeira de cabina', explicacao: 'Cabo pronto: só a etiqueta do cabo, nas duas pontas.',
+    pertence: () => false, colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'COB2', titulo: 'Segunda botoeira (opcional)', explicacao: 'Cabo pronto: só a etiqueta do cabo, nas duas pontas.',
+    pertence: () => false, colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'interfone-teto', titulo: 'Interfone', explicacao: 'Cabo pronto: só a etiqueta do cabo, nas duas pontas.',
+    pertence: () => false, colunas: ['Cole na caixa de teto', 'Cole no componente'] }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()

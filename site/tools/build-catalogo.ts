@@ -343,7 +343,7 @@ function principal() {
   const arquivoPavimento = resolve(saida, 'fontes/vias-pavimento.json')
   const viasPavimento = existsSync(arquivoPavimento) ? JSON.parse(readFileSync(arquivoPavimento, 'utf8')) as ViaPavimento[] : []
   const materiais = lerListaMateriais(new TextDecoder('windows-1252').decode(readFileSync(csv)), '7,5KW/220V')
-  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, viasPavimento, revisao: Number(opcao('revisao', '17')) })
+  const { revisao, pendencias } = montarRevisao({ variante, materiais, partes, mapa, enderecos, fios, blocosBotoeira, destinosBotoeira, cabos, conectoresPoco, viasMaquina, viasPavimento, revisao: Number(opcao('revisao', '18')) })
   validarCatalogo({ revisoes: [revisao] })
   mkdirSync(resolve(saida, 'fontes'), { recursive: true })
   const escrever = (nome: string, conteudo: string) => writeFileSync(resolve(saida, nome), conteudo, 'utf8')
