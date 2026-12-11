@@ -3,8 +3,8 @@
 import type { Etiqueta } from './tipos.ts'
 
 export type PontaVia = { sinal: string; de: string; para: string }
-// quadro nulo: o fio só leva etiqueta na outra ponta (terra dos fins de curso).
-export type Via = { quadro: PontaVia | null; maquina: PontaVia }
+// Lado nulo: o fio só leva etiqueta na outra ponta (terra dos fins de curso; fios moldados nos sensores).
+export type Via = { quadro: PontaVia | null; maquina: PontaVia | null }
 export type CaboDaMaquina = { id: string; titulo: string; explicacao: string; quadro: string[] | null; maquina: string[] | null; vias: Via[]; colunas?: [string, string]; derivacoes: string[][] }
 
 // pertence: diz, pela ponta do quadro, se a via é daquele cabo (o PE do motor e o do limitador têm o mesmo nome).
@@ -33,7 +33,21 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'barreira', titulo: 'Barreira infravermelha', explicacao: 'Barreira de 220 V, da caixa de teto (EDP1).',
     pertence: (_, via) => via.startsWith('via-cab-barreira-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
   { id: 'GS1', titulo: 'Contato da porta de cabina', explicacao: 'Contato GS1: cabo PP 2 × 0,75 mm².',
-    pertence: (_, via) => via.startsWith('via-cab-gs1-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] }
+    pertence: (_, via) => via.startsWith('via-cab-gs1-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'SOS', titulo: 'Chave do freio de segurança', explicacao: 'Cabo PP 2 vias, com o terra num fio avulso verde/amarelo.',
+    pertence: (_, via) => via.startsWith('via-cab-sos-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'DZU', titulo: 'Sensor de subida DZU', explicacao: 'Cabo do fabricante: os fios levam etiqueta só na caixa de teto.',
+    pertence: (_, via) => via.startsWith('via-cab-dzu-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'DZD', titulo: 'Sensor de descida DZD', explicacao: 'Cabo do fabricante: os fios levam etiqueta só na caixa de teto.',
+    pertence: (_, via) => via.startsWith('via-cab-dzd-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'FL1', titulo: 'Zona de porta FL1', explicacao: 'Cabo do fabricante: os fios levam etiqueta só na caixa de teto.',
+    pertence: (_, via) => via.startsWith('via-cab-fl1-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'FL2', titulo: 'Zona de porta FL2', explicacao: 'Cabo do fabricante: os fios levam etiqueta só na caixa de teto.',
+    pertence: (_, via) => via.startsWith('via-cab-fl2-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'alarme', titulo: 'Alarme de carga', explicacao: 'Da caixa de teto (SL) ao sinalizador.',
+    pertence: (_, via) => via.startsWith('via-cab-sl-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'pesagem', titulo: 'Pesagem digital', explicacao: 'Da caixa de teto (WT1) à pesagem.',
+    pertence: (_, via) => via.startsWith('via-cab-wt1-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()
@@ -63,11 +77,11 @@ export function cabosDaMaquina(todas: Etiqueta[]): CaboDaMaquina[] {
     if (!achado) continue
     pares.set(achado[1], { ...pares.get(achado[1]), [achado[2] === 'qc' ? 'quadro' : 'maquina']: ponta(e) })
   }
-  const vias = [...pares].filter((p): p is [string, Via] => !!p[1].maquina)
+  const vias = [...pares].map(([id, v]): [string, Via] => [id, { quadro: v.quadro ?? null, maquina: v.maquina ?? null }])
   const doCabo = (itemId: string) => todas.find(e => e.itemId === itemId)?.linhas.slice(0, 3) ?? null
   return CABOS.map(({ pertence, ramais = [], ...c }) => ({
     ...c, quadro: doCabo(`cabo-${c.id}-qc`), maquina: doCabo(`cabo-${c.id}-maquina`),
-    vias: vias.filter(([id, v]) => pertence(v.quadro ?? { ...v.maquina, de: v.maquina.para, para: v.maquina.de }, id)).map(([, v]) => ({ quadro: v.quadro ?? null, maquina: v.maquina })),
+    vias: vias.filter(([id, v]) => pertence(v.quadro ?? { ...v.maquina!, de: v.maquina!.para, para: v.maquina!.de }, id)).map(([, v]) => v),
     derivacoes: ramais.map(r => doCabo(`cabo-${r}-maquina`)).filter(l => l !== null)
   })).filter(c => c.quadro || c.maquina || c.vias.length).concat(trechosDePavimento(todas))
 }
