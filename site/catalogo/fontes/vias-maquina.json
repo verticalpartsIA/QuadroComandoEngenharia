@@ -114,5 +114,18 @@
   { "sinal": "BGND", "quadro": "DRT BGND", "maquina": "PORT BGND", "id": "ua-int-bgnd" },
   { "sinal": "BR", "quadro": "DRT BR", "maquina": "PORT BR", "id": "ua-int-br" },
   { "sinal": "BS", "quadro": "DRT BS", "maquina": "PORT BS", "id": "ua-int-bs" },
-  { "sinal": "BD", "quadro": "DRT BD", "maquina": "PORT BD", "id": "ua-int-bd" }
+  { "sinal": "BD", "quadro": "DRT BD", "maquina": "PORT BD", "id": "ua-int-bd" },
+  { "sinal": "112", "quadro": "PT2 5", "maquina": "GTS 1", "id": "pit-gts-1", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "113", "quadro": "PT2 6", "maquina": "GTS 2", "id": "pit-gts-2", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "PE", "quadro": "PT2 3", "maquina": "GTS PE", "id": "pit-gts-pe", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "118B", "quadro": "PT2 2", "maquina": "BFS1 1", "id": "pit-bfs1-1", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "SÉRIE", "quadro": "EMENDA", "maquina": "BFS1 2", "id": "pit-bfs1-2", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "PE", "quadro": "PT2 3", "maquina": "BFS1 PE", "id": "pit-bfs1-pe", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "SÉRIE", "quadro": "EMENDA", "maquina": "BFS2 1", "id": "pit-bfs2-1", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "119", "quadro": "PT2 4", "maquina": "BFS2 2", "id": "pit-bfs2-2", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "PE", "quadro": "PT2 3", "maquina": "BFS2 PE", "id": "pit-bfs2-pe", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "301", "quadro": "KCB BD 1", "maquina": "ULS2", "id": "pit-uls2-1", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." },
+  { "sinal": "ULS2", "quadro": "KCB BD 4", "maquina": "ULS2", "id": "pit-uls2-4", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." },
+  { "sinal": "301", "quadro": "KCB BE 1", "maquina": "DLS2", "id": "pit-dls2-1", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." },
+  { "sinal": "DLS2", "quadro": "KCB BE 4", "maquina": "DLS2", "id": "pit-dls2-4", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." }
 ]

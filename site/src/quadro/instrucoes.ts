@@ -16,8 +16,8 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'encoder', titulo: 'Encoder', explicacao: 'O cabo vem pronto da máquina: só as etiquetas do cabo, sem etiquetas de via.', pertence: () => false },
   { id: 'limitador-chave', titulo: 'Limitador · chave', explicacao: 'Chave elétrica do limitador de velocidade: cabo de 3 vias.', pertence: p => p.de.startsWith('KCB OS') },
   { id: 'limitador-bobinas', titulo: 'Limitador · bobinas', explicacao: 'Bobinas de atuação (RTD) e rearme (RRD): cabo de 4 vias.', pertence: p => p.de.startsWith('XB ') },
-  { id: 'ULS1', titulo: 'Desaceleração de subida', explicacao: 'Micro ULS1, na última parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BD') },
-  { id: 'DLS1', titulo: 'Desaceleração de descida', explicacao: 'Micro DLS1, na primeira parada: cabo PP 2 × 0,75 mm².', pertence: p => p.de.startsWith('KCB BE') },
+  { id: 'ULS1', titulo: 'Desaceleração de subida', explicacao: 'Micro ULS1, na última parada: cabo PP 2 × 0,75 mm².', pertence: (p, via) => p.de.startsWith('KCB BD') && !via.startsWith('via-pit-') },
+  { id: 'DLS1', titulo: 'Desaceleração de descida', explicacao: 'Micro DLS1, na primeira parada: cabo PP 2 × 0,75 mm².', pertence: (p, via) => p.de.startsWith('KCB BE') && !via.startsWith('via-pit-') },
   { id: 'poco-DA', titulo: 'Fim de curso e caixa do poço', explicacao: 'Cabo PP de 6 vias do quadro à caixa do poço, com uma derivação (2 vias e terra) para cada fim de curso.',
     pertence: (_, via) => via.startsWith('via-poco-'), colunas: ['Cole em uma ponta', 'Cole na outra ponta'], ramais: ['FLSU', 'FLSD'] },
   { id: 'manobra-AA', titulo: 'Cabo de manobra AA', explicacao: 'Do quadro (AA) ao topo da cabina (CA), pino a pino.',
@@ -65,7 +65,19 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'luz-poco', titulo: 'Luz do poço', explicacao: 'Instalada na caixa de corrida, com sobra até o quadro de força da obra.',
     pertence: () => false, colunas: ['Cole na sobra', 'Cole na lâmpada'] },
   { id: 'interfone', titulo: 'Interfone até a portaria', explicacao: 'O fio fica no quadro; a obra leva até a portaria.',
-    pertence: (_, via) => via.startsWith('via-ua-int-'), colunas: ['Cole no quadro', 'Cole na sobra'] }
+    pertence: (_, via) => via.startsWith('via-ua-int-'), colunas: ['Cole no quadro', 'Cole na sobra'] },
+  { id: 'ULS2', titulo: 'Segundo micro de subida (ULS2)', explicacao: 'Só em elevador acima de 1,5 m/s.',
+    pertence: (_, via) => via.startsWith('via-pit-uls2-'), colunas: ['Cole no quadro', 'Cole no micro'] },
+  { id: 'DLS2', titulo: 'Segundo micro de descida (DLS2)', explicacao: 'Só em elevador acima de 1,5 m/s.',
+    pertence: (_, via) => via.startsWith('via-pit-dls2-'), colunas: ['Cole no quadro', 'Cole no micro'] },
+  { id: 'GTS', titulo: 'Polia tensora', explicacao: 'Cabo PP 3 vias da caixa do poço (PT2).',
+    pertence: (_, via) => via.startsWith('via-pit-gts-'), colunas: ['Cole na caixa do poço', 'Cole no micro'] },
+  { id: 'BFS1', titulo: 'Amortecedor 1', explicacao: 'Cabo PP 3 vias. A emenda é o fio que liga os dois amortecedores em série.',
+    pertence: (_, via) => via.startsWith('via-pit-bfs1-'), colunas: ['Cole na caixa do poço', 'Cole no micro'] },
+  { id: 'BFS2', titulo: 'Amortecedor 2', explicacao: 'Cabo PP 3 vias. A emenda é o fio que liga os dois amortecedores em série.',
+    pertence: (_, via) => via.startsWith('via-pit-bfs2-'), colunas: ['Cole na caixa do poço', 'Cole no micro'] },
+  { id: 'botoeira-poco', titulo: 'Manete de inspeção do poço', explicacao: 'Cabo pronto: só a etiqueta do cabo, nas duas pontas.',
+    pertence: () => false, colunas: ['Cole na caixa do poço', 'Cole na manete'] }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()
