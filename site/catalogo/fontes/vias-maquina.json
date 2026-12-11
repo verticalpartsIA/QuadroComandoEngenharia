@@ -101,5 +101,18 @@
   { "sinal": "508", "quadro": "FAN 3", "maquina": "VENT. 2", "id": "cab-vent-3", "bloco": "vias-cabina" },
   { "sinal": "PE", "quadro": "FAN 1", "maquina": "VENT. PE", "id": "cab-vent-1", "bloco": "vias-cabina" },
   { "sinal": "510", "quadro": "BORNE 510", "maquina": "LUZ CAB.", "id": "cab-luz-510", "bloco": "vias-cabina" },
-  { "sinal": "508", "quadro": "BORNE 508", "maquina": "LUZ CAB.", "id": "cab-luz-508", "bloco": "vias-cabina" }
+  { "sinal": "508", "quadro": "BORNE 508", "maquina": "LUZ CAB.", "id": "cab-luz-508", "bloco": "vias-cabina" },
+  { "sinal": "(+)", "quadro": "INV. (+)", "maquina": "RESIST. 1", "id": "ua-res-1" },
+  { "sinal": "PB", "quadro": "INV. PB", "maquina": "RESIST. 2", "id": "ua-res-2" },
+  { "sinal": "PE", "quadro": "QUADRO PE", "maquina": "RESIST PE", "id": "ua-res-pe" },
+  { "sinal": "R", "quadro": "XA R", "maquina": "OBRA", "id": "ua-xa-r", "soNoQuadro": true },
+  { "sinal": "S", "quadro": "XA S", "maquina": "OBRA", "id": "ua-xa-s", "soNoQuadro": true },
+  { "sinal": "T", "quadro": "XA T", "maquina": "OBRA", "id": "ua-xa-t", "soNoQuadro": true },
+  { "sinal": "N", "quadro": "XA N", "maquina": "OBRA", "id": "ua-xa-n", "soNoQuadro": true },
+  { "sinal": "PE", "quadro": "XA PE", "maquina": "OBRA", "id": "ua-xa-pe", "soNoQuadro": true },
+  { "sinal": "LUZ POÇO", "quadro": "QUADRO", "maquina": "OBRA", "id": "ua-xa-luz", "soNoQuadro": true, "aviso": "Opcional: só quando a obra traz um circuito próprio da luz do poço até o quadro." },
+  { "sinal": "BGND", "quadro": "DRT BGND", "maquina": "PORT BGND", "id": "ua-int-bgnd" },
+  { "sinal": "BR", "quadro": "DRT BR", "maquina": "PORT BR", "id": "ua-int-br" },
+  { "sinal": "BS", "quadro": "DRT BS", "maquina": "PORT BS", "id": "ua-int-bs" },
+  { "sinal": "BD", "quadro": "DRT BD", "maquina": "PORT BD", "id": "ua-int-bd" }
 ]
