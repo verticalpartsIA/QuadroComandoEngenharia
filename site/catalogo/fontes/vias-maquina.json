@@ -23,5 +23,15 @@
   { "sinal": "301", "quadro": "KCB BD 1", "maquina": "ULS1", "bloco": "vias-caixa-de-corrida" },
   { "sinal": "ULS1", "quadro": "KCB BD 3", "maquina": "ULS1", "bloco": "vias-caixa-de-corrida" },
   { "sinal": "301", "quadro": "KCB BE 1", "maquina": "DLS1", "bloco": "vias-caixa-de-corrida" },
-  { "sinal": "DLS1", "quadro": "KCB BE 3", "maquina": "DLS1", "bloco": "vias-caixa-de-corrida" }
+  { "sinal": "DLS1", "quadro": "KCB BE 3", "maquina": "DLS1", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "PE", "quadro": "BA 1", "maquina": "DA 4", "id": "poco-pe", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "111", "quadro": "BA 6", "maquina": "DA 6", "id": "poco-111", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "118", "quadro": "BA 2", "maquina": "DA 2", "id": "poco-118", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "122A", "quadro": "BA 5", "maquina": "DA 3", "id": "poco-122a", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "123", "quadro": "BA 10", "maquina": "DA 5", "id": "poco-123", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "121", "quadro": "BA 3", "maquina": "FLSU", "id": "poco-121", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "120", "quadro": "FLSU", "maquina": "FLSD", "id": "poco-120", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "119", "quadro": "FLSD", "maquina": "DA 1", "id": "poco-119", "bloco": "vias-caixa-de-corrida" },
+  { "sinal": "PE", "quadro": "BA 1", "maquina": "FLSU", "id": "poco-pe-flsu", "bloco": "vias-caixa-de-corrida", "soOutraPonta": true },
+  { "sinal": "PE", "quadro": "BA 1", "maquina": "FLSD", "id": "poco-pe-flsd", "bloco": "vias-caixa-de-corrida", "soOutraPonta": true }
 ]
