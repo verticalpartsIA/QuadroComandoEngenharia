@@ -96,5 +96,10 @@
   { "sinal": "301", "quadro": "WT1 1", "maquina": "PES. 24V", "id": "cab-wt1-1", "bloco": "vias-cabina" },
   { "sinal": "302", "quadro": "WT1 2", "maquina": "PES. COM", "id": "cab-wt1-2", "bloco": "vias-cabina" },
   { "sinal": "HX8", "quadro": "WT1 3", "maquina": "PES. LW0", "id": "cab-wt1-3", "bloco": "vias-cabina" },
-  { "sinal": "HX7", "quadro": "WT1 4", "maquina": "PES. LWX", "id": "cab-wt1-4", "bloco": "vias-cabina" }
+  { "sinal": "HX7", "quadro": "WT1 4", "maquina": "PES. LWX", "id": "cab-wt1-4", "bloco": "vias-cabina" },
+  { "sinal": "509", "quadro": "FAN 7", "maquina": "VENT. 1", "id": "cab-vent-7", "bloco": "vias-cabina" },
+  { "sinal": "508", "quadro": "FAN 3", "maquina": "VENT. 2", "id": "cab-vent-3", "bloco": "vias-cabina" },
+  { "sinal": "PE", "quadro": "FAN 1", "maquina": "VENT. PE", "id": "cab-vent-1", "bloco": "vias-cabina" },
+  { "sinal": "510", "quadro": "BORNE 510", "maquina": "LUZ CAB.", "id": "cab-luz-510", "bloco": "vias-cabina" },
+  { "sinal": "508", "quadro": "BORNE 508", "maquina": "LUZ CAB.", "id": "cab-luz-508", "bloco": "vias-cabina" }
 ]

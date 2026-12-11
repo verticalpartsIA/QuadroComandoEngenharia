@@ -6,12 +6,12 @@ import { criarPedido } from '../src/quadro/pedido.ts'
 import { montarEtiquetas } from '../src/quadro/etiquetas.ts'
 import { cabosDaMaquina } from '../src/quadro/instrucoes.ts'
 
-const catalogo = validarCatalogo(JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r17.json', import.meta.url), 'utf8')))
+const catalogo = validarCatalogo(JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r18.json', import.meta.url), 'utf8')))
 const dados = { numero: '001', cliente: 'C', obra: 'O', destino: 'D', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
 const cabos = cabosDaMaquina(montarEtiquetas(criarPedido(catalogo, dados, []), catalogo))
 
 test('a folha de instruções traz os cabos da máquina com as vias de cada um', () => {
-  assert.deepEqual(cabos.map(c => [c.id, c.vias.length]), [['motor', 4], ['freio1', 2], ['freio2', 2], ['sinais', 6], ['encoder', 0], ['limitador-chave', 3], ['limitador-bobinas', 4], ['ULS1', 2], ['DLS1', 2], ['poco-DA', 10], ['manobra-AA', 12], ['manobra-AB', 12], ['manobra-AC', 2], ['porta-forca', 3], ['porta-sinais', 6], ['barreira', 5], ['GS1', 2], ['SOS', 3], ['DZU', 3], ['DZD', 3], ['FL1', 3], ['FL2', 3], ['alarme', 2], ['pesagem', 4]])
+  assert.deepEqual(cabos.map(c => [c.id, c.vias.length]), [['motor', 4], ['freio1', 2], ['freio2', 2], ['sinais', 6], ['encoder', 0], ['limitador-chave', 3], ['limitador-bobinas', 4], ['ULS1', 2], ['DLS1', 2], ['poco-DA', 10], ['manobra-AA', 12], ['manobra-AB', 12], ['manobra-AC', 2], ['porta-forca', 3], ['porta-sinais', 6], ['barreira', 5], ['GS1', 2], ['SOS', 3], ['DZU', 3], ['DZD', 3], ['FL1', 3], ['FL2', 3], ['alarme', 2], ['pesagem', 4], ['ventilador', 3], ['luz', 2], ['COB1', 0], ['COB2', 0], ['interfone-teto', 0]])
   for (const c of cabos) assert.ok(c.quadro && c.maquina, c.id)
 })
 
