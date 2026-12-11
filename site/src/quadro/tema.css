@@ -157,3 +157,7 @@
   .quadros-instrucoes tr, .quadros-instrucoes .quadros-fio-exemplo { break-inside: avoid; }
   .quadros-instrucoes h2, .quadros-instrucoes caption { break-after: avoid; }
 }
+.quadros-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.quadros-filtro > span { min-width: 76px; font-weight: 700; font-size: .85rem; }
+.quadros .quadros-filtro button { background: transparent; color: var(--texto); border: 1px solid var(--primary-dark); border-radius: 4px; min-height: 40px; padding: 0 14px; font: inherit; font-size: .9rem; cursor: pointer; }
+.quadros .quadros-filtro button[aria-pressed='true'] { background: #111; color: #fff; border-color: #111; font-weight: 700; }

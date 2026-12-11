@@ -10,6 +10,8 @@ import type { Rolo } from '../rolos.ts'
 import type { Etiqueta, Pedido } from '../tipos.ts'
 import { MINIMO_QUADRO_MM, cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, paginasHtml, testeZpl, vaiNoRoloDeCabos } from '../zpl.ts'
 import { gravarAjustes, lerAjustes, limparAjuste } from '../ajuste.ts'
+import { LOCAIS, TAMANHOS_FILTRO, filtrar } from '../filtro.ts'
+import type { Filtro } from '../filtro.ts'
 import type { Ajuste } from '../ajuste.ts'
 
 const TAMANHOS = { '150': acharRolo('quadro-150'), '100': acharRolo('quadro-100') } as const
@@ -87,13 +89,18 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
   const [aviso, setAviso] = useState<string | null>(null)
   const [editando, setEditando] = useState<{ itemId: string; texto: string; nota: string } | null>(null)
 
-  const marcadas = daLinha.filter(e => selecionadas.has(e.id))
+  const [filtro, setFiltro] = useState<Filtro>({ tamanho: 'todos', local: 'todos' })
+  // Só o que está no filtro aparece, é marcado e sai na impressora.
+  const visiveis = filtrar(daLinha, filtro)
+  const marcadas = visiveis.filter(e => selecionadas.has(e.id))
+  const marcadasForaDoFiltro = daLinha.filter(e => selecionadas.has(e.id)).length - marcadas.length
   const marcadasCabos = marcadas.filter(vaiNoRoloDeCabos)
   const marcadasFios = marcadas.filter(e => !vaiNoRoloDeCabos(e))
   const medida = tamanho === 'outro' ? outro : TAMANHOS[tamanho]
   const excedem = marcadas.filter(e => etiquetaZpl(e, 0).excede)
   const pendentes = marcadas.filter(e => e.pendente)
-  const blocos = blocosDe(daLinha)
+  const blocos = blocosDe(visiveis)
+  const mostraQuadro = filtro.tamanho === 'todos' && (filtro.local === 'todos' || filtro.local === 'quadro')
 
   const alternar = (ids: string[], ligar: boolean) => setSelecionadas(atual => {
     const novo = new Set(atual)
@@ -261,10 +268,22 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
       {excedem.length > 0 && <p className="quadros-aviso" role="alert">{excedem.length} etiqueta(s) com texto grande demais: mesmo na fonte mínima de 2 mm não cabe na etiqueta. Edite o texto antes de imprimir.</p>}
     </section>
 
-    {cartaoDoRolo('fios', 'Rolo 1 · 15 × 25 mm', 'Pontas de fio, componentes e pinos', acharRolo('fios-25x15'), daLinha.filter(e => !vaiNoRoloDeCabos(e)), marcadasFios)}
-    {cartaoDoRolo('cabos', 'Rolo 2 · 30 × 50 mm', 'Cabos PP', acharRolo('cabos-30x50'), daLinha.filter(vaiNoRoloDeCabos), marcadasCabos)}
+    <section className="quadros-cartao quadros-nao-imprimir">
+      <span className="quadros-eyebrow">Filtro</span><h2>O que vou imprimir</h2>
+      {([['tamanho', 'Tamanho', TAMANHOS_FILTRO], ['local', 'Local', LOCAIS]] as const).map(([campo, nome, opcoes]) =>
+        <div key={campo} className="quadros-filtro" role="group" aria-label={nome}>
+          <span>{nome}</span>
+          {[['todos', 'Todos'] as const, ...opcoes].map(([valor, rotulo]) =>
+            <button key={valor} type="button" aria-pressed={filtro[campo] === valor} onClick={() => setFiltro(f => ({ ...f, [campo]: valor }) as Filtro)}>{rotulo}</button>)}
+        </div>)}
+      {marcadasForaDoFiltro > 0 && <p className="quadros-aviso" role="status">{marcadasForaDoFiltro} etiqueta(s) marcada(s) fora do filtro: não serão impressas.</p>}
+      {!visiveis.length && !mostraQuadro && <p className="muted">Não há etiqueta desse tamanho nesse local.</p>}
+    </section>
 
-    {quadro && <section className="quadros-cartao quadros-rolo">
+    {visiveis.some(e => !vaiNoRoloDeCabos(e)) && cartaoDoRolo('fios', 'Rolo 1 · 15 × 25 mm', 'Pontas de fio, componentes e pinos', acharRolo('fios-25x15'), visiveis.filter(e => !vaiNoRoloDeCabos(e)), marcadasFios)}
+    {visiveis.some(vaiNoRoloDeCabos) && cartaoDoRolo('cabos', 'Rolo 2 · 30 × 50 mm', 'Cabos PP', acharRolo('cabos-30x50'), visiveis.filter(vaiNoRoloDeCabos), marcadasCabos)}
+
+    {quadro && mostraQuadro && <section className="quadros-cartao quadros-rolo">
       <span className="quadros-eyebrow">Rolo 3 · etiqueta grande</span><h2>Quadro de comando</h2>
       <label>Tamanho da etiqueta do quadro
         <select value={tamanho} onChange={e => setTamanho(e.target.value as Tamanho)}>
@@ -282,11 +301,11 @@ export function Etiquetas({ pedido: aberto }: { pedido: Pedido }) {
     </section>}
 
     <section className="quadros-cartao">
-      <span className="quadros-eyebrow">Etiquetas</span><h2>{marcadas.length} de {daLinha.length} marcadas</h2>
-      {blocos.filter(b => daLinha.some(e => e.bloco === b.bloco && selecionadas.has(e.id))).map(b => <div key={b.bloco}>
+      <span className="quadros-eyebrow">Etiquetas</span><h2>{marcadas.length} de {visiveis.length} marcadas</h2>
+      {blocos.filter(b => marcadas.some(e => e.bloco === b.bloco)).map(b => <div key={b.bloco}>
         <h3 className="quadros-titulo-bloco">{TITULO_BLOCO[b.bloco] ?? b.bloco}</h3>
       <ul className="quadros-lista-etiquetas">
-        {daLinha.filter(e => e.bloco === b.bloco).map(e => {
+        {visiveis.filter(e => e.bloco === b.bloco).map(e => {
           const ex = etiquetaZpl(e, 0).excede
           return <li key={e.id}>
             <label><input type="checkbox" checked={selecionadas.has(e.id)} onChange={ev => alternar([e.id], ev.target.checked)} />
