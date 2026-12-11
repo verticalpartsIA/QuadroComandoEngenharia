@@ -174,6 +174,7 @@ test('poço: polia, amortecedores, manete e segundos micros por ponta', () => {
   for (const id of ['GTS', 'BFS1', 'BFS2', 'botoeira-poco', 'ULS2', 'DLS2']) for (const lado of ['qc', 'maquina']) assert.equal(doItem(`cabo-${id}-${lado}`).length, 1, id)
   assert.equal(doItem('cabo-RSW').length, 0)
   const linhas = id => todas.find(e => e.itemId === id)?.linhas
+  assert.deepEqual(linhas('via-pit-bfs1-1-qc'), ['118B', 'DE: PT2 2', 'PARA: BFS1 1'])
   assert.deepEqual(linhas('via-pit-bfs1-2-qc'), ['SÉRIE', 'DE: EMENDA', 'PARA: BFS1 2'])
   assert.deepEqual(linhas('via-pit-uls2-4-maquina'), ['ULS2', 'DE: ULS2', 'PARA: KCB BD 4'])
   const vias = todas.filter(e => e.itemId.startsWith('via-pit-'))

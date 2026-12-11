@@ -9,7 +9,7 @@
       },
       "revisao": 20,
       "diagrama": "ZL",
-      "publicadaEm": "2026-12-11T15:10:56.662Z",
+      "publicadaEm": "2026-12-11T15:21:35.326Z",
       "itens": [
         {
           "id": "quadro",
@@ -15645,8 +15645,8 @@
         },
         {
           "id": "via-pit-bfs1-1-qc",
-          "tag": "Via 118 PT2 2 > BFS1 1",
-          "descricao": "Via 118: de PT2 2 para BFS1 1",
+          "tag": "Via 118B PT2 2 > BFS1 1",
+          "descricao": "Via 118B: de PT2 2 para BFS1 1",
           "bloco": "vias-caixa-de-corrida",
           "local": "Caixa de corrida",
           "soEtiqueta": true,
@@ -15661,11 +15661,11 @@
             "familia": "fio",
             "pontaA": {
               "borne": "PT2 2",
-              "componente": "118"
+              "componente": "118B"
             },
             "pontaB": {
               "borne": "BFS1 1",
-              "componente": "118"
+              "componente": "118B"
             },
             "umaPonta": true,
             "dePara": true
@@ -15673,8 +15673,8 @@
         },
         {
           "id": "via-pit-bfs1-1-maquina",
-          "tag": "Via 118 BFS1 1 > PT2 2",
-          "descricao": "Via 118: de BFS1 1 para PT2 2",
+          "tag": "Via 118B BFS1 1 > PT2 2",
+          "descricao": "Via 118B: de BFS1 1 para PT2 2",
           "bloco": "vias-caixa-de-corrida",
           "local": "Caixa de corrida",
           "soEtiqueta": true,
@@ -15689,11 +15689,11 @@
             "familia": "fio",
             "pontaA": {
               "borne": "BFS1 1",
-              "componente": "118"
+              "componente": "118B"
             },
             "pontaB": {
               "borne": "PT2 2",
-              "componente": "118"
+              "componente": "118B"
             },
             "umaPonta": true,
             "dePara": true
