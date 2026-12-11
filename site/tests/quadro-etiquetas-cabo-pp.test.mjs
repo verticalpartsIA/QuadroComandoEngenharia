@@ -7,8 +7,8 @@ import { editarEtiqueta, montarEtiquetas, removerEtiqueta } from '../src/quadro/
 import { cabosZpl, etiquetaQuadroZpl, etiquetaZpl, fiosZpl, vaiNoRoloDeCabos } from '../src/quadro/zpl.ts'
 import { dadosFolha } from '../src/quadro/folha.ts'
 
-const r16 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r16.json', import.meta.url), 'utf8')).revisoes
-const catalogo = validarCatalogo({ revisoes: r16 })
+const r17 = JSON.parse(readFileSync(new URL('../catalogo/mrl-220v-7.5kw.r17.json', import.meta.url), 'utf8')).revisoes
+const catalogo = validarCatalogo({ revisoes: r17 })
 const dados = { numero: '001', cliente: 'Cliente X', obra: 'Obra Y', destino: 'Rua Z, 1', variante: { casaMaquinas: false, tensao: 220, potenciaKw: 7.5 } }
 const pedido = criarPedido(catalogo, { ...dados, paradas: 5 }, [])
 const todas = montarEtiquetas(pedido, catalogo)
@@ -69,19 +69,19 @@ test('editar um cabo de pavimento mantém o de/para de cada trecho; remover tira
 })
 
 test('cabos e pinos do poço ficam só nas etiquetas: fora do progresso e da folha', () => {
-  const campo = r16[0].itens.filter(i => i.soEtiqueta)
-  assert.equal(campo.length, 268)
-  assert.equal(progresso(pedido).total, r16[0].itens.length - 268)
+  const campo = r17[0].itens.filter(i => i.soEtiqueta)
+  assert.equal(campo.length, 303)
+  assert.equal(progresso(pedido).total, r17[0].itens.length - 303)
   const folha = JSON.stringify(dadosFolha(pedido, catalogo))
   assert.ok(!folha.includes('CABO portas-pavimento') && !folha.includes('Poço DA:1'))
 })
 
-test('r16: cabos agrupados nos quatro endereços, na ordem da obra', () => {
-  for (const id of ['DBR', 'portas-pavimento', 'GTS', 'inspecao-teto', 'MSC']) assert.ok(doItem(`cabo-${id}`).length >= 2, id)
+test('r17: cabos agrupados nos quatro endereços, na ordem da obra', () => {
+  for (const id of ['DBR', 'portas-pavimento', 'GTS', 'inspecao-teto']) assert.ok(doItem(`cabo-${id}`).length >= 2, id)
   for (const id of ['motor', 'encoder', 'freio1', 'freio2', 'sinais', 'limitador-chave', 'limitador-bobinas', 'ULS1', 'DLS1']) for (const lado of ['qc', 'maquina']) assert.equal(doItem(`cabo-${id}-${lado}`).length, 1, id)
   assert.deepEqual([...new Set(cabos.map(e => e.bloco))], ['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'])
   const quantos = bloco => cabos.filter(e => e.bloco === bloco).length
-  assert.deepEqual(['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'].map(quantos), [22, 44, 12, 46])
+  assert.deepEqual(['cabos-1-ultima-altura', 'cabos-2-caixa-de-corrida', 'cabos-3-poco', 'cabos-4-cabina'].map(quantos), [22, 44, 12, 42])
 })
 
 test('DA 122A e 123 pedem conferência', () => {
@@ -135,8 +135,18 @@ test('cabo de manobra: três conectores nas duas pontas e as vias pino a pino', 
 test('porta da cabina: operador, barreira e GS1 nas duas pontas, com as vias', () => {
   for (const id of ['porta-forca', 'porta-sinais', 'barreira', 'GS1']) for (const lado of ['qc', 'maquina']) assert.equal(doItem(`cabo-${id}-${lado}`).length, 1, id)
   const vias = todas.filter(e => e.bloco === 'vias-cabina')
-  assert.equal(vias.length, 32)
+  assert.equal(vias.length, 62)
   assert.deepEqual(todas.find(e => e.itemId === 'via-cab-barreira-10-qc').linhas, ['HX1', 'DE: EDP1 10', 'PARA: BARR. EDP'])
   assert.deepEqual(todas.find(e => e.itemId === 'via-cab-gs1-2-maquina').linhas, ['130', 'DE: CONTATO 2', 'PARA: CX GS1 2'])
   for (const e of vias) assert.equal(etiquetaZpl(e, 0).excede, false, e.id)
+})
+
+test('segurança e sensores: cabos nas duas pontas, fios dos sensores só na caixa, sem SUP nem régua', () => {
+  for (const id of ['SOS', 'DZU', 'DZD', 'FL1', 'FL2', 'alarme', 'pesagem']) for (const lado of ['qc', 'maquina']) assert.equal(doItem(`cabo-${id}-${lado}`).length, 1, id)
+  assert.deepEqual(cabos.filter(e => /SUP|MSC/.test(e.itemId)).map(e => e.itemId), [])
+  const linhas = id => todas.find(e => e.itemId === id)?.linhas
+  assert.deepEqual(linhas('via-cab-dzu-branco-qc'), ['HX9', 'DE: DZ 3', 'PARA: DZU BCO.'])
+  assert.equal(linhas('via-cab-dzu-branco-maquina'), undefined)
+  assert.deepEqual(linhas('via-cab-sos-pe-maquina'), ['PE', 'DE: CHAVE SOS', 'PARA: CX TOPO'])
+  assert.deepEqual(linhas('via-cab-wt1-3-qc'), ['HX8', 'DE: WT1 3', 'PARA: PES. LW0'])
 })

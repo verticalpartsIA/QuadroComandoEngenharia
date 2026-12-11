@@ -57,9 +57,9 @@ export function Instrucoes({ pedido: aberto }: { pedido: Pedido }) {
             {c.derivacoes.map(d => <tr key={d.join()}><th scope="row">Da derivação (30 × 50)</th>
               <td></td>
               <td><Etiqueta linhas={d} /></td></tr>)}
-            {c.vias.map(v => <tr key={daVia(v.maquina).join()}><th scope="row">Do fio {v.maquina.sinal} (15 × 25)</th>
+            {c.vias.map(v => <tr key={daVia((v.maquina ?? v.quadro)!).join()}><th scope="row">Do fio {(v.maquina ?? v.quadro)!.sinal} (15 × 25)</th>
               <td>{v.quadro && <Etiqueta linhas={daVia(v.quadro)} />}</td>
-              <td><Etiqueta linhas={daVia(v.maquina)} /></td></tr>)}
+              <td>{v.maquina && <Etiqueta linhas={daVia(v.maquina)} />}</td></tr>)}
           </tbody>
         </table>)}
       </section>
