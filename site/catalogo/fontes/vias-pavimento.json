@@ -1,9 +1,9 @@
 [
-  { "id": "porta-serie", "bloco": "vias-portas", "sinal": "131", "quadro": "BA 4", "serie": true },
-  { "id": "porta-132", "bloco": "vias-portas", "sinal": "132", "quadro": "BA 7" },
-  { "id": "porta-pe", "bloco": "vias-portas", "sinal": "PE", "quadro": "BA 1" },
-  { "id": "display-301", "bloco": "vias-displays", "sinal": "301", "quadro": "BB 1" },
-  { "id": "display-302", "bloco": "vias-displays", "sinal": "302", "quadro": "BB 2" },
-  { "id": "display-mod-mais", "bloco": "vias-displays", "sinal": "MOD+", "quadro": "BB 3" },
-  { "id": "display-mod-menos", "bloco": "vias-displays", "sinal": "MOD-", "quadro": "BB 4" }
+  {"id":"deriv-porta-entrada","bloco":"vias-portas","sinal":"131","prumada":"PPP","sufixo":"DS","papel":"entrada"},
+  {"id":"deriv-porta-saida","bloco":"vias-portas","sinal":"132","prumada":"PPP","sufixo":"DS","papel":"saida"},
+  {"id":"deriv-porta-pe","bloco":"vias-portas","sinal":"PE","prumada":"PPP","sufixo":"DS"},
+  {"id":"deriv-display-301","bloco":"vias-displays","sinal":"301","prumada":"PPB","sufixo":"HCB"},
+  {"id":"deriv-display-302","bloco":"vias-displays","sinal":"302","prumada":"PPB","sufixo":"HCB"},
+  {"id":"deriv-display-mod-mais","bloco":"vias-displays","sinal":"MOD+","prumada":"PPB","sufixo":"HCB"},
+  {"id":"deriv-display-mod-menos","bloco":"vias-displays","sinal":"MOD-","prumada":"PPB","sufixo":"HCB"}
 ]

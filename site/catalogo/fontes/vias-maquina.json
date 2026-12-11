@@ -91,8 +91,6 @@
   { "sinal": "123", "quadro": "SOS 3", "maquina": "CHAVE SOS", "id": "cab-sos-3", "bloco": "vias-cabina" },
   { "sinal": "123A", "quadro": "SOS 1", "maquina": "CHAVE SOS", "id": "cab-sos-1", "bloco": "vias-cabina" },
   { "sinal": "PE", "quadro": "CX TOPO", "maquina": "CHAVE SOS", "id": "cab-sos-pe", "bloco": "vias-cabina" },
-  { "sinal": "303", "quadro": "SL 1", "maquina": "ALARME", "id": "cab-sl-1", "bloco": "vias-cabina" },
-  { "sinal": "302", "quadro": "SL 2", "maquina": "ALARME", "id": "cab-sl-2", "bloco": "vias-cabina" },
   { "sinal": "301", "quadro": "WT1 1", "maquina": "PES. 24V", "id": "cab-wt1-1", "bloco": "vias-cabina" },
   { "sinal": "302", "quadro": "WT1 2", "maquina": "PES. COM", "id": "cab-wt1-2", "bloco": "vias-cabina" },
   { "sinal": "HX8", "quadro": "WT1 3", "maquina": "PES. LW0", "id": "cab-wt1-3", "bloco": "vias-cabina" },
@@ -127,5 +125,12 @@
   { "sinal": "301", "quadro": "KCB BD 1", "maquina": "ULS2", "id": "pit-uls2-1", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." },
   { "sinal": "ULS2", "quadro": "KCB BD 4", "maquina": "ULS2", "id": "pit-uls2-4", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." },
   { "sinal": "301", "quadro": "KCB BE 1", "maquina": "DLS2", "id": "pit-dls2-1", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." },
-  { "sinal": "DLS2", "quadro": "KCB BE 4", "maquina": "DLS2", "id": "pit-dls2-4", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." }
+  { "sinal": "DLS2", "quadro": "KCB BE 4", "maquina": "DLS2", "id": "pit-dls2-4", "bloco": "vias-caixa-de-corrida", "aviso": "Só em elevador acima de 1,5 m/s (duas chaves de desaceleração por sentido)." },
+  { "sinal": "131", "quadro": "BA 4", "maquina": "PPP", "id": "prumada-porta-131", "bloco": "vias-portas", "soNoQuadro": true },
+  { "sinal": "132", "quadro": "BA 7", "maquina": "PPP", "id": "prumada-porta-132", "bloco": "vias-portas", "soNoQuadro": true },
+  { "sinal": "PE", "quadro": "BA 1", "maquina": "PPP", "id": "prumada-porta-pe", "bloco": "vias-portas", "soNoQuadro": true },
+  { "sinal": "301", "quadro": "BB 1", "maquina": "PPB", "id": "prumada-display-301", "bloco": "vias-displays", "soNoQuadro": true },
+  { "sinal": "302", "quadro": "BB 2", "maquina": "PPB", "id": "prumada-display-302", "bloco": "vias-displays", "soNoQuadro": true },
+  { "sinal": "MOD+", "quadro": "BB 3", "maquina": "PPB", "id": "prumada-display-mod-mais", "bloco": "vias-displays", "soNoQuadro": true },
+  { "sinal": "MOD-", "quadro": "BB 4", "maquina": "PPB", "id": "prumada-display-mod-menos", "bloco": "vias-displays", "soNoQuadro": true }
 ]

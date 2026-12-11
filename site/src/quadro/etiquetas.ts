@@ -1,5 +1,6 @@
 import { acharRevisao } from './catalogo.ts'
-import type { Catalogo, Etiqueta, ItemCatalogo, ItemPedido, Pedido, PontaFio } from './tipos.ts'
+import { PADRAO_CABOS, calcularCaboManobra } from './cabos.ts'
+import type { Catalogo, EtiquetaCatalogo, Etiqueta, ItemCatalogo, ItemPedido, Metragem, Pedido, PontaFio } from './tipos.ts'
 
 const nomeDoItemNaoAchado = 'Item não encontrado neste pedido.'
 
@@ -34,6 +35,28 @@ function deAndarEmAndar(paradas: number, quadro: string, andar: string, texto: s
 // O fio dos contatos em série ganha uma letra por trecho (131, 131B, 131C…), pulando o A, que é outro fio.
 const letraDoTrecho = (i: number) => (i === 0 ? '' : i < 26 ? String.fromCharCode(65 + i) : `A${String.fromCharCode(65 + i - 26)}`)
 
+const virgula = (n: number) => String(n).replace('.', ',')
+
+function metrosDo(metros: Metragem, pedido: Pedido): string | null {
+  if ('fixo' in metros) return virgula(metros.fixo)
+  if ('porParada' in metros) return pedido.paradas ? virgula(pedido.paradas * metros.porParada + metros.mais) : null
+  const r = calcularCaboManobra({ ...PADRAO_CABOS, tipo: pedido.variante.casaMaquinas ? 'MR' : 'MRL', paradas: pedido.paradas })
+  return pedido.paradas && r.ok ? String(r.comprar) : null
+}
+
+/** Última linha do cabo: "3 VIAS · 16 m". Sem as paradas, o comprimento que depende delas não é inventado. */
+function medidasDoCabo(modelo: Extract<EtiquetaCatalogo, { familia: 'cabo' }>, pedido: Pedido): string[] {
+  const metros = modelo.metros ? metrosDo(modelo.metros, pedido) : null
+  const medida = [modelo.vias, metros ? `${metros} m` : null].filter(Boolean).join(' · ')
+  return medida ? [medida] : []
+}
+
+// A chave do fio da série dos contatos de porta, no andar `andar` de `paradas`: 131 entra no último, 132 volta do primeiro.
+function fioDaSerie(papel: 'entrada' | 'saida', andar: number, paradas: number): string {
+  if (papel === 'saida' && andar === 1) return '132'
+  return `131${letraDoTrecho(paradas - andar + (papel === 'saida' ? 1 : 0))}`
+}
+
 export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] {
   const revisao = acharRevisao(catalogo, pedido.variante, pedido.revisao)
   const todas: Etiqueta[] = []
@@ -43,6 +66,18 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
     const modelo = item.etiqueta
     if (modelo.familia === 'componente') {
       for (let n = 1; n <= item.quantidade; n++) todas.push(base(item, `${item.id}#${n}`, editado, modelo.linhas))
+    } else if (modelo.familia === 'fio' && modelo.porAndar) {
+      const texto = editado?.linhas ?? ['{fio}', 'DE: {de}', 'PARA: {para}']
+      const { papel, sufixo } = modelo.porAndar
+      const paradas = pedido.paradas ?? 0
+      for (let andar = paradas; andar >= 1; andar--) {
+        const sinal = papel ? fioDaSerie(papel, andar, paradas) : modelo.pontaA.componente
+        const contato = `${andar}${sufixo}`
+        for (const [ponta, de, para] of [['A', modelo.pontaA.borne, contato], ['B', contato, modelo.pontaA.borne]] as const) {
+          const linhas = texto.map(l => l.replaceAll('{fio}', sinal).replaceAll('{de}', de).replaceAll('{para}', para))
+          todas.push({ ...base(item, `${item.id}#${andar}${ponta}`, editado, linhas, { dePara: true, trecho: paradas - andar + 1 }), linhas, modelo: texto })
+        }
+      }
     } else if (modelo.familia === 'fio' && modelo.porTrecho) {
       const texto = editado?.linhas ?? ['{fio}', 'DE: {de}', 'PARA: {para}']
       const sinal = modelo.pontaA.componente
@@ -65,7 +100,7 @@ export function montarEtiquetas(pedido: Pedido, catalogo: Catalogo): Etiqueta[] 
       const pavimentos = modelo.porParada ? Array.from({ length: pedido.paradas ?? 0 }, (_, i) => String(i + 1)) : ['']
       const texto = editado?.linhas ?? modelo.linhas
       for (const n of pavimentos) {
-        const linhas = [...texto.map(l => l.replaceAll('{n}', n)), `Pedido ${pedido.numero}`]
+        const linhas = [...texto.map(l => l.replaceAll('{n}', n)), ...medidasDoCabo(modelo, pedido), `Pedido ${pedido.numero}`]
         for (const ponta of modelo.umaPonta ? ['A'] : ['A', 'B']) todas.push({ ...base(item, `${item.id}#${n}${ponta}`, editado, linhas), linhas, modelo: texto })
       }
     } else {

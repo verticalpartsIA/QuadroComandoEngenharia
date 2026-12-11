@@ -24,7 +24,7 @@ const POR_BLOCO: Record<string, Local> = {
 
 // Itens que dividem o bloco com a caixa de corrida mas são de outro local.
 const POR_ITEM: [RegExp, Local][] = [
-  [/^cabo-(portas|displays)-pavimento/, 'pavimentos'],
+  [/^cabo-(portas|displays)-/, 'pavimentos'],
   [/^cabo-poco-D[BC]/, 'poco'],
   [/^via-pit-(gts|bfs)/, 'poco']
 ]
