@@ -25,7 +25,15 @@ const CABOS: { id: string; titulo: string; explicacao: string; pertence: (qc: Po
   { id: 'manobra-AB', titulo: 'Cabo de manobra AB', explicacao: 'Do quadro (AB) ao topo da cabina (CB), pino a pino.',
     pertence: (_, via) => via.startsWith('via-manobra-ab-'), colunas: ['Cole no lado do QUADRO', 'Cole no topo da cabina'] },
   { id: 'manobra-AC', titulo: 'Cabo de manobra AC', explicacao: 'Do quadro (AC) ao topo da cabina (CC), pino a pino.',
-    pertence: (_, via) => via.startsWith('via-manobra-ac-'), colunas: ['Cole no lado do QUADRO', 'Cole no topo da cabina'] }
+    pertence: (_, via) => via.startsWith('via-manobra-ac-'), colunas: ['Cole no lado do QUADRO', 'Cole no topo da cabina'] },
+  { id: 'porta-forca', titulo: 'Operador de porta · força', explicacao: 'Da caixa de teto (DC1) ao operador.',
+    pertence: (_, via) => via.startsWith('via-cab-forca-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'porta-sinais', titulo: 'Operador de porta · sinais', explicacao: 'Da caixa de teto (DEN1) ao operador. No operador, ponte entre TA1 e TA3.',
+    pertence: (_, via) => via.startsWith('via-cab-sinais-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'barreira', titulo: 'Barreira infravermelha', explicacao: 'Barreira de 220 V, da caixa de teto (EDP1).',
+    pertence: (_, via) => via.startsWith('via-cab-barreira-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] },
+  { id: 'GS1', titulo: 'Contato da porta de cabina', explicacao: 'Contato GS1: cabo PP 2 × 0,75 mm².',
+    pertence: (_, via) => via.startsWith('via-cab-gs1-'), colunas: ['Cole na caixa de teto', 'Cole no componente'] }
 ]
 
 const semPrefixo = (texto: string | undefined, prefixo: string) => (texto ?? '').replace(prefixo, '').trim()

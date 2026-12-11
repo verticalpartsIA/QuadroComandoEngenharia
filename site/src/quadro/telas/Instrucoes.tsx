@@ -43,7 +43,7 @@ export function Instrucoes({ pedido: aberto }: { pedido: Pedido }) {
       </section>
 
       <section>
-        <h2>Máquina, limitador, micros, manobra e pavimentos: o que vai em cada ponta</h2>
+        <h2>O que vai em cada ponta, cabo por cabo</h2>
         {!temVias && <p><strong>Este pedido está numa revisão antiga do catálogo.</strong> Use o botão de atualizar o pedido para ver as vias.</p>}
         <p>Atenção: o fio <b>301</b> aparece várias vezes. Não troque um pelo outro: confira o número que vem em <b>DE:</b>.</p>
         <p>No limitador há dois fios <b>202</b>: um vai à bobina RTD e o outro à RRD. Confira o <b>PARA:</b> (no quadro) ou o <b>DE:</b> (no limitador).</p>
