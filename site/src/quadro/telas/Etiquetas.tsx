@@ -54,6 +54,7 @@ const TITULO_BLOCO: Record<string, string> = {
   'vias-caixa-de-corrida': 'Caixa de corrida · vias dos micros',
   'vias-portas': 'Pavimentos · vias das portas',
   'vias-displays': 'Pavimentos · vias dos displays e botoeiras',
+  'vias-manobra': 'Cabo de manobra · vias',
   'conectores-poco': 'Caixa de inspeção do poço · pinos dos conectores',
   'material-sem-tag': 'VPMP · material por código (nem sempre se imprime)'
 }
